@@ -60,11 +60,12 @@ const routes = [
   [/^#\/about$/, () => B.about()],
   [/^#\/qr(?:\/([\w-]+))?$/, (m) => B.qrSheet(m[1])],
   [/^#\/teacher$/, () => B.teacher()],
+  [/^#\/arena(?:\/([\w-]+))?(?:\?(.*))?$/, (m) => import("./arena.js").then((x) => x.arena(m[1], m[2]))],
   [/^#\/so-do$/, () => B.plansIndex()],
   [/^#\/so-do\/([\w-]+)(?:\/([\w-]+))?$/, (m) => B.planPage(m[1], m[2])],
 ];
 const navOf = (h) => (h.startsWith("#/map") ? "map" : /^#\/(route|site|stop|quiz|so-do\/)/.test(h) ? "routes" : h.startsWith("#/passport") ? "passport"
-  : /^#\/(more|settings|about|qr|teacher|timeline|festivals|food|plan|class|so-do)/.test(h) ? "more" : "home");
+  : /^#\/(more|settings|about|qr|teacher|timeline|festivals|food|plan|class|so-do|arena)/.test(h) ? "more" : "home");
 
 // ---------- Nút quay lại (v3.3): có ở mọi trang trừ trang chủ ----------
 // Nhớ các trang đã đi qua trong phiên; nếu người dùng mở thẳng một trang (mã QR, đường dẫn), nút đưa về trang "cha".
@@ -80,6 +81,7 @@ function parentOf(h) {
   if ((m = h.match(/^#\/so-do\/([\w-]+)\/([\w-]+)$/))) return `#/stop/${m[2]}`;
   if ((m = h.match(/^#\/so-do\/([\w-]+)$/))) return `#/site/${m[1]}`;
   if (/^#\/(settings|about|teacher|so-do)$/.test(h)) return "#/more";
+  if (/^#\/arena\//.test(h)) return "#/arena";
   return "#/";
 }
 function trackTrail(h) {

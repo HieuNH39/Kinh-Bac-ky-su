@@ -75,6 +75,8 @@ export function home() {
         <div><h3 style="margin:0">${esc(L(near.name))}</h3><span class="small muted">${distLabel(near)}</span></div>
         <span class="btn small primary" style="margin-left:auto">${icon("play")}${t("open")}</span></a>` : ""}
     <nav class="quick" aria-label="${t("more")}">${quick.map(([h, ic, k]) => `<a href="${h}"><span class="ic">${icon(ic)}</span>${t(k)}</a>`).join("")}</nav>
+    <a class="arena-promo" href="#/arena"><span class="ap-art" aria-hidden="true"><svg viewBox="0 0 120 80"><circle cx="86" cy="30" r="22" fill="#e8aa2e"/><g fill="#b93a26"><ellipse cx="30" cy="34" rx="12" ry="11"/><ellipse cx="56" cy="22" rx="9" ry="8"/></g><g fill="#e8aa2e"><rect x="24" y="21" width="12" height="3"/><rect x="24" y="44" width="12" height="3"/><rect x="51" y="12" width="10" height="3"/><rect x="51" y="29" width="10" height="3"/></g><path d="M8 70q26-12 52 0t52 0" stroke="#f6eedf" stroke-width="3" fill="none" opacity=".6"/></svg></span>
+      <span class="ap-t"><b>${t("arena")}</b><span>${t("arenaText")}</span></span><span class="btn small primary">${icon("play")}${t("play")}</span></a>
     ${upcoming ? `<a class="card fest" href="#/festivals" style="margin-top:14px"><div class="cal"><b>${upcoming.d.getMonth() + 1}/${upcoming.d.getFullYear()}</b><span>${upcoming.d.getDate()}</span></div>
       <div><span class="label">${t("festival")} · ${t("daysLeft", Math.round((upcoming.d - new Date().setHours(0, 0, 0, 0)) / 864e5))}</span><h2 style="margin:2px 0 0;font-size:1.12rem">${esc(L(upcoming.s.festival.name))}</h2>
       <span class="small muted">${esc(L(upcoming.s.festival.span))}</span></div></a>` : ""}
