@@ -124,7 +124,7 @@ export function timeline() {
   const list = [...D.index.sites].filter((s) => s.era?.year != null).sort((a, b) => a.era.year - b.era.year);
   return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("timeline")}</h2></div><p class="muted small">${t("timelineText")}</p>
     <ol class="timeline">${list.map((s) => `<li><div class="yr">${s.era.year < 0 ? `${-s.era.year} TCN` : s.era.year}</div>
-      <a class="card site-item" href="#/site/${s.id}" style="margin-top:6px"><img src="${esc(s.cover?.thumb || "img/brand/icon-app.svg")}" alt="" loading="lazy"><div class="meta"><h3>${esc(L(s.name))}</h3>
+      <a class="card site-item" href="#/site/${s.id}" style="margin-top:6px"><img src="${esc(s.cover?.thumb || "img/brand/kbks-icon.svg")}" alt="" loading="lazy"><div class="meta"><h3>${esc(L(s.name))}</h3>
       <span class="tiny muted">${esc(L(s.era.label) || "")}</span><span class="lead">${esc(L(s.era.event) || L(s.lead))}</span></div></a></li>`).join("")}</ol></div>`;
 }
 
@@ -360,7 +360,7 @@ export async function qrSheet(siteId) {
   if (!siteId) {
     return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("qrSheet")}</h2></div>
       <p class="small muted">${L({ vi: "Chọn di tích để in bảng mã QR cho từng điểm dừng. Dán mã tại chỗ để khách quét là nghe, đồng thời được tính là đã đến di tích.", en: "Pick a site to print QR codes for each stop. Scanning a code on site plays the stop and counts as a visit.", ko: "유적을 골라 지점별 QR 코드를 인쇄하세요." })}</p>
-      <div class="site-list">${D.index.sites.map((s) => `<a class="card site-item" href="#/qr/${s.id}"><img src="${esc(s.cover?.thumb || "img/brand/icon-app.svg")}" alt=""><div class="meta"><h3>${esc(L(s.name))}</h3><span class="tiny muted">${t("stops", s.stopCount)}</span></div></a>`).join("")}</div></div>`;
+      <div class="site-list">${D.index.sites.map((s) => `<a class="card site-item" href="#/qr/${s.id}"><img src="${esc(s.cover?.thumb || "img/brand/kbks-icon.svg")}" alt=""><div class="meta"><h3>${esc(L(s.name))}</h3><span class="tiny muted">${t("stops", s.stopCount)}</span></div></a>`).join("")}</div></div>`;
   }
   const s = await loadSite(siteId);
   return `<div class="wrap"><div class="no-print"><a class="crumb" href="#/qr">${t("qrSheet")}</a>

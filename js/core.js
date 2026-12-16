@@ -136,7 +136,7 @@ export const Player = {
     logEvent("play", { stop: item.id, site: item.siteId, source });
     if ("mediaSession" in navigator && window.MediaMetadata) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: item.title, artist: item.siteName || "Kinh Bắc Ký Sự", album: "Kinh Bắc Ký Sự",
-        artwork: item.art ? [{ src: item.art, sizes: "512x512", type: "image/webp" }] : [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }] });
+        artwork: item.art ? [{ src: item.art, sizes: "512x512", type: "image/webp" }] : [{ src: "icons/kbks-512.png", sizes: "512x512", type: "image/png" }] });
     }
     this.emit();
   },

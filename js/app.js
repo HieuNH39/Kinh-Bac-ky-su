@@ -325,7 +325,14 @@ async function boot() {
   render();
   logEvent("open", { source: location.hash.includes("?qr") ? "qr" : "app" });
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    // Khi có bản mới, trình duyệt tự tải lại một lần để không chạy mã cũ (không tải lại ở lần cài đầu tiên).
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloading) return;
+      reloading = true; location.reload();
+    });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => r.update()).catch(() => {});
   }
 }
 boot();

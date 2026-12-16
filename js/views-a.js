@@ -11,7 +11,7 @@ const after = (fn) => post.push(fn);
 let geoHook = null;
 export function onGeo() { geoHook?.(); }
 
-const coverOf = (s) => s.cover?.thumb || s.cover?.src || "img/brand/icon-app.svg";
+const coverOf = (s) => s.cover?.thumb || s.cover?.src || "img/brand/kbks-icon.svg";
 const routeCover = (r) => coverOf(r.sites.map((id) => D.byId[id]).find((x) => x && x.cover) || D.byId[r.sites[0]] || {});
 const routeOf = (s) => D.routes[s.route];
 const ordered = () => D.index.routes.flatMap((r) => r.sites.map((id) => D.byId[id]).filter(Boolean)).concat(D.index.sites.filter((s) => s.draft));
