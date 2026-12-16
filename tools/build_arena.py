@@ -131,7 +131,9 @@ CROSS_NAME = {"chua-tieu": "Chùa Tiêu", "den-do": "Đền Đô", "dinh-bang": 
     "dinh-huong": "Dinh Hương", "lo-hanh": "Lỗ Hạnh", "le-van-thinh": "Lê Văn Thịnh", "nui-dam": "Núi Dạm", "phu-lang": "Phù Lãng",
     # v3.9
     "chua-to": "Chùa Tổ", "den-rong": "Đền Rồng", "chua-tam-son": "Tam Sơn", "ngo-gia-tu": "Ngô Gia Tự", "cao-lo-vuong": "Cao Lỗ",
-    "dai-bai": "Đại Bái", "keo-co-huu-chap": "Hữu Chấp", "than-nhan-trung": "Thân Nhân Trung", "lang-ho-ngo": "Họ Ngọ"}
+    "dai-bai": "Đại Bái", "keo-co-huu-chap": "Hữu Chấp", "than-nhan-trung": "Thân Nhân Trung", "lang-ho-ngo": "Họ Ngọ",
+    "chua-dan": "Chùa Dận", "duong-loi": "Dương Lôi", "le-quang-dao": "Lê Quang Đạo", "ho-ngo-vong-nguyet": "Vọng Nguyệt",
+    "hoang-ngu-phuc": "Hoàng Ngũ Phúc", "ky-dong": "Kỳ Đồng", "ngo-noi": "Ngô Nội", "phu-luu": "Phù Lưu"}
 for c in clues:
     s = sites[c["site"]]
     core = CROSS_NAME.get(c["site"]) or s.get("cross_name") or summ.get(c["site"], {}).get("short") or s["name"]["vi"]

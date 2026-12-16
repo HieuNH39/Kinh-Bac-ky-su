@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/ky-dong/kyd-minh-hoa.webp",
+  "thumb": "media/ky-dong/kyd-minh-hoa-t.webp",
+  "mid": "media/ky-dong/kyd-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/ky-dong/kyd-minh-hoa.webp",
+   "thumb": "media/ky-dong/kyd-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền thờ Kỳ Đồng do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Kỳ Đồng temple drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền thờ Kỳ Đồng",
+    "en": "Đông Hồ–style illustration: the Kỳ Đồng temple"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

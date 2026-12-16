@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/hoang-ngu-phuc/hnp-minh-hoa.webp",
+  "thumb": "media/hoang-ngu-phuc/hnp-minh-hoa-t.webp",
+  "mid": "media/hoang-ngu-phuc/hnp-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/hoang-ngu-phuc/hnp-minh-hoa.webp",
+   "thumb": "media/hoang-ngu-phuc/hnp-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa sinh từ Hoàng Ngũ Phúc do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Hoàng Ngũ Phúc shrine drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: sinh từ Hoàng Ngũ Phúc",
+    "en": "Đông Hồ–style illustration: the Hoàng Ngũ Phúc shrine"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

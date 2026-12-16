@@ -28,8 +28,15 @@ def commons_photo(site_id, slug, url, page, credit, license, cap_vi, cap_en):
 SITES = [("chua-to", "CTO", "chùa Tổ", "Tổ Pagoda"), ("den-rong", "DR", "đền Rồng", "Rồng Temple"), ("chua-tam-son", "TS", "chùa Tam Sơn", "Tam Sơn Pagoda"),
          ("ngo-gia-tu", "NGT", "nhà lưu niệm Ngô Gia Tự", "the Ngô Gia Tự memorial house"), ("cao-lo-vuong", "CL", "đền Cao Lỗ Vương bên sông Đuống", "Cao Lỗ Vương temple by the Đuống"),
          ("dai-bai", "DBA", "làng đồng Đại Bái", "the Đại Bái bronze village"), ("keo-co-huu-chap", "HC", "hội kéo co Hữu Chấp", "the Hữu Chấp tug of war"),
-         ("than-nhan-trung", "TNT", "đền thờ Thân Nhân Trung", "the Thân Nhân Trung temple"), ("lang-ho-ngo", "HN", "lăng đá họ Ngọ", "the Ngọ stone tomb")]
+         ("than-nhan-trung", "TNT", "đền thờ Thân Nhân Trung", "the Thân Nhân Trung temple"), ("lang-ho-ngo", "HN", "lăng đá họ Ngọ", "the Ngọ stone tomb"),
+         # đợt 2
+         ("chua-dan", "CDN", "chùa Dận", "Dận Pagoda"), ("duong-loi", "DL", "đình, đền Miễu Dương Lôi", "Dương Lôi communal house and Miễu Temple"),
+         ("le-quang-dao", "LQD", "nhà lưu niệm Lê Quang Đạo", "the Lê Quang Đạo memorial house"), ("ho-ngo-vong-nguyet", "HNV", "nhà thờ năm tiến sĩ họ Ngô", "the temple of the five Ngô doctors"),
+         ("hoang-ngu-phuc", "HNP", "sinh từ Hoàng Ngũ Phúc", "the Hoàng Ngũ Phúc shrine"), ("ky-dong", "KYD", "đền thờ Kỳ Đồng", "the Kỳ Đồng temple"),
+         ("ngo-noi", "NN", "đình Ngô Nội", "Ngô Nội communal house"), ("phu-luu", "PL", "đình Phù Lưu và đường đá xanh", "Phù Lưu communal house and its stone lane")]
+ONLY = set(sys.argv[1:])   # chỉ ghi các di tích được nêu (để trống = tất cả)
 for sid, pfx, nvi, nen in SITES:
+    if ONLY and sid not in ONLY: continue
     cover, item = illus(sid, pfx, nvi, nen)
     meta = {"cover": cover, "gallery": [item], "photos": {}}
     if sid == "ngo-gia-tu":

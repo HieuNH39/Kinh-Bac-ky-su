@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/phu-luu/pl-minh-hoa.webp",
+  "thumb": "media/phu-luu/pl-minh-hoa-t.webp",
+  "mid": "media/phu-luu/pl-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/phu-luu/pl-minh-hoa.webp",
+   "thumb": "media/phu-luu/pl-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đình Phù Lưu và đường đá xanh do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Phù Lưu communal house and its stone lane drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đình Phù Lưu và đường đá xanh",
+    "en": "Đông Hồ–style illustration: Phù Lưu communal house and its stone lane"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

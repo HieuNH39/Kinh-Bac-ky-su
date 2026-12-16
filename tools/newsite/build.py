@@ -15,7 +15,12 @@ sys.path.insert(0, SRC)
 
 def load(name):
     m = importlib.import_module(name)
-    return m.SITE
+    site = m.SITE
+    idx = json.load(open(os.path.join(ROOT, "data", "index.json")))
+    clash = [x["id"] for x in idx["sites"] if x["prefix"] == site["prefix"] and x["id"] != site["id"]]
+    if clash:  # tiền tố trùng sẽ ghi đè tệp âm thanh của di tích khác
+        sys.exit(f"!! {site['id']}: trùng tiền tố {site['prefix']} với {clash}; hãy đổi tiền tố")
+    return site
 
 
 def words(paras):
