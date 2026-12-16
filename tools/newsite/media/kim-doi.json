@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/kim-doi/kdo-minh-hoa.webp",
+  "thumb": "media/kim-doi/kdo-minh-hoa-t.webp",
+  "mid": "media/kim-doi/kdo-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/kim-doi/kdo-minh-hoa.webp",
+   "thumb": "media/kim-doi/kdo-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa nhà thờ họ và văn chỉ làng Kim Đôi do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the family halls and scholars' shrine of Kim Đôi drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: nhà thờ họ và văn chỉ làng Kim Đôi",
+    "en": "Đông Hồ–style illustration: the family halls and scholars' shrine of Kim Đôi"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

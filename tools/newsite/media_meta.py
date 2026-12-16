@@ -33,7 +33,13 @@ SITES = [("chua-to", "CTO", "chùa Tổ", "Tổ Pagoda"), ("den-rong", "DR", "đ
          ("chua-dan", "CDN", "chùa Dận", "Dận Pagoda"), ("duong-loi", "DL", "đình, đền Miễu Dương Lôi", "Dương Lôi communal house and Miễu Temple"),
          ("le-quang-dao", "LQD", "nhà lưu niệm Lê Quang Đạo", "the Lê Quang Đạo memorial house"), ("ho-ngo-vong-nguyet", "HNV", "nhà thờ năm tiến sĩ họ Ngô", "the temple of the five Ngô doctors"),
          ("hoang-ngu-phuc", "HNP", "sinh từ Hoàng Ngũ Phúc", "the Hoàng Ngũ Phúc shrine"), ("ky-dong", "KYD", "đền thờ Kỳ Đồng", "the Kỳ Đồng temple"),
-         ("ngo-noi", "NN", "đình Ngô Nội", "Ngô Nội communal house"), ("phu-luu", "PL", "đình Phù Lưu và đường đá xanh", "Phù Lưu communal house and its stone lane")]
+         ("ngo-noi", "NN", "đình Ngô Nội", "Ngô Nội communal house"), ("phu-luu", "PL", "đình Phù Lưu và đường đá xanh", "Phù Lưu communal house and its stone lane"),
+         ("trau-lo", "TLO", "đình và đền làng Sổ (Trâu Lỗ)", "the communal house and temple of Sổ village (Trâu Lỗ)"),
+         ("kim-doi", "KDO", "nhà thờ họ và văn chỉ làng Kim Đôi", "the family halls and scholars' shrine of Kim Đôi"),
+         ("song-khe", "SKH", "đền thờ Tiến sĩ Đào Toàn Bân, Song Khê", "the temple of Doctor Đào Toàn Bân, Song Khê"),
+         ("am-vai", "AMV", "chùa Am Vãi trên núi Am Ni", "Am Vãi Pagoda on Am Ni mountain"),
+         ("ho-mai-dao-vien", "HMA", "nhà thờ bốn Tiến sĩ họ Mai", "the hall of the four Mai doctors"),
+         ("chua-cung-kiem", "CKM", "chùa Cung Kiệm", "Cung Kiệm Pagoda")]
 ONLY = set(sys.argv[1:])   # chỉ ghi các di tích được nêu (để trống = tất cả)
 for sid, pfx, nvi, nen in SITES:
     if ONLY and sid not in ONLY: continue

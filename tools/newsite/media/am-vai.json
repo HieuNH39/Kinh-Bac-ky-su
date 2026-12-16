@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/am-vai/amv-minh-hoa.webp",
+  "thumb": "media/am-vai/amv-minh-hoa-t.webp",
+  "mid": "media/am-vai/amv-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/am-vai/amv-minh-hoa.webp",
+   "thumb": "media/am-vai/amv-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa chùa Am Vãi trên núi Am Ni do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Am Vãi Pagoda on Am Ni mountain drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: chùa Am Vãi trên núi Am Ni",
+    "en": "Đông Hồ–style illustration: Am Vãi Pagoda on Am Ni mountain"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

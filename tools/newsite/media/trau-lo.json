@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/trau-lo/tlo-minh-hoa.webp",
+  "thumb": "media/trau-lo/tlo-minh-hoa-t.webp",
+  "mid": "media/trau-lo/tlo-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/trau-lo/tlo-minh-hoa.webp",
+   "thumb": "media/trau-lo/tlo-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đình và đền làng Sổ (Trâu Lỗ) do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the communal house and temple of Sổ village (Trâu Lỗ) drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đình và đền làng Sổ (Trâu Lỗ)",
+    "en": "Đông Hồ–style illustration: the communal house and temple of Sổ village (Trâu Lỗ)"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}
