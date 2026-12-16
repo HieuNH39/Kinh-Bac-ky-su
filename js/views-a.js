@@ -3,6 +3,7 @@ import { D, loadSite, audioItem, onLeave, findStop } from "./app.js";
 import { settings, progress, Geo, Player, logEvent, markArrived, store, nextFest, PASS } from "./core.js";
 import { esc, t, L, icon, gm, gmTerms, distLabel, stampSvg, stampState, gallery, wireGallery, toast, rankLabel, fmtDate, nonSvg } from "./ui.js";
 import { planCard, wireCard } from "./sodo.js";
+import { holdForVideo } from "./music.js";
 
 let post = [];
 export function afterRender() { const f = post; post = []; f.forEach((fn) => fn()); }
@@ -36,8 +37,10 @@ export function home() {
   const near = p ? [...sites].sort((a, b) => Geo.distance(p, a.gps) - Geo.distance(p, b.gps))[0] : null;
   const upcoming = D.index.sites.filter((s) => s.festival).map((s) => ({ s, d: nextFest(s.festival) }))
     .filter((x) => x.d).sort((a, b) => a.d - b.d)[0];
-  // Ảnh trong lòng nón: một buổi trình diễn quan họ (Chrisvomberg, Wikimedia Commons, CC BY-SA 3.0)
-  const heroImg = "img/brand/non-anh.webp"; // cắt vuông, 600 px, từ media/lang-diem/ld-quan-ho-trinh-dien.webp
+  // Ảnh trong lòng nón (v3.7): mặc định là logo Kinh Bắc Ký Sự; quản trị đổi ảnh chung qua data/index.json (hero.img),
+  // mỗi người có thể đổi ảnh riêng trên máy mình (lưu trong bộ nhớ trình duyệt).
+  const ownImg = store.get("heroImg", null);
+  const heroImg = ownImg || D.index.hero?.img || "img/brand/non-logo.webp";
   const quick = [
     ["#/routes", "route", "quickRoutes"], ["#/plan", "clock", "quickPlan"], ["#/food", "food", "quickFood"], ["#/festivals", "lantern", "quickFest"],
     ["#/timeline", "timeline", "quickTimeline"], ["#/passport", "passport", "quickPassport"], ["#/class", "class", "quickClass"], ["#/so-do", "plan", "quickPlans"],
@@ -46,12 +49,13 @@ export function home() {
   onLeave(() => { geoHook = null; });
   after(() => {
     document.getElementById("gpsBtn")?.addEventListener("click", () => { store.set("gpsWanted", true); Geo.start(); toast(t("gpsOn")); });
+    wireHeroImg();
   });
   return `<section class="stage">
     <div class="stage-in">
       <div class="stage-text">
         <p class="loi">${t("heroLyric")}</p>
-        <h1>${t("heroTitle")}</h1>
+        <h1 class="ten"><span class="ten-1">Kinh Bắc Ký Sự</span>${tenNet()}<span class="ten-2">${t("heroSub")}</span></h1>
         <p class="moi">${t("heroText")}</p>
         <div class="row">
         ${Geo.watching || settings.sim ? `<span class="tag cham">${icon("gps")} ${t("gpsOn")}${Geo.accuracy ? ` ±${Math.round(Geo.accuracy)} m` : ""}</span>`
@@ -59,7 +63,10 @@ export function home() {
           <a class="btn kinh" href="#/routes">${t("quickRoutes")}</a>
         </div>
       </div>
-      <figure class="non" style="margin-bottom:0">${nonSvg(heroImg)}<figcaption class="dem" style="text-align:center">${t("heroLabel")} · <a href="https://commons.wikimedia.org/wiki/File:Quan_Ho-Ensemble.JPG" target="_blank" rel="noopener">${t("heroPhoto")}</a></figcaption></figure>
+      <figure class="non" style="margin-bottom:0">${nonSvg(heroImg)}
+        <div class="non-doi"><label class="icon-btn" title="${t("heroChange")}"><input type="file" accept="image/*" id="heroFile" class="sr-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span class="sr-only">${t("heroChange")}</span></label>
+        ${ownImg ? `<button class="icon-btn" type="button" id="heroReset" title="${t("heroReset")}" aria-label="${t("heroReset")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>` : ""}</div>
+        <figcaption class="dem" style="text-align:center">${t("heroLabel", D.index.sites.filter((x) => !x.draft).length, D.index.routes.length)}${ownImg ? ` · ${t("heroOwn")}` : D.index.hero?.credit ? ` · ${esc(L(D.index.hero.credit))}` : ""}</figcaption></figure>
     </div>
   </section>
   <div class="wrap">
@@ -75,8 +82,53 @@ export function home() {
     <div class="hscroll">${D.index.routes.map(routeCard).join("")}</div>
     <div class="section"><h2>${t("allSites")}</h2><a href="#/map">${t("navMap")}</a></div>
     <div class="site-list">${(p ? [...sites].sort((a, b) => Geo.distance(p, a.gps) - Geo.distance(p, b.gps)) : sites).map(siteItem).join("")}</div>
-    <footer class="foot"><img src="img/brand/logo-dau-son.svg" alt=""><p>Kinh Bắc Ký Sự · Heritage Lens · v${esc(D.index.about?.app_version || "")}<br>STEMPETITION 2027 · <a href="#/about">${t("about")}</a></p></footer>
+    <footer class="foot"><img src="img/brand/logo-kbks.svg" alt=""><p>Kinh Bắc Ký Sự · Heritage Lens · v${esc(D.index.about?.app_version || "")}<br>STEMPETITION 2027 · <a href="#/about">${t("about")}</a></p></footer>
   </div>`;
+}
+// ---------- Video giới thiệu có sẵn trên YouTube (v3.7) ----------
+// Không tải gì từ YouTube cho tới khi người dùng bấm xem: ô video là một tấm bìa vẽ sẵn; bấm thì mới nhúng
+// trình phát youtube-nocookie.com. Luôn có nút mở thẳng trên YouTube và đường dẫn tìm thêm video.
+function ytSection(s) {
+  const vids = s.youtube || [];
+  const q = encodeURIComponent(`${s.name?.vi || ""} ${/bắc giang|hiệp hòa|yên thế|lạng giang|việt yên|yên dũng|lục nam|sơn động/i.test(JSON.stringify(s.address || "")) ? "Bắc Giang" : "Bắc Ninh"}`);
+  return `<div class="section"><h2>${t("ytTitle")}</h2></div>
+    ${vids.length ? `<div class="yt-list">${vids.map((v) => `<figure class="yt">
+      <div class="yt-frame" data-yt="${esc(v.id)}"><button class="yt-cover" type="button" data-yt-play="${esc(v.id)}" data-yt-title="${esc(v.title)}">
+        <span class="yt-btn">${icon("play")}</span><span class="yt-t">${esc(v.title)}</span><span class="sr-only">${t("ytPlay")}</span></button></div>
+      <figcaption><span class="tiny muted">${t("ytChannel")}: ${esc(v.channel)}</span>
+        <a class="small yt-open" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${icon("youtube")}${t("ytOpen")}</a></figcaption></figure>`).join("")}</div>` : ""}
+    <p class="small muted yt-note">${vids.length ? `${t("ytNote")} ` : ""}<a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">${icon("youtube")}${t("ytMore")}</a></p>`;
+}
+function wireYt(root) {
+  root.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.ytPlay, f = b.parentElement;
+    holdForVideo(); Player.audio.pause?.();
+    f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${esc(b.dataset.ytTitle)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    logEvent("youtube", { video: id });
+  }));
+}
+// Nét hoa văn dưới tên ứng dụng: hai đường cong như nét bút lông chụm về một bông sen nhỏ, vẽ dần khi mở trang
+function tenNet() {
+  return `<svg class="ten-net" viewBox="0 0 600 40" aria-hidden="true" focusable="false">
+    <path class="n1" d="M14 24C92 31 176 11 250 19c14 2 24 0 34-6"/><path class="n1" d="M586 24C508 31 424 11 350 19c-14 2-24 0-34-6"/>
+    <path class="sen" d="M300 4c7 6 10 12 10 17s-4 10-10 13c-6-3-10-8-10-13s3-11 10-17z"/><circle class="cham" cx="276" cy="24" r="3"/><circle class="cham" cx="324" cy="24" r="3"/></svg>`;
+}
+// Đổi ảnh trong lòng nón: cắt vuông giữa ảnh, thu về 600 px, lưu trên máy này
+function wireHeroImg() {
+  const f = document.getElementById("heroFile");
+  f?.addEventListener("change", async () => {
+    const file = f.files?.[0];
+    if (!file) return;
+    try {
+      const bmp = await createImageBitmap(file);
+      const side = Math.min(bmp.width, bmp.height), c = document.createElement("canvas");
+      c.width = c.height = Math.min(600, side);
+      c.getContext("2d").drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, c.width, c.height);
+      store.set("heroImg", c.toDataURL("image/jpeg", 0.86));
+      toast(t("heroChanged")); document.getElementById("view").innerHTML = home(); afterRender();
+    } catch { toast(t("heroFail")); }
+  });
+  document.getElementById("heroReset")?.addEventListener("click", () => { store.del("heroImg"); document.getElementById("view").innerHTML = home(); afterRender(); });
 }
 function routeCard(r) {
   const first = D.byId[r.sites[0]];
@@ -226,6 +278,7 @@ export async function sitePage(id, tab = "tour") {
     if (card) onLeave(wireCard(card, s));
     showTab(tab === "plan" ? "tour" : tab);
     markCached(s);
+    wireYt(document.getElementById("view"));
   });
   const nearby = D.index.sites.filter((x) => x.id !== id).map((x) => ({ x, d: Geo.distance(s.gps, x.gps) })).sort((a, b) => a.d - b.d).slice(0, 3);
   const byKind = {};
@@ -258,6 +311,7 @@ export async function sitePage(id, tab = "tour") {
         <div><h3>${esc(L(st.title))}</h3><div class="where">${esc(L(st.where) || "")}${st.photos?.some((p) => !p.todo) ? ` · ${st.photos.filter((p) => !p.todo).length} ${t("photos")}` : ""}</div></div></a>`).join("")}</div>
       ${s.video ? `<div class="section"><h2>${t("video")}</h2></div>
         <video controls preload="none" playsinline poster="${esc(s.video.poster || s.cover?.src || "")}"><source src="${esc(s.video.src)}" type="video/mp4">${s.video.vttText ? Object.entries(s.video.vttText).map(([lg, txt]) => `<track kind="subtitles" srclang="${lg}" src="data:text/vtt;charset=utf-8,${encodeURIComponent(txt)}" label="${lg === "vi" ? "Tiếng Việt" : lg.toUpperCase()}" default>`).join("") : ""}</video>` : ""}
+      ${ytSection(s)}
       ${s.gallery?.length ? `<div class="section"><h2>${t("photoBy")}</h2></div>${gallery(s.gallery, "site")}` : ""}
       <div class="section"><h2>${t("facts")}</h2></div>
       <div class="card"><div class="card-body"><dl class="facts">${(s.facts || []).map((f) => `<dt>${esc(L(f.k))}</dt><dd>${esc(L(f.v))}</dd>`).join("")}</dl></div></div>
@@ -346,7 +400,7 @@ export async function stopPage(stopId, fromQr) {
   const item = audioItem(s, st);
   if (fromQr) { const stamped = markArrived(siteId, "qr", null); if (stamped) setTimeout(() => toast(t("stampEarned")), 400); }
   logEvent("open_stop", { stop: stopId, site: siteId, source: fromQr ? "qr" : "tap" });
-  const text = st.text[settings.lang] || (settings.lang === "ko" ? st.text.en : null) || st.text.vi;
+  const text = st.text[settings.lang] || (!["vi", "en"].includes(settings.lang) ? st.text.en : null) || st.text.vi;
   const srcMap = Object.fromEntries((s.sources || []).map((x) => [x.id, x]));
   const allDone = () => s.stops.every((x) => progress.listened[x.id]);
   after(() => {
@@ -382,7 +436,7 @@ export async function stopPage(stopId, fromQr) {
         : `<p class="small muted" style="margin:0">${t("noAudio")}</p>`}
     </div>
     ${planCard(s, { focus: st.id })}
-    ${settings.lang === "ko" && !st.text.ko ? `<p class="note" style="margin-top:12px">${t("koNote")}</p>` : ""}
+    ${!["vi", "en"].includes(settings.lang) && !st.text[settings.lang] ? `<p class="note" style="margin-top:12px">${t("koNote")}</p>` : ""}
     ${st.thenNow ? `<div class="section"><h2>${t("thenNow")}</h2></div><div class="thennow"><img src="${esc(st.thenNow.now.src)}" alt="${t("now")}"><img class="old" src="${esc(st.thenNow.then.src)}" alt="${t("then")}"><span class="bar"></span>
       <span class="lbl" style="left:10px">${t("then")} · ${esc(st.thenNow.then.year || "")}</span><span class="lbl" style="right:10px">${t("now")}</span><input type="range" min="0" max="100" value="50" aria-label="${t("thenNow")}"></div>
       <p class="tiny muted">${esc(st.thenNow.then.credit || "")}</p>` : ""}

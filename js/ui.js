@@ -4,8 +4,10 @@ import { settings, progress, Geo } from "./core.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const t = (k, ...a) => { const v = UI[settings.lang]?.[k] ?? UI.vi[k] ?? k; return typeof v === "function" ? v(...a) : v; };
-/** Lấy chữ theo ngôn ngữ đang chọn; tiếng Hàn chưa có thì dùng tiếng Anh. */
-export const L = (o) => (o && typeof o === "object" && !Array.isArray(o) ? o[settings.lang] ?? (settings.lang === "ko" ? o.en : null) ?? o.vi : o);
+/** Lấy chữ theo ngôn ngữ đang chọn; tiếng Hàn, Trung, Thái chưa có thì dùng tiếng Anh. */
+export const L = (o) => (o && typeof o === "object" && !Array.isArray(o) ? o[settings.lang] ?? (settings.lang !== "vi" ? o.en : null) ?? o.vi : o);
+/** Ngôn ngữ chỉ có giao diện (Hàn, Trung, Thái): nội dung thuyết minh hiện bằng tiếng Anh. */
+export const uiOnly = () => !["vi", "en"].includes(settings.lang);
 
 const P = {
   home: "M12 3 2 11h3v9h5v-6h4v6h5v-9h3z",
@@ -46,6 +48,10 @@ const P = {
   volume: "M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z",
   volumeOff: "M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25a7 7 0 0 1-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9zM12 4 9.91 6.09 12 8.18z",
   share: "M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z",
+  trophy: "M7 3h10v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z",
+  music: "M9 4v10.6A3.5 3.5 0 1 0 11 17.7V8.3l8-2v6.3A3.5 3.5 0 1 0 21 15.7V2z",
+  youtube: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z",
+  external: "M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v8H3V5z",
   globe: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6C8.8 5.5 8.3 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z",
 };
 export const icon = (n, cls = "") => `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ? ` class="${cls}"` : ""}><path d="${P[n] || ""}"/></svg>`;
@@ -108,7 +114,7 @@ export function photoCredit(p) {
 }
 // Khung tranh Đông Hồ (v3.4): giấy điệp, viền mực, dải hoa thị đỏ son – xanh lá, góc hình thoi vàng hoa hòe, lời đề và dấu son
 const dhFrame = (inner, cap) => `<div class="dh"><div class="dh-vien"><div class="dh-anh">${inner}</div></div>
-  <div class="dh-cap"><span>${esc(cap || "")}</span><img class="dh-dau" src="img/brand/logo-dau-son.svg" alt=""></div></div>`;
+  <div class="dh-cap"><span>${esc(cap || "")}</span><img class="dh-dau" src="img/brand/logo-kbks.svg" alt=""></div></div>`;
 export function photoSource(p) {
   if (!p || p.todo) return "";
   const who = [p.credit, p.license].filter(Boolean).join(" · ");
@@ -169,7 +175,7 @@ export function download(name, text, type = "application/json") {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 export const rankLabel = (r) => ({ "dac-biet": t("rankDB"), "quoc-gia": t("rankQG"), unesco: t("rankUnesco"), pvt: t("rankPVT"), tinh: t("rankTinh") }[r] || "");
-export const fmtDate = (d) => d.toLocaleDateString(settings.lang === "vi" ? "vi-VN" : settings.lang === "ko" ? "ko-KR" : "en-GB", { weekday: "short", day: "numeric", month: "numeric", year: "numeric" });
+export const fmtDate = (d) => d.toLocaleDateString(({ vi: "vi-VN", ko: "ko-KR", zh: "zh-CN", th: "th-TH-u-ca-gregory" }[settings.lang] || "en-GB"), { weekday: "short", day: "numeric", month: "numeric", year: "numeric" });
 
 // Nón quai thao nhìn chính diện (v3.3): ảnh nằm trong lòng nón, vành rơm có vòng và nan, hai quai hồng điều có tua.
 export function nonSvg(img) {

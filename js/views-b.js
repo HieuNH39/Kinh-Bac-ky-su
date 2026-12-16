@@ -62,7 +62,7 @@ export function passport() {
   const done = sites.filter((s) => progress.stamped[s.id]).length;
   later(() => document.getElementById("certBtn")?.addEventListener("click", makeCert));
   return `<div class="wrap" style="padding-top:14px">
-    <div class="passport-head"><img src="img/brand/logo-dau-son.svg" alt="" style="width:56px;margin:0 auto 8px;border:2px solid #fbf7ef;border-radius:8px">
+    <div class="passport-head"><img src="img/brand/logo-kbks.svg" alt="" style="width:56px;margin:0 auto 8px;border:2px solid #fbf7ef;border-radius:8px">
       <h1>${t("passport")}</h1><p style="margin:0">${t("passportText")}</p><p style="margin:8px 0 0;font:800 1.4rem var(--display)">${t("stampsCount", done, sites.length)}</p></div>
     ${D.index.routes.map((r) => `<div class="section"><h2>${r.num}. ${esc(L(r.name))}</h2></div>
       <div class="stamps">${r.sites.map((id) => D.byId[id]).filter(Boolean).map((s) => {
@@ -97,7 +97,7 @@ async function makeCert() {
     for (let i = 0; i < ny; i++) { g.drawImage(vien, 0, 20, 20, 20, X, Y + B + i * sy, B, sy); g.drawImage(vien, 40, 20, 20, 20, X + FW - B, Y + B + i * sy, B, sy); }
   }
   g.strokeStyle = "#1e1b18"; g.lineWidth = 4; g.strokeRect(X, Y, FW, FH);
-  const logo = new Image(); logo.src = "img/brand/logo-dau-son.svg"; await logo.decode().catch(() => {});
+  const logo = new Image(); logo.src = "img/brand/logo-kbks.svg"; await logo.decode().catch(() => {});
   if (logo.naturalWidth) g.drawImage(logo, W / 2 - 55, 80, 110, 110);
   g.fillStyle = "#1e1b18"; g.textAlign = "center";
   g.font = "700 60px 'Cormorant Garamond', serif"; g.fillText(t("certificate").toUpperCase(), W / 2, 260);
@@ -341,7 +341,7 @@ export function about() {
   const a = D.index.about || {};
   const st = D.index.stats || {};
   return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("about")}</h2></div>
-    <div class="card framed"><div class="card-body"><div class="row"><img src="img/brand/logo-dau-son.svg" alt="" style="width:56px;border-radius:8px"><div><h3 style="margin:0">Kinh Bắc Ký Sự</h3><span class="small muted">Heritage Lens · STEMPETITION 2027</span></div></div>
+    <div class="card framed"><div class="card-body"><div class="row"><img src="img/brand/logo-kbks.svg" alt="" style="width:56px;border-radius:8px"><div><h3 style="margin:0">Kinh Bắc Ký Sự</h3><span class="small muted">Heritage Lens · STEMPETITION 2027</span></div></div>
       <p style="margin-top:12px">${esc(L(a.intro) || "")}</p>
       <p class="small"><b>${st.sites || 0}</b> ${t("allSites").toLowerCase()} · <b>${st.stops || 0}</b> ${t("stops", "").trim()} · <b>${st.photos || 0}</b> ${t("photoBy").toLowerCase()} · <b>${st.quiz || 0}</b> ${t("quiz").toLowerCase()} · <b>${st.sources || 0}</b> ${t("sources").toLowerCase()}</p></div></div>
     <div class="section"><h2>${t("howMade")}</h2></div>

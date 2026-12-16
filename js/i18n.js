@@ -1,8 +1,11 @@
-// Chữ trên giao diện: tiếng Việt, tiếng Anh, tiếng Hàn. Nội dung thuyết minh nằm trong data/.
+// Chữ trên giao diện: tiếng Việt, tiếng Anh, tiếng Hàn; tiếng Trung giản thể và tiếng Thái ở i18n-zh.js, i18n-th.js (tải khi chọn).
+// Nội dung thuyết minh nằm trong data/ (tiếng Việt, tiếng Anh).
 export const LANGS = [
   { id: "vi", label: "VI", name: "Tiếng Việt" },
   { id: "en", label: "EN", name: "English" },
   { id: "ko", label: "KO", name: "한국어" },
+  { id: "zh", label: "中文", name: "简体中文" },
+  { id: "th", label: "TH", name: "ภาษาไทย" },
 ];
 
 export const UI = {
@@ -41,7 +44,7 @@ export const UI = {
     passport: "Hộ chiếu di sản Kinh Bắc", passportText: "Mỗi di tích một dấu son: đến tận nơi và vượt qua đố vui.",
     stampsCount: (a, b) => `${a}/${b} dấu son`, visited: "Đã đến", quizPassed: "Đã vượt đố vui", badges: "Huy hiệu tuyến",
     certificate: "Giấy chứng nhận", yourName: "Tên của bạn", makeCert: "Tạo giấy chứng nhận", shareCert: "Lưu ảnh",
-    timeline: "Dòng thời gian Kinh Bắc", timelineText: "31 di tích xếp theo niên đại khởi dựng hoặc sự kiện gắn liền.",
+    timeline: "Dòng thời gian Kinh Bắc", timelineText: "Các di tích xếp theo niên đại khởi dựng hoặc sự kiện gắn liền.",
     festivals: "Lịch lễ hội", festText: "Ngày âm lịch được đổi sang dương lịch tự động.", daysLeft: (n) => (n === 0 ? "Hôm nay" : `Còn ${n} ngày`),
     addCal: "Thêm vào lịch", lunar: (d, m) => `${d}/${m} âm lịch`,
     food: "Ẩm thực và đặc sản", foodText: "Món ngon, quà quê và làng nghề gần các di tích.", kindMon: "Món ăn", kindQua: "Quà mang về", kindCraft: "Làng nghề",
@@ -98,7 +101,7 @@ export const UI = {
     passport: "Kinh Bắc Heritage Passport", passportText: "One red seal per site: visit in person and pass the quiz.",
     stampsCount: (a, b) => `${a}/${b} seals`, visited: "Visited", quizPassed: "Quiz passed", badges: "Route badges",
     certificate: "Certificate", yourName: "Your name", makeCert: "Create certificate", shareCert: "Save image",
-    timeline: "Kinh Bắc timeline", timelineText: "The 31 sites ordered by founding date or key event.",
+    timeline: "Kinh Bắc timeline", timelineText: "Sites ordered by founding date or key event.",
     festivals: "Festival calendar", festText: "Lunar dates are converted to the solar calendar automatically.", daysLeft: (n) => (n === 0 ? "Today" : `In ${n} days`),
     addCal: "Add to calendar", lunar: (d, m) => `lunar ${d}/${m}`,
     food: "Food and specialties", foodText: "Local dishes, gifts and craft villages near the sites.", kindMon: "Dish", kindQua: "Gift", kindCraft: "Craft village",
@@ -155,7 +158,7 @@ export const UI = {
     passport: "낀박 문화유산 여권", passportText: "유적마다 붉은 도장 하나: 직접 방문하고 퀴즈를 통과하세요.",
     stampsCount: (a, b) => `도장 ${a}/${b}`, visited: "방문함", quizPassed: "퀴즈 통과", badges: "코스 배지",
     certificate: "인증서", yourName: "이름", makeCert: "인증서 만들기", shareCert: "이미지 저장",
-    timeline: "낀박 연표", timelineText: "유적 31곳을 창건 연대나 관련 사건 순으로 정리했습니다.",
+    timeline: "낀박 연표", timelineText: "유적을 창건 연대나 관련 사건 순으로 정리했습니다.",
     festivals: "축제 달력", festText: "음력 날짜를 양력으로 자동 변환합니다.", daysLeft: (n) => (n === 0 ? "오늘" : `${n}일 남음`),
     addCal: "캘린더에 추가", lunar: (d, m) => `음력 ${m}월 ${d}일`,
     food: "음식과 특산물", foodText: "유적 주변의 음식, 선물, 공예 마을.", kindMon: "음식", kindQua: "선물", kindCraft: "공예 마을",
@@ -178,3 +181,38 @@ export const UI = {
     era: "연대", rankDB: "국가 특별 유적", rankQG: "국가 유적", rankUnesco: "세계유산", rankPVT: "무형유산", rankTinh: "성급 유적",
   },
 };
+
+// ---------- v3.7: tên ở trang chủ, đổi ảnh trong nón, danh mục bên trái, nhạc, video YouTube, chọn ngôn ngữ ----------
+Object.assign(UI.vi, {
+  heroSub: "Thuyết minh di sản xứ Kinh Bắc", heroLabel: (n, r) => `${n} di tích, ${r} tuyến tham quan`,
+  heroChange: "Đổi ảnh trong nón", heroReset: "Dùng lại logo", heroChanged: "Đã đổi ảnh. Ảnh chỉ lưu trên máy này.", heroFail: "Không mở được ảnh này, hãy thử ảnh khác.", heroOwn: "Ảnh của bạn",
+  menu: "Danh mục", menuOpen: "Mở danh mục tính năng", sideExplore: "Khám phá", sideLearn: "Học và chơi", sideTrip: "Đi tham quan", sideApp: "Ứng dụng",
+  arena: "Đấu trường Kinh Bắc", arenaText: "Trò chơi đố vui về di sản Kinh Bắc", langPick: "Chọn ngôn ngữ",
+  music: "Nhạc quan họ", musicPlay: "Phát nhạc", musicPause: "Tạm dừng nhạc", musicNext: "Bài tiếp", musicPrev: "Bài trước", musicList: "Danh sách bài hát",
+  musicAuto: "Tự phát khi mở ứng dụng", musicEmpty: "Chưa có bài hát. Quản trị viên tải tệp mp3 vào thư mục music và ghi tên bài vào music/playlist.json.",
+  musicMissing: (x) => `Chưa có tệp nhạc cho bài “${x}”.`, musicDuck: "Nhạc tự nhỏ lại khi đang nghe thuyết minh.", musicVol: "Âm lượng nhạc", musicPerformer: "Trình bày",
+  ytTitle: "Video giới thiệu trên YouTube", ytMore: "Tìm thêm video về di tích này trên YouTube", ytPlay: "Xem tại đây", ytOpen: "Mở trên YouTube", ytChannel: "Kênh",
+  ytNote: "Video của các đài truyền hình và kênh chính thức, phát từ YouTube nên cần có mạng. YouTube chỉ được tải khi bạn bấm xem.",
+});
+Object.assign(UI.en, {
+  heroSub: "Heritage guide to the land of Kinh Bắc", heroLabel: (n, r) => `${n} sites, ${r} routes`,
+  heroChange: "Change the picture in the hat", heroReset: "Restore the logo", heroChanged: "Picture changed. It is kept on this device only.", heroFail: "Could not open this picture; try another one.", heroOwn: "Your picture",
+  menu: "Menu", menuOpen: "Open the feature menu", sideExplore: "Explore", sideLearn: "Learn and play", sideTrip: "Plan a visit", sideApp: "App",
+  arena: "Kinh Bắc Arena", arenaText: "Quiz games about Kinh Bắc heritage", langPick: "Choose language",
+  music: "Quan họ music", musicPlay: "Play music", musicPause: "Pause music", musicNext: "Next song", musicPrev: "Previous song", musicList: "Playlist",
+  musicAuto: "Play when the app opens", musicEmpty: "No songs yet. The administrator adds mp3 files to the music folder and lists them in music/playlist.json.",
+  musicMissing: (x) => `The file for “${x}” has not been uploaded yet.`, musicDuck: "Music fades down while a narration plays.", musicVol: "Music volume", musicPerformer: "Performed by",
+  ytTitle: "Introduction videos on YouTube", ytMore: "Find more videos of this site on YouTube", ytPlay: "Watch here", ytOpen: "Open on YouTube", ytChannel: "Channel",
+  ytNote: "Videos from broadcasters and official channels, streamed from YouTube, so an internet connection is needed. YouTube loads only when you press play.",
+});
+Object.assign(UI.ko, {
+  heroSub: "낀박 지방 유산 해설", heroLabel: (n, r) => `유적 ${n}곳, 코스 ${r}개`,
+  heroChange: "모자 속 사진 바꾸기", heroReset: "로고로 되돌리기", heroChanged: "사진을 바꿨습니다. 이 기기에만 저장됩니다.", heroFail: "이 사진을 열 수 없습니다. 다른 사진을 선택하세요.", heroOwn: "내 사진",
+  menu: "메뉴", menuOpen: "기능 메뉴 열기", sideExplore: "둘러보기", sideLearn: "배우고 놀기", sideTrip: "여행 준비", sideApp: "앱",
+  arena: "낀박 아레나", arenaText: "낀박 유산 퀴즈 게임", langPick: "언어 선택",
+  music: "꽌호 음악", musicPlay: "음악 재생", musicPause: "음악 일시정지", musicNext: "다음 곡", musicPrev: "이전 곡", musicList: "재생 목록",
+  musicAuto: "앱을 열 때 자동 재생", musicEmpty: "아직 노래가 없습니다. 관리자가 music 폴더에 mp3 파일을 올리면 재생됩니다.",
+  musicMissing: (x) => `“${x}” 파일이 아직 없습니다.`, musicDuck: "해설이 재생되는 동안 음악 소리가 줄어듭니다.", musicVol: "음악 음량", musicPerformer: "노래",
+  ytTitle: "YouTube 소개 영상", ytMore: "YouTube에서 이 유적의 영상 더 찾기", ytPlay: "여기서 보기", ytOpen: "YouTube에서 열기", ytChannel: "채널",
+  ytNote: "방송사와 공식 채널의 영상으로 YouTube에서 재생되므로 인터넷이 필요합니다. 재생을 누를 때만 YouTube를 불러옵니다.",
+});

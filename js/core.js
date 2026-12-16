@@ -10,7 +10,7 @@ export const store = {
 };
 
 export const settings = Object.assign(
-  { lang: (navigator.language || "vi").startsWith("vi") ? "vi" : (navigator.language || "").startsWith("ko") ? "ko" : "en",
+  { lang: ((l) => (["vi", "ko", "zh", "th"].find((x) => l.startsWith(x)) || "en"))((navigator.language || "vi").toLowerCase()),
     theme: "auto", size: "vua", speed: 1, volume: 1, autoplay: true, sim: "" },
   store.get("settings", {}),
 );

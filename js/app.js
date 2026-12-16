@@ -1,9 +1,11 @@
 // Kinh Bắc Ký Sự – điều khiển chính: tải dữ liệu, chuyển trang theo địa chỉ sau dấu #, định vị, trình phát.
-import { LANGS } from "./i18n.js";
+import { LANGS, UI } from "./i18n.js";
 import { settings, saveSettings, progress, Geo, Player, logEvent, markArrived, store } from "./core.js";
 import { esc, t, L, icon, toast, seekIcon, shareLink } from "./ui.js";
 import * as A from "./views-a.js";
 import * as B from "./views-b.js";
+import { initShell, drawSide } from "./shell.js";
+import { initMusic, openMusic } from "./music.js";
 
 const view = document.getElementById("view");
 export const D = { index: null, sites: {}, byId: {}, routes: {}, food: {} };
@@ -32,9 +34,9 @@ export function findStop(stopId) {
   return s ? s.id : null;
 }
 export function audioItem(site, stop) {
-  const src = stop.audio?.[settings.lang] || (settings.lang === "ko" ? stop.audio?.en : null);
+  const src = stop.audio?.[settings.lang] || (!["vi", "en"].includes(settings.lang) ? stop.audio?.en : null);
   if (!src) return null;
-  return { id: stop.id, siteId: site.id, siteName: L(site.name), src, title: `${L(stop.title)}`, href: stop.kind === "intro" ? `#/site/${site.id}` : `#/stop/${stop.id}`, art: stop.photos?.find((p) => p.thumb)?.thumb || site.cover?.thumb || "img/brand/logo-dau-son.svg" };
+  return { id: stop.id, siteId: site.id, siteName: L(site.name), src, title: `${L(stop.title)}`, href: stop.kind === "intro" ? `#/site/${site.id}` : `#/stop/${stop.id}`, art: stop.photos?.find((p) => p.thumb)?.thumb || site.cover?.thumb || "img/brand/logo-kbks.svg" };
 }
 
 // ---------- Định tuyến ----------
@@ -138,8 +140,18 @@ function applySettings() {
   document.querySelector(".brand small").textContent = t("tagline");
   const labels = { home: "navHome", map: "navMap", routes: "navRoutes", passport: "navPassport", more: "navMore" };
   document.querySelectorAll(".nav a").forEach((a) => { a.querySelector("span").textContent = t(labels[a.dataset.nav]); });
+  document.getElementById("menuBtn")?.setAttribute("aria-label", t("menuOpen"));
+  document.getElementById("musicBtn")?.setAttribute("aria-label", t("music"));
+  document.getElementById("side")?.setAttribute("aria-label", t("menu"));
+  if (document.getElementById("side")?.innerHTML) drawSide();
 }
-export function setLang(id) {
+// Tiếng Trung, tiếng Thái (v3.7): bộ chữ giao diện nằm ở tệp riêng, chỉ tải khi chọn
+async function ensureLang(id) {
+  if (UI[id]) return true;
+  try { const m = await import(`./i18n-${id}.js`); UI[id] = m.default; return true; } catch { return false; }
+}
+export async function setLang(id) {
+  if (!(await ensureLang(id))) { toast("Không tải được ngôn ngữ này / Could not load this language"); return; }
   settings.lang = id; saveSettings(); applySettings(); logEvent("lang", {}); render();
 }
 
@@ -298,12 +310,11 @@ async function boot() {
   Player.init();
   Player.on(drawMini);
   Geo.on(() => { checkNearby(); A.onGeo?.(); });
+  if (!LANGS.some((l) => l.id === settings.lang) || !(await ensureLang(settings.lang))) settings.lang = "en";
   applySettings();
-  document.getElementById("langBtn").addEventListener("click", () => {
-    const i = LANGS.findIndex((l) => l.id === settings.lang);
-    setLang(LANGS[(i + 1) % LANGS.length].id);
-  });
+  initShell({ setLang, openMusic });
   await loadIndex();
+  initMusic();
   if (settings.sim) { const s = D.byId[settings.sim]; if (s) Geo.simulate(s.gps); }
   if (store.get("gpsWanted", false)) Geo.start();
   addEventListener("hashchange", render);

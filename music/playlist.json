@@ -1,0 +1,12 @@
+{
+  "autoplay": "khach-den-choi-nha",
+  "songs": [
+    {
+      "id": "khach-den-choi-nha",
+      "title": "Khách đến chơi nhà",
+      "kind": "Quan họ Bắc Ninh",
+      "performer": "",
+      "file": "music/khach-den-choi-nha.mp3"
+    }
+  ]
+}

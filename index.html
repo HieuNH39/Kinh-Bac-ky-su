@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kinh Bắc Ký Sự – Thuyết minh di sản xứ Kinh Bắc</title>
-<meta name="description" content="Ứng dụng thuyết minh tự động theo vị trí cho 31 di tích xứ Kinh Bắc: giọng đọc, ảnh, đố vui, hộ chiếu di sản, lịch trình, ẩm thực. Dùng được khi không có mạng.">
+<meta name="description" content="Ứng dụng thuyết minh tự động theo vị trí cho các di tích xứ Kinh Bắc: giọng đọc, ảnh, đố vui, hộ chiếu di sản, lịch trình, ẩm thực. Dùng được khi không có mạng.">
 <meta name="theme-color" content="#f7f2e9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13110f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,18 +12,25 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/cormorant-garamond-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/brand/non-anh.webp" as="image">
+<link rel="preload" href="img/brand/non-logo.webp" as="image">
+<link rel="preload" href="fonts/great-vibes-kbks.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <div class="nen" aria-hidden="true"><i class="may m1"></i><i class="may m2"></i><i class="may m3"></i><i class="dinh"></i></div>
 <header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Mở danh mục tính năng" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h12v2H3zm0 5h18v2H3z"/></svg></button>
   <button class="icon-btn back-btn" id="backBtn" type="button" aria-label="Quay lại" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
-  <a class="brand" href="#/"><img src="img/brand/logo-dau-son.svg" alt=""><span><b>Kinh Bắc Ký Sự</b><small>Thuyết minh di sản xứ Kinh Bắc</small></span></a>
+  <a class="brand" href="#/"><img src="img/brand/logo-kbks.svg" alt=""><span><b>Kinh Bắc Ký Sự</b><small>Thuyết minh di sản xứ Kinh Bắc</small></span></a>
   <span class="spacer"></span>
-  <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="VI – Ngôn ngữ / Language">VI</button>
+  <button class="icon-btn music-btn" id="musicBtn" type="button" aria-label="Nhạc quan họ" aria-controls="musicPop" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v10.6A3.5 3.5 0 1 0 11 17.7V8.3l8-2v6.3A3.5 3.5 0 1 0 21 15.7V2z"/></svg><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></button>
+  <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="VI – Ngôn ngữ / Language" aria-haspopup="true" aria-expanded="false">VI</button>
+  <div class="pop lang-pop" id="langPop" hidden></div>
+  <div class="pop music-pop" id="musicPop" hidden></div>
 </header>
+<aside class="side" id="side" aria-label="Danh mục tính năng"></aside>
+<div class="side-scrim" id="sideScrim" hidden></div>
 <div class="banner" id="banner" role="status" hidden></div>
 <main id="view" tabindex="-1"><div class="wrap empty">Đang tải…</div></main>
 <div class="mini" id="mini" role="region" aria-label="Trình phát">
