@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/keo-co-huu-chap/hc-minh-hoa.webp",
+  "thumb": "media/keo-co-huu-chap/hc-minh-hoa-t.webp",
+  "mid": "media/keo-co-huu-chap/hc-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/keo-co-huu-chap/hc-minh-hoa.webp",
+   "thumb": "media/keo-co-huu-chap/hc-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa hội kéo co Hữu Chấp do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Hữu Chấp tug of war drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: hội kéo co Hữu Chấp",
+    "en": "Đông Hồ–style illustration: the Hữu Chấp tug of war"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

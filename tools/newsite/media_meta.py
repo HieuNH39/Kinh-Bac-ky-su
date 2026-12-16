@@ -1,0 +1,44 @@
+"""Ghi tools/newsite/media/<id>.json: bìa minh họa, mục minh họa trong thư viện ảnh, ảnh tự do bản quyền đã chọn."""
+import io, json, os, sys, urllib.request
+from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
+from _h import T, TODO
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+UA = "KinhBacKySu/3.9 (https://hieunh39.github.io/Kinh-Bac-ky-su/; student heritage app)"
+
+def illus(site_id, pfx, name_vi, name_en):
+    base = f"media/{site_id}/{pfx.lower()}-minh-hoa"
+    cover = {"src": base + ".webp", "thumb": base + "-t.webp", "mid": base + "-m.webp"}
+    item = {"src": base + ".webp", "thumb": base + "-t.webp",
+            "caption": T(f"Tranh minh họa {name_vi} do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+                         f"An illustration of {name_en} drawn by the app (not a photograph; not an accurate depiction)"),
+            "alt": T(f"Tranh minh họa phong cách màu tranh Đông Hồ: {name_vi}", f"Đông Hồ–style illustration: {name_en}"),
+            "credit": "Kinh Bắc Ký Sự (tranh minh họa)", "license": "CC BY 4.0", "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"}
+    return cover, item
+
+def commons_photo(site_id, slug, url, page, credit, license, cap_vi, cap_en):
+    d = os.path.join(ROOT, "media", site_id); os.makedirs(d, exist_ok=True)
+    raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60).read()
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    for suf, w in (("", 1400), ("-t", 480)):
+        ww = min(w, im.width); im.resize((ww, round(im.height * ww / im.width)), Image.LANCZOS).save(os.path.join(d, f"{slug}{suf}.webp"), "WEBP", quality=80, method=5)
+    return {"src": f"media/{site_id}/{slug}.webp", "thumb": f"media/{site_id}/{slug}-t.webp", "caption": T(cap_vi, cap_en), "alt": T(cap_vi, cap_en),
+            "credit": credit, "license": license, "url": page}
+
+SITES = [("chua-to", "CTO", "chùa Tổ", "Tổ Pagoda"), ("den-rong", "DR", "đền Rồng", "Rồng Temple"), ("chua-tam-son", "TS", "chùa Tam Sơn", "Tam Sơn Pagoda"),
+         ("ngo-gia-tu", "NGT", "nhà lưu niệm Ngô Gia Tự", "the Ngô Gia Tự memorial house"), ("cao-lo-vuong", "CL", "đền Cao Lỗ Vương bên sông Đuống", "Cao Lỗ Vương temple by the Đuống"),
+         ("dai-bai", "DBA", "làng đồng Đại Bái", "the Đại Bái bronze village"), ("keo-co-huu-chap", "HC", "hội kéo co Hữu Chấp", "the Hữu Chấp tug of war"),
+         ("than-nhan-trung", "TNT", "đền thờ Thân Nhân Trung", "the Thân Nhân Trung temple"), ("lang-ho-ngo", "HN", "lăng đá họ Ngọ", "the Ngọ stone tomb")]
+for sid, pfx, nvi, nen in SITES:
+    cover, item = illus(sid, pfx, nvi, nen)
+    meta = {"cover": cover, "gallery": [item], "photos": {}}
+    if sid == "ngo-gia-tu":
+      try:
+        ph = commons_photo(sid, "ngt-chan-dung", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/%C3%94ng_Ng%C3%B4_Gia_T%E1%BB%B1.jpg/250px-%C3%94ng_Ng%C3%B4_Gia_T%E1%BB%B1.jpg",
+                           "https://commons.wikimedia.org/wiki/File:%C3%94ng_Ng%C3%B4_Gia_T%E1%BB%B1.jpg", "Không rõ tác giả (trước 1935)", "Public domain",
+                           "Chân dung Ngô Gia Tự (1908 – 1935)", "Portrait of Ngô Gia Tự (1908–1935)")
+        meta["photos"]["00"] = [ph, TODO("Cổng nhà lưu niệm Ngô Gia Tự", "Gate of the Ngô Gia Tự memorial house")]
+      except Exception as e:
+        print("bỏ qua ảnh chân dung:", e)
+    json.dump(meta, open(os.path.join(os.path.dirname(__file__), "media", sid + ".json"), "w"), ensure_ascii=False, indent=1)
+    print("ok", sid)

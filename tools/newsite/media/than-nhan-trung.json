@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/than-nhan-trung/tnt-minh-hoa.webp",
+  "thumb": "media/than-nhan-trung/tnt-minh-hoa-t.webp",
+  "mid": "media/than-nhan-trung/tnt-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/than-nhan-trung/tnt-minh-hoa.webp",
+   "thumb": "media/than-nhan-trung/tnt-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền thờ Thân Nhân Trung do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Thân Nhân Trung temple drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền thờ Thân Nhân Trung",
+    "en": "Đông Hồ–style illustration: the Thân Nhân Trung temple"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

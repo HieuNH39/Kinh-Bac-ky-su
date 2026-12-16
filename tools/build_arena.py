@@ -128,7 +128,10 @@ CROSS_NAME = {"chua-tieu": "Chùa Tiêu", "den-do": "Đền Đô", "dinh-bang": 
     "luy-lau": "Luy Lâu", "ba-chua-kho": "Bà Chúa Kho", "hoi-lim": "Hội Lim", "lang-diem": "Làng Diềm", "thanh-bac-ninh": "Thành Bắc Ninh",
     "van-mieu-bac-ninh": "Văn Miếu", "atk2-hiep-hoa": "Hiệp Hòa", "bo-da": "Bổ Đà", "tho-ha": "Thổ Hà", "phu-lao": "Phù Lão", "tien-luc": "Tiên Lục",
     "xuong-giang": "Xương Giang", "yen-the": "Yên Thế", "tay-yen-tu": "Tây Yên Tử", "vinh-nghiem": "Vĩnh Nghiêm", "den-xa": "Đền Xà",
-    "dinh-huong": "Dinh Hương", "lo-hanh": "Lỗ Hạnh", "le-van-thinh": "Lê Văn Thịnh", "nui-dam": "Núi Dạm", "phu-lang": "Phù Lãng"}
+    "dinh-huong": "Dinh Hương", "lo-hanh": "Lỗ Hạnh", "le-van-thinh": "Lê Văn Thịnh", "nui-dam": "Núi Dạm", "phu-lang": "Phù Lãng",
+    # v3.9
+    "chua-to": "Chùa Tổ", "den-rong": "Đền Rồng", "chua-tam-son": "Tam Sơn", "ngo-gia-tu": "Ngô Gia Tự", "cao-lo-vuong": "Cao Lỗ",
+    "dai-bai": "Đại Bái", "keo-co-huu-chap": "Hữu Chấp", "than-nhan-trung": "Thân Nhân Trung", "lang-ho-ngo": "Họ Ngọ"}
 for c in clues:
     s = sites[c["site"]]
     core = CROSS_NAME.get(c["site"]) or s.get("cross_name") or summ.get(c["site"], {}).get("short") or s["name"]["vi"]

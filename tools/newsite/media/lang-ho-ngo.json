@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/lang-ho-ngo/hn-minh-hoa.webp",
+  "thumb": "media/lang-ho-ngo/hn-minh-hoa-t.webp",
+  "mid": "media/lang-ho-ngo/hn-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/lang-ho-ngo/hn-minh-hoa.webp",
+   "thumb": "media/lang-ho-ngo/hn-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa lăng đá họ Ngọ do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Ngọ stone tomb drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: lăng đá họ Ngọ",
+    "en": "Đông Hồ–style illustration: the Ngọ stone tomb"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

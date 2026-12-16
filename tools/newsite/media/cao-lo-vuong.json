@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/cao-lo-vuong/cl-minh-hoa.webp",
+  "thumb": "media/cao-lo-vuong/cl-minh-hoa-t.webp",
+  "mid": "media/cao-lo-vuong/cl-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/cao-lo-vuong/cl-minh-hoa.webp",
+   "thumb": "media/cao-lo-vuong/cl-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền Cao Lỗ Vương bên sông Đuống do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Cao Lỗ Vương temple by the Đuống drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền Cao Lỗ Vương bên sông Đuống",
+    "en": "Đông Hồ–style illustration: Cao Lỗ Vương temple by the Đuống"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

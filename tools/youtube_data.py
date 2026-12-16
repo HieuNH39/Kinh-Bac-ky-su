@@ -16,6 +16,9 @@ PICKS = {
     "phu-lang": ["3Mjatwce4FA", "0pA2AHfU19k"], "kinh-duong-vuong": ["SPVE5aco0xc"], "xuong-giang": ["90Le588Lh0Q"],
     "atk2-hiep-hoa": ["h40whYHr67M"], "den-xa": ["5JMxbGa8tLk"], "le-van-thinh": ["8B6suQrF13w"],
     "tien-luc": ["kqLOSsyhK8c", "WxLBAFLkrw0"],
+    # v3.9 – di tích bổ sung đợt 1
+    "chua-to": ["bxPmzdEopBs"], "den-rong": ["MFGh0HvjX4Q"], "chua-tam-son": ["-7z1dl7T7lw"], "ngo-gia-tu": ["J-N0ulU0H7o"],
+    "cao-lo-vuong": ["CQXhmkR5cK8"], "dai-bai": ["d95sTwXWz8w", "wWnCrmMHSPc"], "than-nhan-trung": ["M98C8_Wsfzk", "a4ikm_4rI0Q"],
 }
 CACHE = Path(__file__).with_name("youtube_cache.json")
 

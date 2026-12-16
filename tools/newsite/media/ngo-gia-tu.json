@@ -1,0 +1,50 @@
+{
+ "cover": {
+  "src": "media/ngo-gia-tu/ngt-minh-hoa.webp",
+  "thumb": "media/ngo-gia-tu/ngt-minh-hoa-t.webp",
+  "mid": "media/ngo-gia-tu/ngt-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/ngo-gia-tu/ngt-minh-hoa.webp",
+   "thumb": "media/ngo-gia-tu/ngt-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa nhà lưu niệm Ngô Gia Tự do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Ngô Gia Tự memorial house drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: nhà lưu niệm Ngô Gia Tự",
+    "en": "Đông Hồ–style illustration: the Ngô Gia Tự memorial house"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {
+  "00": [
+   {
+    "src": "media/ngo-gia-tu/ngt-chan-dung.webp",
+    "thumb": "media/ngo-gia-tu/ngt-chan-dung-t.webp",
+    "caption": {
+     "vi": "Chân dung Ngô Gia Tự (1908 – 1935)",
+     "en": "Portrait of Ngô Gia Tự (1908–1935)"
+    },
+    "alt": {
+     "vi": "Chân dung Ngô Gia Tự (1908 – 1935)",
+     "en": "Portrait of Ngô Gia Tự (1908–1935)"
+    },
+    "credit": "Không rõ tác giả (trước 1935)",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:%C3%94ng_Ng%C3%B4_Gia_T%E1%BB%B1.jpg"
+   },
+   {
+    "todo": true,
+    "caption": {
+     "vi": "Cổng nhà lưu niệm Ngô Gia Tự",
+     "en": "Gate of the Ngô Gia Tự memorial house"
+    }
+   }
+  ]
+ }
+}

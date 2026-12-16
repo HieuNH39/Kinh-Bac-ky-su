@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/den-rong/dr-minh-hoa.webp",
+  "thumb": "media/den-rong/dr-minh-hoa-t.webp",
+  "mid": "media/den-rong/dr-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/den-rong/dr-minh-hoa.webp",
+   "thumb": "media/den-rong/dr-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền Rồng do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Rồng Temple drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền Rồng",
+    "en": "Đông Hồ–style illustration: Rồng Temple"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}
