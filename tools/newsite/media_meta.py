@@ -56,7 +56,20 @@ SITES = [("chua-to", "CTO", "chùa Tổ", "Tổ Pagoda"), ("den-rong", "DR", "đ
          ("bat-nha-huyen-dinh", "BNH", "phế tích chùa Bát Nhã trên dãy Huyền Đinh", "the Bát Nhã ruins on the Huyền Đinh range"),
          ("dinh-thep", "DTP", "đình Thép ở Yên Thế", "Thép communal house in Yên Thế"),
          ("chua-leo", "CLE", "chùa Lèo trên đồi Lèo", "Lèo pagoda on Lèo hill"),
-         ("dinh-mao-dien", "MDD", "đình Mão Điền Đoài", "Mão Điền Đoài communal house")]
+         ("dinh-mao-dien", "MDD", "đình Mão Điền Đoài", "Mão Điền Đoài communal house"),
+         ("den-tu-ha", "DHA", "đền Từ Hả thờ Thân Cảnh Phúc", "Từ Hả temple of Thân Cảnh Phúc"),
+         ("chua-vong-nguyet", "VNG", "chùa Vọng Nguyệt bên sông Cầu", "Vọng Nguyệt pagoda by the Cầu river"),
+         ("den-thanh-ha-thanh-lam", "ATH", "đền Thanh Hà và đền Thanh Lâm", "Thanh Hà and Thanh Lâm temples"),
+         ("den-dam-cong-hieu", "DCH", "đền thờ Quốc sư Đàm Công Hiệu", "the temple of State Preceptor Đàm Công Hiệu"),
+         ("den-trinh-nguyen", "TNG", "đền Trịnh Nguyễn", "Trịnh Nguyễn temple"),
+         ("dinh-ha-tan-trung", "DHN", "đình Hả ở Tân Trung", "Hả communal house at Tân Trung"),
+         ("dinh-dong-bich-dong", "DDG", "đình Đông ở Bích Động", "Đông communal house at Bích Động"),
+         ("den-nguyen-cao", "NCA", "đền thờ Nguyễn Cao ở Cách Bi", "Nguyễn Cao's temple at Cách Bi"),
+         ("qua-cam", "QCA", "cụm di tích làng Quả Cảm", "the Quả Cảm village relics"),
+         ("dinh-cao-thuong", "CTH", "đình Cao Thượng", "Cao Thượng communal house"),
+         ("chua-thong", "CTG", "chùa Thông ở Yên Thế", "Thông pagoda in Yên Thế"),
+         ("dinh-noi-viet-lap", "DNI", "đình Nội ở Việt Lập", "Nội communal house at Việt Lập"),
+         ("noi-due-dinh-ca", "NDU", "làng Đình Cả ở Nội Duệ", "Đình Cả village in Nội Duệ")]
 ONLY = set(sys.argv[1:])   # chỉ ghi các di tích được nêu (để trống = tất cả)
 for sid, pfx, nvi, nen in SITES:
     if ONLY and sid not in ONLY: continue

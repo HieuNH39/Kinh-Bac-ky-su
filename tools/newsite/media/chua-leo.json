@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/chua-leo/cle-minh-hoa.webp",
+  "thumb": "media/chua-leo/cle-minh-hoa-t.webp",
+  "mid": "media/chua-leo/cle-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/chua-leo/cle-minh-hoa.webp",
+   "thumb": "media/chua-leo/cle-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa chùa Lèo trên đồi Lèo do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Lèo pagoda on Lèo hill drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: chùa Lèo trên đồi Lèo",
+    "en": "Đông Hồ–style illustration: Lèo pagoda on Lèo hill"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

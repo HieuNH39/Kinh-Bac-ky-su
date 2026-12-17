@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/bat-nha-huyen-dinh/bnh-minh-hoa.webp",
+  "thumb": "media/bat-nha-huyen-dinh/bnh-minh-hoa-t.webp",
+  "mid": "media/bat-nha-huyen-dinh/bnh-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/bat-nha-huyen-dinh/bnh-minh-hoa.webp",
+   "thumb": "media/bat-nha-huyen-dinh/bnh-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa phế tích chùa Bát Nhã trên dãy Huyền Đinh do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Bát Nhã ruins on the Huyền Đinh range drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: phế tích chùa Bát Nhã trên dãy Huyền Đinh",
+    "en": "Đông Hồ–style illustration: the Bát Nhã ruins on the Huyền Đinh range"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

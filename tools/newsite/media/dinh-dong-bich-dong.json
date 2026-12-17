@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/dinh-dong-bich-dong/ddg-minh-hoa.webp",
+  "thumb": "media/dinh-dong-bich-dong/ddg-minh-hoa-t.webp",
+  "mid": "media/dinh-dong-bich-dong/ddg-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/dinh-dong-bich-dong/ddg-minh-hoa.webp",
+   "thumb": "media/dinh-dong-bich-dong/ddg-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đình Đông ở Bích Động do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Đông communal house at Bích Động drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đình Đông ở Bích Động",
+    "en": "Đông Hồ–style illustration: Đông communal house at Bích Động"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

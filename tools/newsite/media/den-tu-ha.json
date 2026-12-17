@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/den-tu-ha/dha-minh-hoa.webp",
+  "thumb": "media/den-tu-ha/dha-minh-hoa-t.webp",
+  "mid": "media/den-tu-ha/dha-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/den-tu-ha/dha-minh-hoa.webp",
+   "thumb": "media/den-tu-ha/dha-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền Từ Hả thờ Thân Cảnh Phúc do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Từ Hả temple of Thân Cảnh Phúc drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền Từ Hả thờ Thân Cảnh Phúc",
+    "en": "Đông Hồ–style illustration: Từ Hả temple of Thân Cảnh Phúc"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

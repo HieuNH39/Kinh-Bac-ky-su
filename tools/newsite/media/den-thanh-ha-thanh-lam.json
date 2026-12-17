@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/den-thanh-ha-thanh-lam/ath-minh-hoa.webp",
+  "thumb": "media/den-thanh-ha-thanh-lam/ath-minh-hoa-t.webp",
+  "mid": "media/den-thanh-ha-thanh-lam/ath-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/den-thanh-ha-thanh-lam/ath-minh-hoa.webp",
+   "thumb": "media/den-thanh-ha-thanh-lam/ath-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền Thanh Hà và đền Thanh Lâm do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Thanh Hà and Thanh Lâm temples drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền Thanh Hà và đền Thanh Lâm",
+    "en": "Đông Hồ–style illustration: Thanh Hà and Thanh Lâm temples"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

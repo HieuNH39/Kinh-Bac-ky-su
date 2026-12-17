@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/chua-vong-nguyet/vng-minh-hoa.webp",
+  "thumb": "media/chua-vong-nguyet/vng-minh-hoa-t.webp",
+  "mid": "media/chua-vong-nguyet/vng-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/chua-vong-nguyet/vng-minh-hoa.webp",
+   "thumb": "media/chua-vong-nguyet/vng-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa chùa Vọng Nguyệt bên sông Cầu do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Vọng Nguyệt pagoda by the Cầu river drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: chùa Vọng Nguyệt bên sông Cầu",
+    "en": "Đông Hồ–style illustration: Vọng Nguyệt pagoda by the Cầu river"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

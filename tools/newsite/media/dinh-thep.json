@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/dinh-thep/dtp-minh-hoa.webp",
+  "thumb": "media/dinh-thep/dtp-minh-hoa-t.webp",
+  "mid": "media/dinh-thep/dtp-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/dinh-thep/dtp-minh-hoa.webp",
+   "thumb": "media/dinh-thep/dtp-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đình Thép ở Yên Thế do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Thép communal house in Yên Thế drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đình Thép ở Yên Thế",
+    "en": "Đông Hồ–style illustration: Thép communal house in Yên Thế"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}
