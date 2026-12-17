@@ -2,13 +2,13 @@
    - Khung (HTML, CSS, JS, phông chữ, logo, danh mục di tích): lưu sẵn khi cài.
    - Dữ liệu di tích, ảnh, giọng đọc: lưu khi người dùng bấm "Tải về máy" (bộ nhớ hl-site-<mã>) hoặc khi đã mở.
    - Ô bản đồ OpenStreetMap: lưu những ô đã xem, tối đa 400 ô. */
-const VERSION = "kb-shell-v3-12";
+const VERSION = "kb-shell-v3-12-1";
 const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/core.js", "js/i18n.js", "js/ui.js", "js/views-a.js", "js/views-b.js", "js/sodo.js", "js/shell.js", "js/music.js",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "vendor/qrcode.js", "manifest.webmanifest", "data/index.json",
   "img/brand/logo-kbks.svg", "img/brand/kbks-icon.svg", "img/brand/goc-khung.svg", "img/brand/song-nuoc.svg", "img/brand/may-cuon.svg",
   "fonts/cormorant-garamond-vietnamese-700-normal.woff2", "fonts/cormorant-garamond-latin-700-normal.woff2", "fonts/cormorant-garamond-latin-ext-700-normal.woff2", "fonts/cormorant-garamond-vietnamese-600-normal.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2", "fonts/cormorant-garamond-latin-ext-600-normal.woff2", "fonts/cormorant-garamond-vietnamese-600-italic.woff2", "fonts/cormorant-garamond-latin-600-italic.woff2", "fonts/cormorant-garamond-latin-ext-600-italic.woff2",
   "fonts/be-vietnam-pro-400.woff2", "fonts/be-vietnam-pro-500.woff2", "fonts/be-vietnam-pro-600.woff2", "fonts/be-vietnam-pro-700.woff2",
-  "favicon.ico", "icons/kbks-16.png", "icons/kbks-32.png", "icons/kbks-180.png", "icons/kbks-192.png", "icons/kbks-512.png", "img/brand/non-logo.webp", "fonts/great-vibes-kbks.woff2", "fonts/dancing-script-vietnamese-600-normal.woff2", "fonts/dancing-script-latin-600-normal.woff2", "img/brand/dh-vien.svg", "img/brand/giay-diep.svg", "img/brand/nen-dinh.svg", "img/brand/nen-may.svg"];
+  "favicon.ico", "icons/kbks-16.png", "icons/kbks-32.png", "icons/kbks-180.png", "icons/kbks-192.png", "icons/kbks-512.png", "img/brand/non-logo.webp", "fonts/great-vibes-kbks.woff2", "fonts/dancing-script-vietnamese-600-normal.woff2", "fonts/dancing-script-latin-600-normal.woff2", "img/brand/dh-vien.svg", "img/brand/giay-diep.svg", "img/brand/nen-dinh.svg", "img/brand/nen-may.svg", "fonts/lobster-vietnamese-400-normal.woff2", "fonts/lobster-latin-400-normal.woff2"];
 // Khi cài bản mới: tải thẳng từ máy chủ (cache: "reload"), không lấy bản trình duyệt còn giữ tạm, để không lưu nhầm tệp cũ.
 // Nếu một tệp tải lỗi (mạng chập chờn, bộ nhớ đầy), vẫn cài xong bản mới với các tệp còn lại: không để trình duyệt kẹt ở bản cũ.
 self.addEventListener("install", (e) => {
