@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/cum-di-tich-yen-phu/yph-minh-hoa.webp",
+  "thumb": "media/cum-di-tich-yen-phu/yph-minh-hoa-t.webp",
+  "mid": "media/cum-di-tich-yen-phu/yph-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/cum-di-tich-yen-phu/yph-minh-hoa.webp",
+   "thumb": "media/cum-di-tich-yen-phu/yph-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa cụm di tích Yên Phụ do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Yên Phụ relic cluster drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: cụm di tích Yên Phụ",
+    "en": "Đông Hồ–style illustration: the Yên Phụ relic cluster"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

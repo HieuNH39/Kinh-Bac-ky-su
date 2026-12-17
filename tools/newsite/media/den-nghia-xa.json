@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/den-nghia-xa/nxa-minh-hoa.webp",
+  "thumb": "media/den-nghia-xa/nxa-minh-hoa-t.webp",
+  "mid": "media/den-nghia-xa/nxa-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/den-nghia-xa/nxa-minh-hoa.webp",
+   "thumb": "media/den-nghia-xa/nxa-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền Nghĩa Xá do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Nghĩa Xá temple drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền Nghĩa Xá",
+    "en": "Đông Hồ–style illustration: Nghĩa Xá temple"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

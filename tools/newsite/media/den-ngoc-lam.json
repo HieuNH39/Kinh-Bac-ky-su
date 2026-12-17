@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/den-ngoc-lam/nla-minh-hoa.webp",
+  "thumb": "media/den-ngoc-lam/nla-minh-hoa-t.webp",
+  "mid": "media/den-ngoc-lam/nla-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/den-ngoc-lam/nla-minh-hoa.webp",
+   "thumb": "media/den-ngoc-lam/nla-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền Ngọc Lâm do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Ngọc Lâm temple drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền Ngọc Lâm",
+    "en": "Đông Hồ–style illustration: Ngọc Lâm temple"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

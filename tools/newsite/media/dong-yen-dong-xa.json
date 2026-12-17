@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/dong-yen-dong-xa/dph-minh-hoa.webp",
+  "thumb": "media/dong-yen-dong-xa/dph-minh-hoa-t.webp",
+  "mid": "media/dong-yen-dong-xa/dph-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/dong-yen-dong-xa/dph-minh-hoa.webp",
+   "thumb": "media/dong-yen-dong-xa/dph-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đình Đông Yên và đình, đền Đông Xá do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Đông Yên and Đông Xá drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đình Đông Yên và đình, đền Đông Xá",
+    "en": "Đông Hồ–style illustration: Đông Yên and Đông Xá"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

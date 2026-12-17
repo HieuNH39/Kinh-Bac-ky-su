@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/qua-cam/qca-minh-hoa.webp",
+  "thumb": "media/qua-cam/qca-minh-hoa-t.webp",
+  "mid": "media/qua-cam/qca-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/qua-cam/qca-minh-hoa.webp",
+   "thumb": "media/qua-cam/qca-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa cụm di tích làng Quả Cảm do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Quả Cảm village relics drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: cụm di tích làng Quả Cảm",
+    "en": "Đông Hồ–style illustration: the Quả Cảm village relics"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

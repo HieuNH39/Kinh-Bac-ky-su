@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/lang-cam-giang/cgi-minh-hoa.webp",
+  "thumb": "media/lang-cam-giang/cgi-minh-hoa-t.webp",
+  "mid": "media/lang-cam-giang/cgi-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/lang-cam-giang/cgi-minh-hoa.webp",
+   "thumb": "media/lang-cam-giang/cgi-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa làng Cẩm Giang do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Cẩm Giang village drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: làng Cẩm Giang",
+    "en": "Đông Hồ–style illustration: Cẩm Giang village"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

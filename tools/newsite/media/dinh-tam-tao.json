@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/dinh-tam-tao/tta-minh-hoa.webp",
+  "thumb": "media/dinh-tam-tao/tta-minh-hoa-t.webp",
+  "mid": "media/dinh-tam-tao/tta-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/dinh-tam-tao/tta-minh-hoa.webp",
+   "thumb": "media/dinh-tam-tao/tta-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đình Tam Tảo do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Tam Tảo communal house drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đình Tam Tảo",
+    "en": "Đông Hồ–style illustration: Tam Tảo communal house"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/noi-due-dinh-ca/ndu-minh-hoa.webp",
+  "thumb": "media/noi-due-dinh-ca/ndu-minh-hoa-t.webp",
+  "mid": "media/noi-due-dinh-ca/ndu-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/noi-due-dinh-ca/ndu-minh-hoa.webp",
+   "thumb": "media/noi-due-dinh-ca/ndu-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa làng Đình Cả ở Nội Duệ do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Đình Cả village in Nội Duệ drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: làng Đình Cả ở Nội Duệ",
+    "en": "Đông Hồ–style illustration: Đình Cả village in Nội Duệ"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

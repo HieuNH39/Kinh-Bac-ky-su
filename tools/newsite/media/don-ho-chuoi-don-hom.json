@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/don-ho-chuoi-don-hom/hcu-minh-hoa.webp",
+  "thumb": "media/don-ho-chuoi-don-hom/hcu-minh-hoa-t.webp",
+  "mid": "media/don-ho-chuoi-don-hom/hcu-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/don-ho-chuoi-don-hom/hcu-minh-hoa.webp",
+   "thumb": "media/don-ho-chuoi-don-hom/hcu-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đồn Hố Chuối và đồn Hom do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Hố Chuối and Hom forts drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đồn Hố Chuối và đồn Hom",
+    "en": "Đông Hồ–style illustration: Hố Chuối and Hom forts"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

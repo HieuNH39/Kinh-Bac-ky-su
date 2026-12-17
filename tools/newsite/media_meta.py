@@ -69,7 +69,23 @@ SITES = [("chua-to", "CTO", "chùa Tổ", "Tổ Pagoda"), ("den-rong", "DR", "đ
          ("dinh-cao-thuong", "CTH", "đình Cao Thượng", "Cao Thượng communal house"),
          ("chua-thong", "CTG", "chùa Thông ở Yên Thế", "Thông pagoda in Yên Thế"),
          ("dinh-noi-viet-lap", "DNI", "đình Nội ở Việt Lập", "Nội communal house at Việt Lập"),
-         ("noi-due-dinh-ca", "NDU", "làng Đình Cả ở Nội Duệ", "Đình Cả village in Nội Duệ")]
+         ("noi-due-dinh-ca", "NDU", "làng Đình Cả ở Nội Duệ", "Đình Cả village in Nội Duệ"),
+         ("den-ngoc-lam", "NLA", "đền Ngọc Lâm", "Ngọc Lâm temple"),
+         ("den-y-son", "YSN", "đền Y Sơn", "Y Sơn temple"),
+         ("duong-huc-nguyen-duong-ho", "DHC", "làng Dương Húc và nhà thờ Nguyễn Đương Hồ", "Dương Húc village and Nguyễn Đương Hồ's shrine"),
+         ("trang-liet-binh-ha", "TLI", "đền Trang Liệt và đền Bính Hạ", "Trang Liệt and Bính Hạ temples"),
+         ("den-nghia-xa", "NXA", "đền Nghĩa Xá", "Nghĩa Xá temple"),
+         ("lang-cam-giang", "CGI", "làng Cẩm Giang", "Cẩm Giang village"),
+         ("chua-tu-giap", "TGI", "chùa Tứ Giáp ở Nhã Nam", "Tứ Giáp pagoda at Nhã Nam"),
+         ("cum-di-tich-yen-phu", "YPH", "cụm di tích Yên Phụ", "the Yên Phụ relic cluster"),
+         ("dinh-luong-xa", "LXA", "đình Lương Xá", "Lương Xá communal house"),
+         ("dong-yen-dong-xa", "DPH", "đình Đông Yên và đình, đền Đông Xá", "Đông Yên and Đông Xá"),
+         ("den-han-da", "HDA", "đền Hán Đà", "Hán Đà temple"),
+         ("don-ho-chuoi-don-hom", "HCU", "đồn Hố Chuối và đồn Hom", "Hố Chuối and Hom forts"),
+         ("dinh-tam-tao", "TTA", "đình Tam Tảo", "Tam Tảo communal house"),
+         ("dinh-tu-phong", "TPH", "đình Từ Phong", "Từ Phong communal house"),
+         ("dinh-hoa-dinh", "HOD", "đình Hòa Đình", "Hòa Đình communal house"),
+         ("phu-man-cho", "PMA", "làng Phú Mẫn (Chờ)", "Phú Mẫn village (Chờ)")]
 ONLY = set(sys.argv[1:])   # chỉ ghi các di tích được nêu (để trống = tất cả)
 for sid, pfx, nvi, nen in SITES:
     if ONLY and sid not in ONLY: continue

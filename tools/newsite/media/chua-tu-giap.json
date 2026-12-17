@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/chua-tu-giap/tgi-minh-hoa.webp",
+  "thumb": "media/chua-tu-giap/tgi-minh-hoa-t.webp",
+  "mid": "media/chua-tu-giap/tgi-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/chua-tu-giap/tgi-minh-hoa.webp",
+   "thumb": "media/chua-tu-giap/tgi-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa chùa Tứ Giáp ở Nhã Nam do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Tứ Giáp pagoda at Nhã Nam drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: chùa Tứ Giáp ở Nhã Nam",
+    "en": "Đông Hồ–style illustration: Tứ Giáp pagoda at Nhã Nam"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

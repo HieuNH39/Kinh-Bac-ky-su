@@ -141,7 +141,12 @@ CROSS_NAME = {"chua-tieu": "Chùa Tiêu", "den-do": "Đền Đô", "dinh-bang": 
     "dinh-thep": "đình Thép", "chua-leo": "chùa Lèo", "dinh-mao-dien": "Mão Điền",
     "den-tu-ha": "đền Hả", "chua-vong-nguyet": "Vọng Nguyệt", "den-thanh-ha-thanh-lam": "Thanh Hà", "den-dam-cong-hieu": "Đàm Công Hiệu", "den-trinh-nguyen": "Trịnh Nguyễn",
     "dinh-ha-tan-trung": "đình Hả", "dinh-dong-bich-dong": "đình Đông", "den-nguyen-cao": "Nguyễn Cao", "qua-cam": "Quả Cảm", "dinh-cao-thuong": "Cao Thượng",
-    "chua-thong": "chùa Thông", "dinh-noi-viet-lap": "đình Nội", "noi-due-dinh-ca": "Đình Cả"}
+    "chua-thong": "chùa Thông", "dinh-noi-viet-lap": "đình Nội", "noi-due-dinh-ca": "Đình Cả",
+    "den-ngoc-lam": "Ngọc Lâm", "den-y-son": "đền Y Sơn", "duong-huc-nguyen-duong-ho": "Dương Húc", "trang-liet-binh-ha": "Trang Liệt",
+    "den-nghia-xa": "Nghĩa Xá", "lang-cam-giang": "Cẩm Giang", "chua-tu-giap": "Tứ Giáp", "cum-di-tich-yen-phu": "Yên Phụ",
+    "dinh-luong-xa": "Lương Xá", "dong-yen-dong-xa": "Đông Yên",
+    "den-han-da": "Hán Đà", "don-ho-chuoi-don-hom": "Hố Chuối", "dinh-tam-tao": "Tam Tảo", "dinh-tu-phong": "Từ Phong",
+    "dinh-hoa-dinh": "Hòa Đình", "phu-man-cho": "Phú Mẫn"}
 for c in clues:
     s = sites[c["site"]]
     core = CROSS_NAME.get(c["site"]) or s.get("cross_name") or summ.get(c["site"], {}).get("short") or s["name"]["vi"]

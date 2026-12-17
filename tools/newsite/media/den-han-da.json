@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/den-han-da/hda-minh-hoa.webp",
+  "thumb": "media/den-han-da/hda-minh-hoa-t.webp",
+  "mid": "media/den-han-da/hda-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/den-han-da/hda-minh-hoa.webp",
+   "thumb": "media/den-han-da/hda-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền Hán Đà do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Hán Đà temple drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền Hán Đà",
+    "en": "Đông Hồ–style illustration: Hán Đà temple"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}
