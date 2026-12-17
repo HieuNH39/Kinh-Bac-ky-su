@@ -44,7 +44,19 @@ SITES = [("chua-to", "CTO", "chùa Tổ", "Tổ Pagoda"), ("den-rong", "DR", "đ
          ("chua-kem", "KEM", "chùa Kem dưới chân dãy Nham Biền", "Kem Pagoda below the Nham Biền range"),
          ("suoi-mo", "SMO", "đền Suối Mỡ", "the Suối Mỡ temples"),
          ("dinh-hoi-quan", "HQU", "đình Hồi Quan", "Hồi Quan communal house"),
-         ("hoang-quoc-viet", "HQV", "nơi tưởng niệm Hoàng Quốc Việt", "the Hoàng Quốc Việt memorial")]
+         ("hoang-quoc-viet", "HQV", "nơi tưởng niệm Hoàng Quốc Việt", "the Hoàng Quốc Việt memorial"),
+         ("giap-hai", "GHA", "nhà lưu bia Trạng nguyên Giáp Hải ở Đồi Cốc", "the Giáp Hải memorial at Đồi Cốc"),
+         ("trang-me", "TME", "nhà thờ Trạng nguyên Nguyễn Giản Thanh", "the temple of Nguyễn Giản Thanh"),
+         ("song-lieu", "SLI", "đình Liễu Khê, quê Nguyễn Gia Thiều", "Liễu Khê communal house, home of Nguyễn Gia Thiều"),
+         ("dinh-dap-cau", "DCA", "đình Đáp Cầu bên sông Cầu", "Đáp Cầu communal house by the Cầu river"),
+         ("nguyet-hang", "NHG", "đền và chùa Nguyệt Hằng", "Nguyệt Hằng temple and pagoda"),
+         ("den-nguyen-thu", "NTU", "đền Nguyễn Thứ", "Nguyễn Thứ temple"),
+         ("khan-dai-b", "BHO", "khán đài B sân vận động Bắc Giang", "grandstand B of Bắc Giang Stadium"),
+         ("den-tran-thu-do", "TTD", "đền thờ Trần Thủ Độ ở Minh Phượng", "the Trần Thủ Độ temple in Minh Phượng"),
+         ("bat-nha-huyen-dinh", "BNH", "phế tích chùa Bát Nhã trên dãy Huyền Đinh", "the Bát Nhã ruins on the Huyền Đinh range"),
+         ("dinh-thep", "DTP", "đình Thép ở Yên Thế", "Thép communal house in Yên Thế"),
+         ("chua-leo", "CLE", "chùa Lèo trên đồi Lèo", "Lèo pagoda on Lèo hill"),
+         ("dinh-mao-dien", "MDD", "đình Mão Điền Đoài", "Mão Điền Đoài communal house")]
 ONLY = set(sys.argv[1:])   # chỉ ghi các di tích được nêu (để trống = tất cả)
 for sid, pfx, nvi, nen in SITES:
     if ONLY and sid not in ONLY: continue

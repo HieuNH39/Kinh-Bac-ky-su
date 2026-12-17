@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/trang-me/tme-minh-hoa.webp",
+  "thumb": "media/trang-me/tme-minh-hoa-t.webp",
+  "mid": "media/trang-me/tme-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/trang-me/tme-minh-hoa.webp",
+   "thumb": "media/trang-me/tme-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa nhà thờ Trạng nguyên Nguyễn Giản Thanh do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the temple of Nguyễn Giản Thanh drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: nhà thờ Trạng nguyên Nguyễn Giản Thanh",
+    "en": "Đông Hồ–style illustration: the temple of Nguyễn Giản Thanh"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

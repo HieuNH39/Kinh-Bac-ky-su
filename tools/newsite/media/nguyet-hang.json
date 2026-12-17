@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/nguyet-hang/nhg-minh-hoa.webp",
+  "thumb": "media/nguyet-hang/nhg-minh-hoa-t.webp",
+  "mid": "media/nguyet-hang/nhg-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/nguyet-hang/nhg-minh-hoa.webp",
+   "thumb": "media/nguyet-hang/nhg-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền và chùa Nguyệt Hằng do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Nguyệt Hằng temple and pagoda drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền và chùa Nguyệt Hằng",
+    "en": "Đông Hồ–style illustration: Nguyệt Hằng temple and pagoda"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

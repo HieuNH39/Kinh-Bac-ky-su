@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/khan-dai-b/bho-minh-hoa.webp",
+  "thumb": "media/khan-dai-b/bho-minh-hoa-t.webp",
+  "mid": "media/khan-dai-b/bho-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/khan-dai-b/bho-minh-hoa.webp",
+   "thumb": "media/khan-dai-b/bho-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa khán đài B sân vận động Bắc Giang do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of grandstand B of Bắc Giang Stadium drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: khán đài B sân vận động Bắc Giang",
+    "en": "Đông Hồ–style illustration: grandstand B of Bắc Giang Stadium"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

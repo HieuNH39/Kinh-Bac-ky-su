@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/song-lieu/sli-minh-hoa.webp",
+  "thumb": "media/song-lieu/sli-minh-hoa-t.webp",
+  "mid": "media/song-lieu/sli-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/song-lieu/sli-minh-hoa.webp",
+   "thumb": "media/song-lieu/sli-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đình Liễu Khê, quê Nguyễn Gia Thiều do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Liễu Khê communal house, home of Nguyễn Gia Thiều drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đình Liễu Khê, quê Nguyễn Gia Thiều",
+    "en": "Đông Hồ–style illustration: Liễu Khê communal house, home of Nguyễn Gia Thiều"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

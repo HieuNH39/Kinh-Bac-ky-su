@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/den-tran-thu-do/ttd-minh-hoa.webp",
+  "thumb": "media/den-tran-thu-do/ttd-minh-hoa-t.webp",
+  "mid": "media/den-tran-thu-do/ttd-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/den-tran-thu-do/ttd-minh-hoa.webp",
+   "thumb": "media/den-tran-thu-do/ttd-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đền thờ Trần Thủ Độ ở Minh Phượng do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Trần Thủ Độ temple in Minh Phượng drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đền thờ Trần Thủ Độ ở Minh Phượng",
+    "en": "Đông Hồ–style illustration: the Trần Thủ Độ temple in Minh Phượng"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

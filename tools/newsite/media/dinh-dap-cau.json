@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/dinh-dap-cau/dca-minh-hoa.webp",
+  "thumb": "media/dinh-dap-cau/dca-minh-hoa-t.webp",
+  "mid": "media/dinh-dap-cau/dca-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/dinh-dap-cau/dca-minh-hoa.webp",
+   "thumb": "media/dinh-dap-cau/dca-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa đình Đáp Cầu bên sông Cầu do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Đáp Cầu communal house by the Cầu river drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: đình Đáp Cầu bên sông Cầu",
+    "en": "Đông Hồ–style illustration: Đáp Cầu communal house by the Cầu river"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}
