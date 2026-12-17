@@ -216,3 +216,7 @@ Object.assign(UI.ko, {
   ytTitle: "YouTube 소개 영상", ytMore: "YouTube에서 이 유적의 영상 더 찾기", ytPlay: "여기서 보기", ytOpen: "YouTube에서 열기", ytChannel: "채널",
   ytNote: "방송사와 공식 채널의 영상으로 YouTube에서 재생되므로 인터넷이 필요합니다. 재생을 누를 때만 YouTube를 불러옵니다.",
 });
+// ---------- v3.12: ẩn/hiện danh mục bên trái ----------
+Object.assign(UI.vi, { sideHide: "Ẩn danh mục", sideShow: "Hiện danh mục" });
+Object.assign(UI.en, { sideHide: "Hide menu", sideShow: "Show menu" });
+Object.assign(UI.ko, { sideHide: "메뉴 숨기기", sideShow: "메뉴 보이기" });

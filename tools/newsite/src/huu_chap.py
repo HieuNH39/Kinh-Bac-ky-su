@@ -118,7 +118,7 @@ SITE = {
     "maps": {"place": "Hữu Chấp, phường Kinh Bắc, Bắc Ninh"}},
   "plan": {"vb": [0, 0, 110, 84], "boundary": [[8, 8], [102, 8], [102, 72], [8, 72]],
     "els": [
-      {"t": "area", "k": "song", "p": [[0, 0], [110, 0], [110, 6], [0, 6]], "n": T("Sông Cầu", "Cầu river")},
+      {"t": "area", "k": "nuoc", "p": [[0, 0], [110, 0], [110, 6], [0, 6]], "n": T("Sông Cầu", "Cầu river")},
       {"t": "line", "k": "de", "p": [[0, 8], [110, 8]], "w": 4, "n": T("Đê", "Dyke")},
       {"t": "area", "k": "dat", "p": [[8, 12], [102, 12], [102, 72], [8, 72]], "n": T("Làng Hữu Chấp", "Hữu Chấp village")},
       {"t": "area", "k": "san", "p": [[20, 36], [90, 36], [90, 56], [20, 56]], "n": T("Bãi kéo co", "Tugging ground")},

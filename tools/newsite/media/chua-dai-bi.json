@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/chua-dai-bi/dbi-minh-hoa.webp",
+  "thumb": "media/chua-dai-bi/dbi-minh-hoa-t.webp",
+  "mid": "media/chua-dai-bi/dbi-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/chua-dai-bi/dbi-minh-hoa.webp",
+   "thumb": "media/chua-dai-bi/dbi-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa chùa Đại Bi, quê Tam tổ Huyền Quang do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Đại Bi Pagoda, home of the Third Patriarch Huyền Quang drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: chùa Đại Bi, quê Tam tổ Huyền Quang",
+    "en": "Đông Hồ–style illustration: Đại Bi Pagoda, home of the Third Patriarch Huyền Quang"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

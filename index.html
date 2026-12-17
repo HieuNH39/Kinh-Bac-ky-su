@@ -19,6 +19,7 @@
 <link rel="preload" href="fonts/great-vibes-kbks.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
+<script>/* Đặt sớm kiểu khung (danh mục gắn bên trái / đã ẩn) để không nhấp nháy khi mở trang */try{var d=document.documentElement;if(matchMedia("(min-width: 1100px)").matches)d.classList.add("side-wide");if(localStorage.getItem("kb:sideHidden")==="1")d.classList.add("side-hidden")}catch(e){}</script>
 </head>
 <body>
 <div class="nen" aria-hidden="true"><i class="may m1"></i><i class="may m2"></i><i class="may m3"></i><i class="dinh"></i></div>
@@ -33,6 +34,7 @@
   <div class="pop music-pop" id="musicPop" hidden></div>
 </header>
 <aside class="side" id="side" aria-label="Danh mục tính năng"></aside>
+<div class="side-goc" aria-hidden="true"></div>
 <div class="side-scrim" id="sideScrim" hidden></div>
 <div class="banner" id="banner" role="status" hidden></div>
 <main id="view" tabindex="-1"><div class="wrap empty">Đang tải…</div></main>

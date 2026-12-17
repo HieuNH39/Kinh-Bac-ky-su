@@ -186,6 +186,17 @@ export function nonSvg(img) {
     ribs += `M${(C + R0 * Math.cos(a)).toFixed(1)} ${(C + R0 * Math.sin(a)).toFixed(1)}L${(C + R1 * Math.cos(a)).toFixed(1)} ${(C + R1 * Math.sin(a)).toFixed(1)}`;
   }
   for (let r = R0 + 6; r < R1; r += 6) rings += `<circle cx="${C}" cy="${C}" r="${r}"/>`;
+  // v3.12: vành nón quay tròn đều (logo trong lòng nón và hai quai đứng yên). Thêm nan đậm và hoa văn chấm
+  // cách quãng để mắt thấy vành đang quay; máy đã bật "giảm chuyển động" thì nón đứng yên.
+  let nanDam = "", hoa = "";
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + 0.13;
+    nanDam += `M${(C + (R0 + 3) * Math.cos(a)).toFixed(1)} ${(C + (R0 + 3) * Math.sin(a)).toFixed(1)}L${(C + (R1 - 4) * Math.cos(a)).toFixed(1)} ${(C + (R1 - 4) * Math.sin(a)).toFixed(1)}`;
+    const b = a + Math.PI / 12, rH = (R0 + R1) / 2;
+    hoa += `<circle cx="${(C + rH * Math.cos(b)).toFixed(1)}" cy="${(C + rH * Math.sin(b)).toFixed(1)}" r="${i % 3 === 0 ? 4.2 : 2.6}" fill="${i % 3 === 0 ? "#b93a26" : "#9a6f2a"}" opacity="${i % 3 === 0 ? 0.85 : 0.6}"/>`;
+  }
+  const quay = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? ""
+    : `<animateTransform attributeName="transform" type="rotate" from="0 ${C} ${C}" to="360 ${C} ${C}" dur="24s" repeatCount="indefinite"/>`;
   const quai = (side) => {
     const sx = side < 0 ? 119 : 281, ex = side < 0 ? 176 : 224;
     const c1 = side < 0 ? "126 420 160 440" : "274 420 240 440";
@@ -197,9 +208,12 @@ export function nonSvg(img) {
   return `<svg viewBox="0 0 400 500" width="100%" aria-hidden="true" focusable="false">
     <defs><clipPath id="nonLong"><circle cx="${C}" cy="${C}" r="${R0}"/></clipPath></defs>
     ${quai(-1)}${quai(1)}
-    <circle cx="${C}" cy="${C}" r="${R1}" fill="#dcb46a"/>
-    <g fill="none" stroke="#9a6f2a" stroke-width="1" opacity=".55">${rings}</g>
-    <path d="${ribs}" stroke="#9a6f2a" stroke-width=".8" opacity=".38"/>
+    <g class="non-vanh">${quay}
+      <circle cx="${C}" cy="${C}" r="${R1}" fill="#dcb46a"/>
+      <g fill="none" stroke="#9a6f2a" stroke-width="1" opacity=".55">${rings}</g>
+      <path d="${ribs}" stroke="#9a6f2a" stroke-width=".8" opacity=".38"/>
+      <path d="${nanDam}" stroke="#7d5820" stroke-width="1.6" opacity=".5"/>${hoa}
+    </g>
     <image href="${img}" x="${C - R0}" y="${C - R0}" width="${2 * R0}" height="${2 * R0}" preserveAspectRatio="xMidYMid slice" clip-path="url(#nonLong)"/>
     <circle cx="${C}" cy="${C}" r="${R0}" fill="none" stroke="#9a6f2a" stroke-width="3"/>
     <circle cx="${C}" cy="${C}" r="${R1 - 1}" fill="none" stroke="#7d5820" stroke-width="3.5"/>

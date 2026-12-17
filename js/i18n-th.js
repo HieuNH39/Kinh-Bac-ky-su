@@ -1,5 +1,6 @@
 // Giao diện tiếng Thái (v3.7). Nội dung thuyết minh hiển thị bằng tiếng Anh, như tiếng Hàn.
 export default {
+  sideHide: "ซ่อนเมนู", sideShow: "แสดงเมนู",
   planCardSub: (n) => `ทำเครื่องหมายดาวไว้ ${n} จุดบรรยาย แตะดาวเพื่อฟัง แตะแผนที่เพื่อเปิดภาพใหญ่`, planOpen: "เปิดแผนที่ใหญ่", planHere: "ตำแหน่งบนแผนที่", planHereSub: (i, n) => `กำลังแสดงจุดที่ ${i}/${n} แตะดาวดวงอื่นเพื่อเปลี่ยนจุด`,
   lgStopShort: "จุดบรรยาย", planShortMet: "แผนที่ฐาน OpenStreetMap ตำแหน่งจุดเป็นค่าโดยประมาณ", planShortMinhHoa: "แผนผังประกอบ ไม่ตามมาตราส่วน", planGesture: "ลากเพื่อเลื่อน ใช้สองนิ้วหรือกด + − เพื่อซูม แตะดาวเพื่อเลือกจุด",
   planFit: "ดูทั้งแผนที่", planLocate: "ตำแหน่งของฉัน", gpsWaiting: "กำลังเปิดระบบระบุตำแหน่ง รอสักครู่แล้วแตะอีกครั้ง", planOpenStop: "เปิดจุดนี้", quickPlans: "แผนผัง",

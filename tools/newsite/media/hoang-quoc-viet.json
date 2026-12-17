@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/hoang-quoc-viet/hqv-minh-hoa.webp",
+  "thumb": "media/hoang-quoc-viet/hqv-minh-hoa-t.webp",
+  "mid": "media/hoang-quoc-viet/hqv-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/hoang-quoc-viet/hqv-minh-hoa.webp",
+   "thumb": "media/hoang-quoc-viet/hqv-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa nơi tưởng niệm Hoàng Quốc Việt do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of the Hoàng Quốc Việt memorial drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: nơi tưởng niệm Hoàng Quốc Việt",
+    "en": "Đông Hồ–style illustration: the Hoàng Quốc Việt memorial"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

@@ -1,0 +1,25 @@
+{
+ "cover": {
+  "src": "media/chua-kem/kem-minh-hoa.webp",
+  "thumb": "media/chua-kem/kem-minh-hoa-t.webp",
+  "mid": "media/chua-kem/kem-minh-hoa-m.webp"
+ },
+ "gallery": [
+  {
+   "src": "media/chua-kem/kem-minh-hoa.webp",
+   "thumb": "media/chua-kem/kem-minh-hoa-t.webp",
+   "caption": {
+    "vi": "Tranh minh họa chùa Kem dưới chân dãy Nham Biền do ứng dụng vẽ (không phải ảnh chụp, không mô tả đúng kiến trúc thật)",
+    "en": "An illustration of Kem Pagoda below the Nham Biền range drawn by the app (not a photograph; not an accurate depiction)"
+   },
+   "alt": {
+    "vi": "Tranh minh họa phong cách màu tranh Đông Hồ: chùa Kem dưới chân dãy Nham Biền",
+    "en": "Đông Hồ–style illustration: Kem Pagoda below the Nham Biền range"
+   },
+   "credit": "Kinh Bắc Ký Sự (tranh minh họa)",
+   "license": "CC BY 4.0",
+   "url": "https://hieunh39.github.io/Kinh-Bac-ky-su/"
+  }
+ ],
+ "photos": {}
+}

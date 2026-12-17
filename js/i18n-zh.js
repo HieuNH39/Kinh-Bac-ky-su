@@ -1,5 +1,6 @@
 // Giao diện tiếng Trung giản thể (v3.7). Nội dung thuyết minh hiển thị bằng tiếng Anh, như tiếng Hàn.
 export default {
+  sideHide: "隐藏菜单", sideShow: "显示菜单",
   planCardSub: (n) => `已用星号标出 ${n} 个讲解点。点星号收听，点地图可放大查看。`, planOpen: "打开大地图", planHere: "在地图上的位置", planHereSub: (i, n) => `第 ${i}/${n} 个讲解点已高亮。点其他星号可切换。`,
   lgStopShort: "讲解点", planShortMet: "OpenStreetMap 底图，讲解点位置为近似", planShortMinhHoa: "示意图，不按比例", planGesture: "拖动可移动，双指捏合或点 + − 可缩放，点星号选择讲解点。",
   planFit: "查看全图", planLocate: "我的位置", gpsWaiting: "正在开启定位，请稍候再点一次。", planOpenStop: "打开此讲解点", quickPlans: "导览图",

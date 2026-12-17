@@ -128,7 +128,7 @@ SITE = {
   "plan": {"vb": [0, 0, 100, 96], "boundary": [[6, 8], [94, 8], [94, 80], [6, 80]],
     "els": [
       {"t": "area", "k": "dat", "p": [[6, 8], [94, 8], [94, 80], [6, 80]], "n": T("Làng Kim Đôi", "Kim Đôi village")},
-      {"t": "area", "k": "song", "p": [[0, 86], [100, 84], [100, 96], [0, 96]], "n": T("Sông Cầu", "Cầu river")},
+      {"t": "area", "k": "nuoc", "p": [[0, 86], [100, 84], [100, 96], [0, 96]], "n": T("Sông Cầu", "Cầu river")},
       {"t": "line", "k": "duong", "p": [[0, 4], [100, 4]], "w": 4, "n": T("Quốc lộ 1", "Highway 1")},
       {"t": "line", "k": "duong", "p": [[50, 4], [50, 84]], "w": 3, "n": None},
       {"t": "bld", "k": "den", "n": T("Nhà thờ tổ họ Nguyễn", "Nguyễn ancestral hall"), "hl": True, "r": [32, 40, 20, 9, 0]},

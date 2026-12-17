@@ -135,7 +135,7 @@ SITE = {
   "plan": {"vb": [0, 0, 100, 96], "boundary": [[30, 10], [94, 10], [94, 74], [30, 74]],
     "els": [
       {"t": "area", "k": "dat", "p": [[30, 10], [94, 10], [94, 74], [30, 74]], "n": T("Làng Song Khê", "Song Khê village")},
-      {"t": "area", "k": "song", "p": [[0, 0], [100, 0], [100, 8], [0, 8]], "n": T("Sông Thương", "Thương river")},
+      {"t": "area", "k": "nuoc", "p": [[0, 0], [100, 0], [100, 8], [0, 8]], "n": T("Sông Thương", "Thương river")},
       {"t": "line", "k": "duong", "p": [[4, 60], [62, 60], [62, 14]], "w": 3, "n": None},
       {"t": "bld", "k": "den", "n": T("Đền thờ Đào Toàn Bân", "Đào Toàn Bân temple"), "hl": True, "r": [46, 40, 18, 9, 0]},
       {"t": "bld", "k": "nha", "n": T("Nhà thờ họ Đào", "Đào family hall"), "hl": False, "r": [76, 40, 12, 7, 0]},

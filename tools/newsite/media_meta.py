@@ -39,7 +39,12 @@ SITES = [("chua-to", "CTO", "chùa Tổ", "Tổ Pagoda"), ("den-rong", "DR", "đ
          ("song-khe", "SKH", "đền thờ Tiến sĩ Đào Toàn Bân, Song Khê", "the temple of Doctor Đào Toàn Bân, Song Khê"),
          ("am-vai", "AMV", "chùa Am Vãi trên núi Am Ni", "Am Vãi Pagoda on Am Ni mountain"),
          ("ho-mai-dao-vien", "HMA", "nhà thờ bốn Tiến sĩ họ Mai", "the hall of the four Mai doctors"),
-         ("chua-cung-kiem", "CKM", "chùa Cung Kiệm", "Cung Kiệm Pagoda")]
+         ("chua-cung-kiem", "CKM", "chùa Cung Kiệm", "Cung Kiệm Pagoda"),
+         ("chua-dai-bi", "DBI", "chùa Đại Bi, quê Tam tổ Huyền Quang", "Đại Bi Pagoda, home of the Third Patriarch Huyền Quang"),
+         ("chua-kem", "KEM", "chùa Kem dưới chân dãy Nham Biền", "Kem Pagoda below the Nham Biền range"),
+         ("suoi-mo", "SMO", "đền Suối Mỡ", "the Suối Mỡ temples"),
+         ("dinh-hoi-quan", "HQU", "đình Hồi Quan", "Hồi Quan communal house"),
+         ("hoang-quoc-viet", "HQV", "nơi tưởng niệm Hoàng Quốc Việt", "the Hoàng Quốc Việt memorial")]
 ONLY = set(sys.argv[1:])   # chỉ ghi các di tích được nêu (để trống = tất cả)
 for sid, pfx, nvi, nen in SITES:
     if ONLY and sid not in ONLY: continue
