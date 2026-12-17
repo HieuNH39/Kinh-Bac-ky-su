@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>Làm mới Kinh Bắc Ký Sự</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/kbks-180.png">
+<!-- Trang làm mới: bỏ service worker và bộ nhớ đệm cũ (kể cả của địa chỉ cũ viết thường), giữ lại
+     tiến độ, cài đặt và các gói di tích đã tải; rồi mở lại ứng dụng bản mới nhất từ máy chủ.
+     Dùng khi trình duyệt cứ hiện giao diện cũ. Không cần mã của ứng dụng, nên chạy được cả khi bản cũ bị kẹt. -->
+<style>
+  :root { --giay: #f7f2e9; --muc: #1e1b18; --muc-nhat: #6e655b; --son: #b93a26; --vang: #e0a52a; --cham: #2e6e52; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--giay);
+         font: 17px/1.55 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--muc); }
+  main { width: min(440px, 92vw); text-align: center; padding: 32px 24px; }
+  img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 10px 30px rgba(30,27,24,.16); }
+  h1 { font-size: 24px; margin: 20px 0 6px; color: var(--son); }
+  p { margin: 6px 0; color: var(--muc-nhat); }
+  ol { text-align: left; margin: 20px auto 0; padding: 0; list-style: none; max-width: 340px; }
+  li { padding: 8px 0 8px 32px; position: relative; color: var(--muc-nhat); }
+  li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #cbbfa9; }
+  li.xong { color: var(--muc); }
+  li.xong::before { background: var(--cham); border-color: var(--cham); }
+  li.dang::before { border-color: var(--vang); }
+  a.nut { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: var(--son); color: #fff; text-decoration: none; font-weight: 600; }
+  a.nut:focus-visible { outline: 3px solid var(--vang); outline-offset: 3px; }
+  .en { font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/kbks-180.png" alt="Kinh Bắc Ký Sự">
+  <h1 id="tieuDe">Đang làm mới ứng dụng…</h1>
+  <p>Bỏ bản cũ lưu trong máy để mở bản mới nhất.</p>
+  <p class="en">Clearing the old saved copy to open the latest version.</p>
+  <ol>
+    <li id="b1">Gỡ bộ phận chạy ngoại tuyến cũ</li>
+    <li id="b2">Xoá giao diện cũ đã lưu</li>
+    <li id="b3">Mở lại Kinh Bắc Ký Sự</li>
+  </ol>
+  <p style="margin-top:14px;font-size:15px">Tiến độ học, cài đặt và các di tích đã tải về vẫn được giữ.</p>
+  <a class="nut" id="nut" href="./" hidden>Mở Kinh Bắc Ký Sự</a>
+</main>
+<script>
+(async () => {
+  const buoc = (id, cls) => { const el = document.getElementById(id); el.className = cls; };
+  try {
+    buoc("b1", "dang");
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister().catch(() => false)));
+    }
+    buoc("b1", "xong"); buoc("b2", "dang");
+    if ("caches" in self) {
+      const keys = await caches.keys();
+      // Giữ gói di tích đã tải (hl-site-…) và ô bản đồ; bỏ khung ứng dụng và bộ nhớ tạm cũ.
+      await Promise.all(keys.filter((k) => !k.startsWith("hl-site-") && k !== "kb-tiles").map((k) => caches.delete(k)));
+    }
+    buoc("b2", "xong"); buoc("b3", "dang");
+  } catch (e) {
+    document.getElementById("tieuDe").textContent = "Chưa làm mới được, hãy bấm nút dưới đây";
+  }
+  const dich = "./?lammoi=" + Date.now() + "#/";
+  document.getElementById("nut").href = dich;
+  document.getElementById("nut").hidden = false;
+  setTimeout(() => location.replace(dich), 900);
+})();
+</script>
+</body>
+</html>

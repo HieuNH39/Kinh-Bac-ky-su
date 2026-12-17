@@ -322,6 +322,8 @@ async function boot() {
   addEventListener("hashchange", render);
   addEventListener("online", () => document.body.classList.remove("is-offline"));
   addEventListener("offline", () => { document.body.classList.add("is-offline"); toast(t("offline")); });
+  // Sau trang làm mới (reset.html): bỏ dấu ?lammoi=… khỏi địa chỉ.
+  if (/[?&]lammoi=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
   render();
   logEvent("open", { source: location.hash.includes("?qr") ? "qr" : "app" });
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
