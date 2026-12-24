@@ -927,7 +927,7 @@ main:focus { outline: none; }
 @media (min-width: 760px) { .route-grid { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Bản đồ ---------- */
-.map-tools { display: grid; gap: 6px; }
+.map-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .map-search { position: relative; display: flex; gap: 8px; }
 .map-search .search { flex: 1; min-width: 0; min-height: 46px; }
 .map-search .search input { height: 44px; }
