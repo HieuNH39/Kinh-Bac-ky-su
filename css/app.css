@@ -929,9 +929,9 @@ main:focus { outline: none; }
 /* ---------- Bản đồ ---------- */
 .map-tools { display: grid; gap: 6px; }
 .map-search { position: relative; display: flex; gap: 8px; }
-.map-search .search { flex: 1; min-height: 46px; }
+.map-search .search { flex: 1; min-width: 0; min-height: 46px; }
 .map-search .search input { height: 44px; }
-.map-list { min-height: 46px; flex: none; box-shadow: var(--glass-shadow); }
+.map-list { min-height: 46px; flex: none; background: var(--glass-strong) !important; box-shadow: var(--glass-shadow); }
 @media (max-width: 420px) { .map-list span { display: none; } .map-list { width: 46px; padding: 0; } }
 .map-sug { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 2; list-style: none; margin: 0; padding: 6px; border-radius: var(--radius-lg);
   background: var(--color-surface-elevated); border: 1px solid var(--color-border); box-shadow: var(--shadow-3); max-height: 50vh; overflow: auto; }
