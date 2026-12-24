@@ -1,7 +1,7 @@
 // Các trang chính: trang chủ, bản đồ, tuyến, di tích, điểm dừng.
 import { D, loadSite, audioItem, onLeave, findStop } from "./app.js";
 import { settings, progress, Geo, Player, logEvent, markArrived, store, nextFest, PASS } from "./core.js";
-import { esc, t, L, icon, gm, gmTerms, distLabel, stampSvg, stampState, gallery, wireGallery, toast, rankLabel, fmtDate, nonSvg, searchScore } from "./ui.js";
+import { esc, t, L, icon, gm, gmTerms, distLabel, stampSvg, stampState, gallery, wireGallery, toast, rankLabel, fmtDate, nonSvg, searchScore, inkOn } from "./ui.js";
 import { planCard, wireCard } from "./sodo.js";
 import { holdForVideo } from "./music.js";
 
@@ -21,7 +21,7 @@ function siteItem(s) {
   return `<a class="card site-item" href="#/site/${s.id}">
     <img src="${esc(coverOf(s))}" alt="" loading="lazy">
     <div class="meta">
-      <div class="row" style="gap:6px">${r ? `<span class="tag" style="background:${r.color};color:#fbf7ef">${r.num}</span>` : ""}${s.draft ? '<span class="tag vang">Bản nháp</span>' : ""}<span class="tiny muted">${esc(L(s.era?.label) || "")}</span></div>
+      <div class="row" style="gap:6px">${r ? `<span class="tag" style="background:${r.color};color:${inkOn(r.color)}">${r.num}</span>` : ""}${s.draft ? '<span class="tag vang">Bản nháp</span>' : ""}<span class="tiny muted">${esc(L(s.era?.label) || "")}</span></div>
       <h3>${esc(L(s.name))}</h3>
       <span class="lead">${esc(L(s.lead))}</span>
       <span class="tiny muted">${t("stops", s.stopCount)}${Geo.position ? ` · ${distLabel(s)}` : ""}</span>
@@ -190,13 +190,13 @@ export function sitesPage(qs = "") {
           <button type="button" class="chip" data-f-k="" aria-pressed="${!st.k}">${t("rankAll")}</button>
           ${ranks.map(([k, lab]) => `<button type="button" class="chip" data-f-k="${k}" aria-pressed="${st.k === k}">${t(lab)}</button>`).join("")}
         </div>
-        <label class="sort"><span>${t("sortBy")}</span><select id="siteSort">
+        <label class="sort"><span>${t("sortBy")}</span><select id="siteSort" aria-label="${esc(t("sortBy"))}">
           <option value="route"${st.o === "route" ? " selected" : ""}>${t("sortRoute")}</option>
           <option value="name"${st.o === "name" ? " selected" : ""}>${t("sortName")}</option>
           ${Geo.position ? `<option value="near"${st.o === "near" ? " selected" : ""}>${t("sortNear")}</option>` : ""}</select></label>
       </div>
     </form>
-    <p class="result-count" id="siteCount" role="status" aria-live="polite"></p>
+    <h2 class="sr-only">${t("mapList")}</h2><p class="result-count" id="siteCount" role="status" aria-live="polite"></p>
     <div class="site-list" id="siteResults"></div>
     <div class="empty-state" id="siteEmpty" hidden>${icon("search")}<p>${t("noResults")}</p><button class="btn" type="button" data-f-reset>${t("clearFilters")}</button></div>
   </div>`;
@@ -252,7 +252,7 @@ const routeSum = (r, sep = " · ") => r.sites.slice(0, 3).map((id) => esc(L(D.by
 function routeCard(r) {
   const first = D.byId[r.sites[0]];
   return `<a class="card route-card" href="#/route/${r.id}">
-    <div class="top"><img src="${esc(routeCover(r))}" alt="" loading="lazy"><span class="no" style="background:${r.color}">${r.num}</span></div>
+    <div class="top"><img src="${esc(routeCover(r))}" alt="" loading="lazy"><span class="no" style="background:${r.color};color:${inkOn(r.color)}">${r.num}</span></div>
     <div class="card-body"><h3 style="margin:0 0 4px">${esc(L(r.name))}</h3>
     <p class="small muted route-sum"><span class="tag">${t("sites", r.sites.length)}</span> ${routeSum(r)}</p></div></a>`;
 }
@@ -276,7 +276,7 @@ export function map(routeFilter) {
     const popup = (s, r) => {
       const name = L(s.name), done = progress.stamped[s.id];
       return `<div class="pop-site">${s.cover?.thumb ? `<img src="${esc(s.cover.thumb)}" alt="" loading="lazy">` : ""}
-        <div><span class="pop-route" style="--rc:${r.color}">${t("navRoutes")} ${r.num}</span><h3>${esc(name)}</h3>
+        <div><span class="pop-route" style="--rc:${r.color};color:${inkOn(r.color)}">${t("navRoutes")} ${r.num}</span><h3>${esc(name)}</h3>
         <div class="small muted">${esc(L(s.era?.label) || "")}${Geo.position ? ` · ${distLabel(s)}` : ""}${done ? ` · ${icon("check")} ${t("visited")}` : ""}</div></div></div>
         <div class="popup-actions">
           <a class="main" href="#/site/${s.id}">${t("mapView")}</a>
@@ -296,7 +296,7 @@ export function map(routeFilter) {
           const i = r.sites.indexOf(s.id);
           shown.push([s.gps.lat, s.gps.lng]);
           const done = progress.stamped[s.id];
-          const ic = L_.divIcon({ className: "pin-wrap", html: `<div class="pin${done ? " done" : ""}" style="--rc:${r.color}">${r.num}.${i + 1}</div>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -12] });
+          const ic = L_.divIcon({ className: "pin-wrap", html: `<div class="pin${done ? " done" : ""}" style="--rc:${r.color}${done ? "" : `;color:${inkOn(r.color)}`}">${r.num}.${i + 1}</div>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -12] });
           markers[s.id] = L_.marker([s.gps.lat, s.gps.lng], { icon: ic, title: L(s.name), alt: L(s.name), riseOnHover: true }).addTo(layer).bindPopup(popup(s, r), { maxWidth: 300, minWidth: 240 });
         });
       }
@@ -349,12 +349,12 @@ export function map(routeFilter) {
     });
     onLeave(() => { geoHook = null; m.remove(); });
   });
-  return `<div class="map-page"><div id="map" role="application" aria-label="${t("navMap")}"></div>
+  return `<div class="map-page"><h1 class="sr-only">${t("navMap")}</h1><div id="map" role="application" aria-label="${t("navMap")}"></div>
     <div class="map-tools">
       <div class="map-search">
         <label class="search glass">${icon("search")}<span class="sr-only">${t("mapSearch")}</span>
           <input type="search" id="mapQ" placeholder="${esc(t("mapSearch"))}" autocomplete="off" role="combobox" aria-controls="mapSug" aria-expanded="false" enterkeyhint="search"></label>
-        <a class="btn kinh map-list" id="mapListBtn" href="${filter ? `#/sites?r=${filter}` : "#/sites"}">${icon("list")}<span>${t("mapList")}</span></a>
+        <a class="btn kinh map-list" id="mapListBtn" aria-label="${esc(t("mapList"))}" href="${filter ? `#/sites?r=${filter}` : "#/sites"}">${icon("list")}<span>${t("mapList")}</span></a>
         <ul class="map-sug" id="mapSug" role="listbox" hidden></ul>
       </div>
       <div class="chips">
@@ -366,9 +366,9 @@ export function map(routeFilter) {
 
 // ---------- Tuyến ----------
 export function routesPage() {
-  return `<div class="wrap page"><header class="page-head"><h1>${t("routes")}</h1></header>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("routes")}</h1><h2 class="sr-only">${t("mapList")}</h2></header>
     <div class="route-grid">${D.index.routes.map((r) => `<a class="card route-card" href="#/route/${r.id}">
-      <div class="top" style="height:150px"><img src="${esc(routeCover(r))}" alt="" loading="lazy"><span class="no" style="background:${r.color}">${r.num}</span></div>
+      <div class="top" style="height:150px"><img src="${esc(routeCover(r))}" alt="" loading="lazy"><span class="no" style="background:${r.color};color:${inkOn(r.color)}">${r.num}</span></div>
       <div class="card-body"><h3 style="margin:0 0 4px">${esc(L(r.name))}</h3><p class="small" style="margin:0 0 6px">${esc(L(r.theme))}</p>
       <span class="small muted route-sum"><span class="tag">${t("sites", r.sites.length)}</span> ${routeSum(r, " → ")}</span></div></a>`).join("")}</div></div>`;
 }
@@ -379,7 +379,7 @@ export function routePage(id) {
   const done = sites.filter((s) => progress.stamped[s.id]).length;
   return `<div class="wrap"><a class="crumb" href="#/routes">${t("routes")}</a>
     <div class="card framed"><div class="card-body">
-      <div class="row"><span class="tag" style="background:${r.color};color:#fbf7ef">${t("navRoutes")} ${r.num}</span><span class="tag">${t("sites", sites.length)}</span><span class="tag cham">${t("stampsCount", done, sites.length)}</span></div>
+      <div class="row"><span class="tag" style="background:${r.color};color:${inkOn(r.color)}">${t("navRoutes")} ${r.num}</span><span class="tag">${t("sites", sites.length)}</span><span class="tag cham">${t("stampsCount", done, sites.length)}</span></div>
       <h1 style="margin:10px 0 6px">${esc(L(r.name))}</h1><p>${esc(L(r.theme))}</p>
       <p class="small muted" style="margin:0"><b>${t("lessonLink")}:</b> ${esc(L(r.lesson))}</p></div></div>
     <div class="actions"><a class="btn primary route-go" href="#/plan/${r.id}">${icon("clock")}${t("plan")}</a></div>
@@ -438,6 +438,8 @@ export async function sitePage(id, tab = "tour") {
     const card = document.querySelector(".sodo-card");
     if (card) onLeave(wireCard(card, s));
     showTab(tab === "plan" ? "tour" : tab);
+    // Mở thẳng mục Du lịch / Tư liệu (từ trang Ẩm thực, Lễ hội): cuộn tới tab, không để người dùng thấy lại ảnh bìa
+    if (tab === "travel" || tab === "docs") requestAnimationFrame(() => document.querySelector(".tabs")?.scrollIntoView({ block: "start" }));
     markCached(s);
     wireYt(document.getElementById("view"));
   });
@@ -546,12 +548,14 @@ async function cacheSite(s, btn) {
   if (!("caches" in window)) return;
   const urls = siteUrls(s);
   const cache = await caches.open(`hl-site-${s.id}`);
-  let n = 0;
+  let n = 0, failed = 0;
   const lab = btn.querySelector("span");
   for (const u of urls) {
-    try { if (!(await cache.match(u))) await cache.add(u); } catch { /* bỏ qua tệp lỗi */ }
+    try { if (!(await cache.match(u))) await cache.add(u); } catch { failed++; }
     n++; lab.textContent = t("downloading", Math.round((n / urls.length) * 100));
   }
+  // Thiếu tệp thì không báo "đã sẵn sàng": lần bấm sau chỉ tải phần còn thiếu
+  if (failed) { lab.textContent = t("download"); toast(t("dlPartial")); return; }
   store.set(`cached-${s.id}`, { t: Date.now(), lang: settings.lang });
   logEvent("download", { site: s.id });
   markCached(s);

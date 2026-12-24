@@ -853,7 +853,7 @@ main:focus { outline: none; }
 .skip:focus-visible { top: calc(10px + env(safe-area-inset-top)); }
 
 /* Hoạ tiết đình làng chỉ ở trang chủ; các trang đọc nội dung giữ nền giấy sạch để chữ rõ */
-:root:not([data-page="home"]) .nen .dinh { display: none; }
+:root:not([data-page="home"]) .nen :is(.dinh, .may) { display: none; }
 
 /* Khung chờ khi mở ứng dụng */
 .boot { display: grid; gap: 14px; padding-top: 40px; }
@@ -948,7 +948,7 @@ main:focus { outline: none; }
 .ph-text { margin: 0 auto; max-width: 40ch; opacity: .95; }
 .ph-count { margin: 12px 0 8px; font: 700 1.6rem/1.1 var(--font-display); }
 .ph-bar { position: relative; z-index: 1; height: 8px; max-width: 320px; margin: 0 auto; border-radius: var(--radius-pill); background: rgba(255,255,255,.22); overflow: hidden; }
-.ph-bar i { display: block; height: 100%; min-width: 8px; border-radius: inherit; background: var(--dh-hoe); }
+.ph-bar i { display: block; height: 100%; border-radius: inherit; background: var(--dh-hoe); }
 .pp-sec { align-items: center; }
 .pp-sec h2 { display: flex; align-items: center; gap: 10px; }
 .pp-no { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--rc); color: #fff; font: 700 .9rem/1 var(--font-sans); }
@@ -974,3 +974,17 @@ main:focus { outline: none; }
 .route-sum .tag { margin-right: 4px; }
 .menu a span.menu-ic { flex: none; }
 @media (max-width: 759px) { .route-go { width: 100%; } }
+
+/* ---------- v3.17 ---------- */
+h2.sub-h { font: 600 var(--text-h3)/var(--lh-snug) var(--font-sans); letter-spacing: -.01em; margin: 18px 0 .4rem; }
+.card-body > h2.sub-h:first-child { margin-top: 0; }
+.tabs { scroll-margin-top: calc(72px + env(safe-area-inset-top)); }
+.food { align-items: start; }
+.food-at { margin-top: 8px; font-size: var(--text-body-sm); }
+.food-at summary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px; border-radius: var(--radius-pill); background: var(--color-hover); font-weight: 600; cursor: pointer; list-style: none; }
+.food-at summary::-webkit-details-marker { display: none; }
+.food-at summary svg { width: 18px; height: 18px; fill: var(--color-primary-ink); }
+.food-at ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.food-at li a { display: block; padding: 8px 4px; line-height: 1.35; }
+.track:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+@media (min-width: 900px) { [data-page="more"] .menu { display: grid; grid-template-columns: 1fr 1fr; } }

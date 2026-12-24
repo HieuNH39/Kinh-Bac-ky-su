@@ -3,7 +3,7 @@ import { D, loadSite, audioItem, onLeave, setLang, rerender } from "./app.js";
 import { settings, saveSettings, progress, Geo, Player, store, logEvent, recordQuiz, logAsCsv, nextFest, PASS, applyMode } from "./core.js";
 const lunarDay = (l, date) => (l.days ? l.days.find((d) => +nextFest({ lunar: { month: l.month, day: d } }) === +date) ?? l.days[0] : l.day);
 import { LANGS } from "./i18n.js";
-import { esc, t, L, icon, gm, gmTerms, stampSvg, stampState, toast, download, fmtDate } from "./ui.js";
+import { esc, t, L, icon, gm, gmTerms, stampSvg, stampState, toast, download, fmtDate, inkOn } from "./ui.js";
 import { foodCard, afterRender, qrSvg, stopUrl } from "./views-a.js";
 import { planFull, wirePlanFull } from "./sodo.js";
 
@@ -25,7 +25,7 @@ export async function quizPage(siteId) {
     view().innerHTML = `<div class="wrap"><a class="crumb" href="#/site/${siteId}">${esc(L(s.name))}</a>
       <div class="quiz-progress">${qs.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</div>
       <p class="label" style="margin-top:14px">${t("question", i + 1, qs.length)}</p>
-      <p class="quiz-q">${esc(q.q)}</p>
+      <h1 class="quiz-q">${esc(q.q)}</h1>
       <div class="answers">${q.opts.map((o, k) => `<button class="answer" data-k="${k}" type="button"><b>${"ABCD"[k]}</b><span>${esc(o.txt)}</span></button>`).join("")}</div>
       <div id="why"></div></div>`;
     view().querySelector(".answers").addEventListener("click", (e) => {
@@ -68,14 +68,14 @@ export function passport() {
       <div class="ph-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${sites.length}" aria-valuenow="${done}" aria-label="${esc(t("stampsOf", done, sites.length))}"><i style="width:${sites.length ? (done / sites.length) * 100 : 0}%"></i></div></div>
     ${D.index.routes.map((r) => {
       const rs = r.sites.map((id) => D.byId[id]).filter(Boolean), rd = rs.filter((s) => progress.stamped[s.id]).length;
-      return `<div class="section pp-sec" style="--rc:${r.color}"><h2><span class="pp-no">${r.num}</span>${esc(L(r.name))}</h2><span class="pp-count">${rd}/${rs.length}</span></div>
+      return `<div class="section pp-sec" style="--rc:${r.color}"><h2><span class="pp-no" style="color:${inkOn(r.color)}">${r.num}</span>${esc(L(r.name))}</h2><span class="pp-count">${rd}/${rs.length}</span></div>
       <div class="stamps">${rs.map((s) => {
         const a = progress.arrived[s.id], q = progress.quiz[s.id], qp = q && q.score >= PASS(q.total);
         return `<a class="stamp${progress.stamped[s.id] ? " got" : ""}" href="#/site/${s.id}">${stampSvg(s, stampState(s.id))}<b>${esc(L(s.name))}</b>
-          <span class="st-line${a ? " ok" : ""}">${icon(a ? "check" : "pin")}${t("visited")}</span><span class="st-line${qp ? " ok" : ""}">${icon(qp ? "check" : "quiz")}${t("quizPassed")}${q ? ` ${q.score}/${q.total}` : ""}</span></a>`;
+          <span class="st-line${a ? " ok" : ""}">${icon(a ? "check" : "pin")}${t(a ? "visited" : "notVisited")}</span><span class="st-line${qp ? " ok" : ""}">${icon(qp ? "check" : "quiz")}${t(qp ? "quizPassed" : "quizTodo")}${q ? ` ${q.score}/${q.total}` : ""}</span></a>`;
       }).join("")}</div>`; }).join("")}
     <div class="section"><h2>${t("badges")}</h2></div>
-    <div class="badges">${D.index.routes.map((r) => { const ok = r.sites.every((id) => progress.stamped[id]); return `<div class="card badge${ok ? "" : " off"}"><span class="disc" style="background:${r.color}">${r.num}</span><div class="small"><b>${esc(L(r.name))}</b><br>${r.sites.filter((id) => progress.stamped[id]).length}/${r.sites.length}</div></div>`; }).join("")}</div>
+    <div class="badges">${D.index.routes.map((r) => { const ok = r.sites.every((id) => progress.stamped[id]); return `<div class="card badge${ok ? "" : " off"}"><span class="disc" style="background:${r.color};color:${inkOn(r.color)}">${r.num}</span><div class="small"><b>${esc(L(r.name))}</b><br>${r.sites.filter((id) => progress.stamped[id]).length}/${r.sites.length}</div></div>`; }).join("")}</div>
     <div class="section"><h2>${t("certificate")}</h2></div>
     <div class="card"><div class="card-body"><div class="field"><label for="certName">${t("yourName")}</label><input id="certName" maxlength="40" value="${esc(store.get("certName", ""))}"></div>
       <button class="btn primary" id="certBtn" type="button" ${done ? "" : "disabled"}>${icon("star")}${t("makeCert")}</button><div id="certOut" style="margin-top:12px"></div></div></div></div>`;
@@ -126,7 +126,7 @@ async function makeCert() {
 // ---------- Dòng thời gian ----------
 export function timeline() {
   const list = [...D.index.sites].filter((s) => s.era?.year != null).sort((a, b) => a.era.year - b.era.year);
-  return `<div class="wrap page"><header class="page-head"><h1>${t("timeline")}</h1><p class="muted">${t("timelineText")}</p></header>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("timeline")}</h1><p class="muted">${t("timelineText")}</p><h2 class="sr-only">${t("mapList")}</h2></header>
     <ol class="timeline">${list.map((s) => `<li><div class="yr">${s.era.year < 0 ? `${-s.era.year} TCN` : s.era.year}</div>
       <a class="card site-item" href="#/site/${s.id}" style="margin-top:6px"><img src="${esc(s.cover?.thumb || "img/brand/kbks-icon.svg")}" alt="" loading="lazy"><div class="meta"><h3>${esc(L(s.name))}</h3>
       <span class="tiny muted">${esc(L(s.era.label) || "")}</span><span class="lead">${esc(L(s.era.event) || L(s.lead))}</span></div></a></li>`).join("")}</ol></div>`;
@@ -143,7 +143,7 @@ export function festivals() {
     download(`le-hoi-${x.s.id}.ics`, ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Kinh Bac Ky Su//VI", "BEGIN:VEVENT", `UID:${x.s.id}-${ymd(d)}@kinhbac`, `DTSTAMP:${ymd(new Date())}T000000Z`,
       `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(end)}`, `SUMMARY:${L(x.s.festival.name)}`, `LOCATION:${L(x.s.name)}`, `DESCRIPTION:${L(x.s.festival.span)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n"), "text/calendar");
   })));
-  return `<div class="wrap page"><header class="page-head"><h1>${t("festivals")}</h1><p class="muted">${t("festText")}</p></header>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("festivals")}</h1><p class="muted">${t("festText")}</p><h2 class="sr-only">${t("mapList")}</h2></header>
     <div class="stack">${list.map((x, i) => `<div class="card fest"><div class="cal"><b>${x.d.getMonth() + 1}/${x.d.getFullYear()}</b><span>${x.d.getDate()}</span></div>
       <div style="flex:1;min-width:0"><span class="label">${t("daysLeft", Math.round((x.d - today) / 864e5))}${x.s.festival.lunar ? ` · ${t("lunar", lunarDay(x.s.festival.lunar, x.d), x.s.festival.lunar.month)}` : ""}</span>
       <h3 style="margin:3px 0"><a href="#/site/${x.s.id}/travel" style="color:inherit;text-decoration:none">${esc(L(x.s.festival.name))}</a></h3>
@@ -157,8 +157,8 @@ export function food() {
   D.index.sites.forEach((s) => (s.specialties || []).forEach((f) => { (where[f] ||= []).push(s); }));
   const groups = [["mon", t("kindMon")], ["qua", t("kindQua")], ["thu-cong", t("kindCraft")]];
   return `<div class="wrap page"><header class="page-head"><h1>${t("food")}</h1><p class="muted">${t("foodText")}</p></header>
-    ${groups.map(([k, lab]) => `<h3 style="margin-top:18px">${lab}</h3><div class="food">${Object.values(D.food).filter((f) => f.kind === k).map((f) =>
-      foodCard(f).replace("</div></div>", `<div class="tiny muted" style="margin-top:8px">${(where[f.id] || []).map((s) => `<a href="#/site/${s.id}/travel">${esc(L(s.name))}</a>`).join(" · ")}</div></div></div>`)).join("")}</div>`).join("")}</div>`;
+    ${groups.map(([k, lab]) => `<h2 class="sub-h">${lab}</h2><div class="food">${Object.values(D.food).filter((f) => f.kind === k).map((f) =>
+      foodCard(f).replace("</div></div>", `${(where[f.id] || []).length ? `<details class="food-at"><summary>${icon("pin")}${t("sites", where[f.id].length)}</summary><ul>${where[f.id].map((s) => `<li><a href="#/site/${s.id}/travel">${esc(L(s.name))}</a></li>`).join("")}</ul></details>` : ""}</div></div>`)).join("")}</div>`).join("")}</div>`;
 }
 
 // ---------- Gợi ý lịch trình ----------
@@ -228,7 +228,7 @@ export function plan(routeId) {
 export async function classPage(key) {
   if (!key) {
     return `<div class="wrap page"><header class="page-head"><h1>${t("classMode")}</h1><p class="muted">${t("classText")}</p></header>
-      <div class="stack">${D.index.routes.map((r) => `<div class="card"><div class="card-body"><h3>${r.num}. ${esc(L(r.name))}</h3>
+      <div class="stack">${D.index.routes.map((r) => `<div class="card"><div class="card-body"><h2 class="sub-h">${r.num}. ${esc(L(r.name))}</h2>
         <div class="row"><a class="btn small primary" href="#/class/${r.id}">${icon("class")}${t("classStart")}</a>${r.sites.map((id) => `<a class="chip" href="#/class/${id}">${esc(L(D.byId[id]?.name) || id)}</a>`).join("")}</div></div></div>`).join("")}</div></div>`;
   }
   const ids = D.routes[key] ? D.routes[key].sites : [key];
@@ -282,7 +282,7 @@ export function plansIndex() {
   const groups = D.index.routes.map((r, i) => ({ r, i, sites: r.sites.map((id) => D.byId[id]).filter((x) => x?.hasPlan) })).filter((g) => g.sites.length);
   return `<div class="wrap page"><header class="page-head"><h1>${t("plansAll")}</h1></header>
     <p class="lead-text">${t("plansText")}.</p>
-    ${groups.map(({ r, i, sites }) => `<h3 class="sodo-h">${t("navRoutes")} ${i + 1} · ${esc(L(r.name))}</h3>
+    ${groups.map(({ r, i, sites }) => `<h2 class="sodo-h sub-h">${t("navRoutes")} ${i + 1} · ${esc(L(r.name))}</h2>
       <div class="site-list">${sites.map((s) => `<a class="card site-item" href="#/so-do/${s.id}">
         ${s.cover ? `<img src="${esc(s.cover.thumb)}" alt="" loading="lazy">` : ""}
         <div><h3>${esc(L(s.name))}</h3><div class="small muted">${t("planStops", s.stopCount)}</div></div>${icon("plan", "")}</a>`).join("")}</div>`).join("")}
@@ -352,9 +352,9 @@ export function about() {
   const a = D.index.about || {};
   const st = D.index.stats || {};
   return `<div class="wrap page"><header class="page-head"><h1>${t("about")}</h1></header>
-    <div class="card framed"><div class="card-body"><div class="row"><img src="img/brand/logo-kbks.svg" alt="" style="width:56px;border-radius:8px"><div><h3 style="margin:0">Kinh Bắc Ký Sự</h3><span class="small muted">Heritage Lens · STEMPETITION 2027</span></div></div>
+    <div class="card framed"><div class="card-body"><div class="row"><img src="img/brand/logo-kbks.svg" alt="" style="width:56px;border-radius:8px"><div><h2 class="sub-h" style="margin:0">Kinh Bắc Ký Sự</h2><span class="small muted">Heritage Lens · STEMPETITION 2027</span></div></div>
       <p style="margin-top:12px">${esc(L(a.intro) || "")}</p>
-      <p class="small"><b>${st.sites || 0}</b> ${t("allSites").toLowerCase()} · <b>${st.stops || 0}</b> ${t("stops", "").trim()} · <b>${st.photos || 0}</b> ${t("photoBy").toLowerCase()} · <b>${st.quiz || 0}</b> ${t("quiz").toLowerCase()} · <b>${st.sources || 0}</b> ${t("sources").toLowerCase()}</p></div></div>
+      <p class="small"><b>${t("sites", st.sites || 0)}</b> · <b>${st.stops || 0}</b> ${t("stops", "").trim()} · <b>${st.photos || 0}</b> ${t("photoBy").toLowerCase()} · <b>${st.quiz || 0}</b> ${t("quiz").toLowerCase()} · <b>${st.sources || 0}</b> ${t("sources").toLowerCase()}</p></div></div>
     <div class="section"><h2>${t("howMade")}</h2></div>
     <ol>${(a.steps || []).map((x) => `<li style="margin-bottom:8px">${esc(L(x))}</li>`).join("")}</ol>
     <div class="section"><h2>${L({ vi: "Giọng đọc và ảnh", en: "Voices and photos", ko: "음성과 사진" })}</h2></div>
@@ -372,7 +372,7 @@ export async function qrSheet(siteId) {
   if (!siteId) {
     return `<div class="wrap page"><header class="page-head"><h1>${t("qrSheet")}</h1></header>
       <p class="small muted">${L({ vi: "Chọn di tích để in bảng mã QR cho từng điểm dừng. Dán mã tại chỗ để khách quét là nghe, đồng thời được tính là đã đến di tích.", en: "Pick a site to print QR codes for each stop. Scanning a code on site plays the stop and counts as a visit.", ko: "유적을 골라 지점별 QR 코드를 인쇄하세요." })}</p>
-      <div class="site-list">${D.index.sites.map((s) => `<a class="card site-item" href="#/qr/${s.id}"><img src="${esc(s.cover?.thumb || "img/brand/kbks-icon.svg")}" alt=""><div class="meta"><h3>${esc(L(s.name))}</h3><span class="tiny muted">${t("stops", s.stopCount)}</span></div></a>`).join("")}</div></div>`;
+      <h2 class="sr-only">${t("mapList")}</h2><div class="site-list">${D.index.sites.map((s) => `<a class="card site-item" href="#/qr/${s.id}"><img src="${esc(s.cover?.thumb || "img/brand/kbks-icon.svg")}" alt=""><div class="meta"><h3>${esc(L(s.name))}</h3><span class="tiny muted">${t("stops", s.stopCount)}</span></div></a>`).join("")}</div></div>`;
   }
   const s = await loadSite(siteId);
   return `<div class="wrap"><div class="no-print"><a class="crumb" href="#/qr">${t("qrSheet")}</a>
@@ -389,14 +389,14 @@ export function teacher() {
       <p class="small muted">${L({ vi: "Soạn một di tích mới ngay trên máy: nhập thông tin, các điểm dừng và câu đố, bấm Xem thử để thấy nó trong app (chỉ trên máy này), rồi Xuất tệp YAML để gửi vào kho nội dung (thư mục content/sites) và chạy bước dựng.", en: "Draft a new site on this device, preview it in the app, then export a YAML file for content/sites.", ko: "새 유적을 작성하고 미리 본 뒤 YAML 파일로 내보내세요." })}</p>
       <div class="card"><div class="card-body">
         ${[["name", "Tên di tích"], ["id", "Mã (không dấu, gạch nối, ví dụ: dinh-lo-hanh)"], ["prefix", "Tiền tố điểm dừng (2–3 chữ in hoa, ví dụ: LH)"], ["lat", "Vĩ độ"], ["lng", "Kinh độ"], ["radius", "Bán kính nhận diện (mét)"]].map(([k, lab]) =>
-          `<div class="field"><label>${lab}</label><input data-k="${k}" value="${esc(draft[k])}"></div>`).join("")}
+          `<div class="field"><label for="tk-${k}">${lab}</label><input id="tk-${k}" data-k="${k}" value="${esc(draft[k])}"></div>`).join("")}
         <button class="btn small" id="here" type="button">${icon("gps")}Lấy tọa độ chỗ tôi đang đứng</button>
-        <div class="field" style="margin-top:12px"><label>Lời dẫn một câu</label><textarea data-k="lead" style="min-height:60px">${esc(draft.lead)}</textarea></div></div></div>
+        <div class="field" style="margin-top:12px"><label for="tk-lead">Lời dẫn một câu</label><textarea id="tk-lead" data-k="lead" style="min-height:60px">${esc(draft.lead)}</textarea></div></div></div>
       ${draft.stops.map((st, i) => `<div class="card" style="margin-top:12px"><div class="card-body"><span class="label">Điểm dừng ${i}</span>
-        <div class="field"><label>Tiêu đề</label><input data-s="${i}:title" value="${esc(st.title)}"></div>
-        <div class="field"><label>Lời thuyết minh tiếng Việt (mỗi đoạn cách nhau một dòng trống)</label><textarea data-s="${i}:vi">${esc(st.vi)}</textarea></div>
-        <div class="field"><label>Lời thuyết minh tiếng Anh</label><textarea data-s="${i}:en">${esc(st.en)}</textarea></div>
-        <div class="field"><label>Đường dẫn ảnh (mỗi dòng một ảnh)</label><textarea data-s="${i}:photos" style="min-height:60px">${esc(st.photos)}</textarea></div></div></div>`).join("")}
+        <div class="field"><label for="ts-${i}-title">Tiêu đề</label><input id="ts-${i}-title" data-s="${i}:title" value="${esc(st.title)}"></div>
+        <div class="field"><label for="ts-${i}-vi">Lời thuyết minh tiếng Việt (mỗi đoạn cách nhau một dòng trống)</label><textarea id="ts-${i}-vi" data-s="${i}:vi">${esc(st.vi)}</textarea></div>
+        <div class="field"><label for="ts-${i}-en">Lời thuyết minh tiếng Anh</label><textarea id="ts-${i}-en" data-s="${i}:en">${esc(st.en)}</textarea></div>
+        <div class="field"><label for="ts-${i}-photos">Đường dẫn ảnh (mỗi dòng một ảnh)</label><textarea id="ts-${i}-photos" data-s="${i}:photos" style="min-height:60px">${esc(st.photos)}</textarea></div></div></div>`).join("")}
       <button class="btn" id="addStop" type="button" style="margin-top:10px">+ Thêm điểm dừng</button>
       ${draft.quiz.map((q, i) => `<div class="card" style="margin-top:12px"><div class="card-body"><span class="label">Câu đố ${i + 1}</span>
         <div class="field"><label>Câu hỏi</label><input data-q="${i}:q" value="${esc(q.q)}"></div>

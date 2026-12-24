@@ -386,3 +386,8 @@ dialog.ar-sheet form > button i { width: 24px; height: 24px; border-radius: 7px;
 :root[data-mode="dark"] .bs-stage .ar-q { background: var(--giay-50); }
 /* Ứng dụng có quy tắc chung svg:not([width]) cao 1.25em cho biểu tượng; các hình minh họa cần cao tự động */
 .ar-intro-art svg, .ar-chest, .ar-empty-art, .bs-boss.big .ar-nghe, .ar-wheel .wh { height: auto; }
+
+/* v3.17: thẻ nền vàng dùng chữ mực cho đủ tương phản */
+.ar-card.on-light { color: #28251f; }
+.ar-card.on-light .ar-card-t span, .ar-card.locked .ar-card-t span { opacity: 1; }
+.ar-card.locked { opacity: .92; }

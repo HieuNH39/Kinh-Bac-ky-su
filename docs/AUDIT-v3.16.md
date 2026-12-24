@@ -100,3 +100,13 @@ Không xoá tính năng nào, không đổi cấu trúc dữ liệu, không thê
 5. Dấu son "chưa có" ở hộ chiếu khá mờ (giữ như cũ để dấu đã nhận nổi bật).
 6. Bản đồ chưa gom cụm điểm thật sự (cần thư viện); hiện dùng chấm nhỏ khi nhìn xa.
 7. Nên chạy Lighthouse và thử trên máy thật trước vòng thi.
+
+## 7. Rà soát lại (v3.17, 24/12/2026)
+
+Quét axe-core 24 trang (nền sáng/tối 390 px, nền sáng 1440 px) và Lighthouse trên web thật. Mục 5 trước đây chưa phát hiện các lỗi sau, nay đã sửa:
+
+- **P0:** di tích đã tải về máy không phát âm thanh khi mất mạng, do service worker bỏ qua yêu cầu Range. Nay trả đoạn 206 từ bản đã lưu.
+- **P1:** tải thiếu tệp vẫn báo "đã tải". Hộ chiếu ghi "Đã đến" cho nơi chưa đến.
+- **P2:** chữ trắng trên nền vàng (tuyến 4, thẻ Thử thách ngày) chỉ đạt tương phản khoảng 2,6; thiếu nhãn ở biểu mẫu giáo viên, ô sắp xếp, logo; mở thẳng tab không cuộn tới tab.
+
+Còn lại: các chốt bản đồ chồng nhau khi nhìn xa (đã có Danh sách thay thế).

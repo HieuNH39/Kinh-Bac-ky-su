@@ -9,6 +9,11 @@ export const L = (o) => (o && typeof o === "object" && !Array.isArray(o) ? o[set
 /** Ngôn ngữ chỉ có giao diện (Hàn, Trung, Thái): nội dung thuyết minh hiện bằng tiếng Anh. */
 // Tìm kiếm không cần gõ dấu (v3.16): "den do" tìm được "Đền Đô". Mỗi từ gõ vào phải là phần đầu của một từ trong tên
 // hoặc phần mô tả; tên khớp trọn cụm từ được xếp trước.
+// Chữ trên nền màu tuyến: tự chọn mực hoặc trắng cho đủ tương phản (tuyến 4 màu vàng cần chữ mực)
+export const inkOn = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 1.05 / (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] + 0.05) >= 4.5 ? "#fff" : "#28251f";
+};
 export const fold = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 const toks = (x) => fold(x).split(/[^a-z0-9]+/).filter(Boolean);
 export function searchScore(q, name, extra = "") {
@@ -148,10 +153,10 @@ export function gallery(photos, id = "g") {
   const list = (photos || []).filter(Boolean);
   if (!list.length) return `<div class="gallery"><figure>${dhFrame(`<div class="ph-todo"><p>${t("photoTodo")}</p></div>`, "")}</figure></div>`;
   return `<div class="gallery" data-gallery="${id}">
-    <div class="track">${list.map((p, i) => p.todo
+    <div class="track" tabindex="0" role="group" aria-label="${esc(t("photos"))}">${list.map((p, i) => p.todo
       ? `<figure>${dhFrame(`<div class="ph-todo"><p>${t("photoTodo")}</p></div>`, L(p.caption))}</figure>`
       : `<figure>${dhFrame(`<img src="${esc(p.src)}" alt="${esc(L(p.alt) || L(p.caption) || "")}" ${i ? 'loading="lazy"' : ""} data-full="${esc(p.src)}" data-i="${i}">`, L(p.caption))}</figure>`).join("")}</div>
-    ${list.length > 1 ? `<button class="nav-btn prev" type="button" aria-label="‹">${icon("back")}</button><button class="nav-btn next" type="button" aria-label="›">${icon("next")}</button>` : ""}
+    ${list.length > 1 ? `<button class="nav-btn prev" type="button" aria-label="${esc(t("photoPrev"))}">${icon("back")}</button><button class="nav-btn next" type="button" aria-label="${esc(t("photoNext"))}">${icon("next")}</button>` : ""}
     <div class="gallery-cap">${photoSource(list[0])}</div>
     ${list.length > 1 ? `<div class="dots">${list.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
   </div>`;

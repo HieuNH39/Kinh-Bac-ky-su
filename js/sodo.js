@@ -262,7 +262,7 @@ export function planSvg(site, plan, { id = "sd", link = true, focus = null } = {
   const routePts = [];   // chèn điểm giữa để đặt mũi tên chỉ hướng
   order.forEach((p, i) => { if (i) routePts.push([(order[i - 1][0] + p[0]) / 2, (order[i - 1][1] + p[1]) / 2]); routePts.push(p); });
   const blds = plan.els.filter((e) => e.t === "bld");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${w} ${h}" class="sodo-svg" role="img" aria-label="${esc(t("planTitle"))}: ${esc(L(site.name))}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${w} ${h}" class="sodo-svg" role="group" aria-label="${esc(t("planTitle"))}: ${esc(L(site.name))}">
     ${defs(id, u)}
     <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${C.giay}"/>
     ${plan.els.filter((e) => e.t === "area").map((e) => area(e, id, u)).join("")}
@@ -360,7 +360,7 @@ export function planFull(site, focus) {
       <div class="sodo-pick" hidden></div>
     </div>
     <div class="sodo-here-msg small muted" hidden></div>
-    <div class="sodo-chips" role="list">${site.stops.map((st, i) => `<button type="button" role="listitem" class="sodo-chip${st.id === focus ? " on" : ""}" data-pick="${esc(st.id)}"><b>${i}</b><span>${esc(L(st.title))}</span></button>`).join("")}</div>
+    <div class="sodo-chips">${site.stops.map((st, i) => `<button type="button" class="sodo-chip${st.id === focus ? " on" : ""}" data-pick="${esc(st.id)}"><b>${i}</b><span>${esc(L(st.title))}</span></button>`).join("")}</div>
     <details class="card sodo-leg" open><summary>${t("legend")}</summary><div class="card-body">${legend(site, plan)}
       <p class="sodo-note small">${esc(noteOf(plan))}${n ? ` ${esc(t("planMeasured", n, total, plan.rms))}` : ""}
       ${plan.source ? `<br>${t("planSource")}: ${esc(L(plan.source))}` : ""}${plan.osm ? `<br>${t("planOsm")}` : ""}</p></div></details>

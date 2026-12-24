@@ -282,7 +282,7 @@ function card(g, scope) {
     <span class="ar-card-t"><b>${a(`g_${g.id}`)}</b><span>${a(`d_${g.id}`)}</span></span>
     <span class="ar-tags">${g.locked ? `<span class="ar-tag lock">${icon("clock")}${a("soon")}</span>` : g.badge && !P.played[g.id] ? `<span class="ar-tag ${g.badge}">${a(g.badge)}</span>` : ""}${rec ? `<span class="ar-tag rec">${a("record", rec)}</span>` : ""}</span>`;
   return g.locked ? `<div class="ar-card locked" style="--c:${g.color}" title="${esc(a("soonText"))}">${inner}</div>`
-    : `<a class="ar-card" href="${href}" style="--c:${g.color}">${inner}</a>`;
+    : `<a class="ar-card${g.id === "daily" ? " on-light" : ""}" href="${href}" style="--c:${g.color}">${inner}</a>`;
 }
 
 // Nghiêng thẻ 3D theo con trỏ hoặc ngón tay (tắt khi máy đặt giảm chuyển động)

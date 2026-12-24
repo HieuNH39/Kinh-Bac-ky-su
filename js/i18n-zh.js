@@ -1,5 +1,6 @@
 // Giao diện tiếng Trung giản thể (v3.7). Nội dung thuyết minh hiển thị bằng tiếng Anh, như tiếng Hàn.
 export default {
+    /* v3.17 */ notVisited: "未到访", quizTodo: "问答未通过", photoPrev: "上一张", photoNext: "下一张", dlPartial: "部分文件未下载。请检查网络后重试。",
   /* v3.16 */ skip: "跳到主要内容", searchSites: "按古迹、村庄或人物名称搜索…", searchLabel: "搜索古迹", noResults: "没有符合条件的古迹。请换个名称，或减少筛选条件。", clearFilters: "清除筛选", filterRank: "级别", rankAll: "全部级别", sortBy: "排序", sortRoute: "按路线", sortNear: "离我最近", sortName: "按名称", featured: "代表性古迹", continueTitle: "继续收听", mapList: "列表", mapSearch: "在地图上查找", resetConfirm: "再按一次即全部删除", forVisitors: "参观", forLearners: "学习与游戏", forTeachers: "教师专用", appGroup: "应用", arenaShort: "文化遗产问答游戏", seeAllSites: (n) => `查看全部 ${n} 处古迹`, continueAt: (s) => `${s}的下一个讲解点`, resultsN: (n) => `${n} 处古迹`, stampsOf: (a, b) => `已集 ${a}/${b} 枚印章`,
   sideHide: "隐藏菜单", sideShow: "显示菜单",
   planCardSub: (n) => `已用星号标出 ${n} 个讲解点。点星号收听，点地图可放大查看。`, planOpen: "打开大地图", planHere: "在地图上的位置", planHereSub: (i, n) => `第 ${i}/${n} 个讲解点已高亮。点其他星号可切换。`,
