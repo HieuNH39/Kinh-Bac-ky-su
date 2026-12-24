@@ -1,6 +1,6 @@
 // Kinh Bắc Ký Sự – điều khiển chính: tải dữ liệu, chuyển trang theo địa chỉ sau dấu #, định vị, trình phát.
 import { LANGS, UI } from "./i18n.js";
-import { settings, saveSettings, progress, Geo, Player, logEvent, markArrived, store } from "./core.js";
+import { settings, saveSettings, progress, Geo, Player, logEvent, markArrived, store, applyMode } from "./core.js";
 import { esc, t, L, icon, toast, seekIcon, shareLink } from "./ui.js";
 import * as A from "./views-a.js";
 import * as B from "./views-b.js";
@@ -44,6 +44,7 @@ const routes = [
   [/^#?\/?$/, () => A.home()],
   [/^#\/map(?:\?route=([\w-]+))?$/, (m) => A.map(m[1])],
   [/^#\/routes$/, () => A.routesPage()],
+  [/^#\/sites(?:\?(.*))?$/, (m) => A.sitesPage(m[1])],
   [/^#\/route\/([\w-]+)$/, (m) => A.routePage(m[1])],
   [/^#\/site\/([\w-]+)\/plan$/, (m) => B.planPage(m[1])],   // đường dẫn cũ của thẻ Sơ đồ
   [/^#\/site\/([\w-]+)(?:\/(\w+))?$/, (m) => A.sitePage(m[1], m[2])],
@@ -117,21 +118,37 @@ async function render() {
         if (typeof html === "string") view.innerHTML = html;
       } catch (e) {
         console.error(e);
-        view.innerHTML = `<div class="wrap empty"><p>${navigator.onLine ? t("notFound") : t("offlineMissing")}</p><a class="btn" href="#/">${t("navHome")}</a></div>`;
+        view.innerHTML = `<div class="wrap page"><div class="empty-state" style="margin-top:32px" role="alert">${icon(navigator.onLine ? "search" : "download")}<p>${navigator.onLine ? t("notFound") : t("offlineMissing")}</p><a class="btn primary" href="#/">${t("navHome")}</a></div></div>`;
       }
       if (!h.includes("/site/") || !h.split("/")[3]) window.scrollTo(0, 0);
       A.afterRender?.();
+      afterNav(h);
       return;
     }
   }
-  view.innerHTML = `<div class="wrap empty"><p>${t("notFound")}</p></div>`;
+  view.innerHTML = `<div class="wrap page"><div class="empty-state" style="margin-top:32px" role="alert">${icon("search")}<p>${t("notFound")}</p><a class="btn primary" href="#/">${t("navHome")}</a></div></div>`;
+  afterNav(h);
 }
 export function rerender() { render(); }
+// v3.16: mỗi trang một tiêu đề riêng (thẻ trình duyệt, chia sẻ, lịch sử); trình đọc màn hình được đưa tới nội dung mới
+const pageKey = (h) => (isHome(h) ? "home" : (h.match(/^#\/([\w-]+)/) || [])[1] || "home");
+let firstNav = true;
+function afterNav(h) {
+  const root = document.documentElement;
+  root.dataset.page = pageKey(h);
+  const h1 = view.querySelector("h1");
+  const named = { map: "navMap", arena: "arena", sites: "allSites" }[pageKey(h)];
+  const title = isHome(h) ? "" : (h1?.textContent || (named ? t(named) : "")).replace(/\s+/g, " ").trim();
+  document.title = title ? `${title} – ${t("appName")}` : `${t("appName")} – ${t("tagline")}`;
+  const ae = document.activeElement;
+  if (!firstNav && (!ae || ae === document.body || ae.closest?.(".nav, .side, .topbar"))) view.focus({ preventScroll: true });
+  firstNav = false;
+}
 
 // ---------- Khung: thanh trên, thanh dưới, trình phát nhỏ ----------
 function applySettings() {
   document.documentElement.lang = settings.lang;
-  document.documentElement.dataset.theme = settings.theme;
+  applyMode();
   document.documentElement.dataset.size = settings.size;
   const langBtn = document.getElementById("langBtn"), langLabel = LANGS.find((l) => l.id === settings.lang).label;
   langBtn.textContent = langLabel; langBtn.setAttribute("aria-label", `${langLabel} – Ngôn ngữ / Language`);   // tên đọc chứa đúng chữ hiển thị
@@ -143,6 +160,7 @@ function applySettings() {
   const labels = { home: "navHome", map: "navMap", routes: "navRoutes", passport: "navPassport", more: "navMore" };
   document.querySelectorAll(".nav a").forEach((a) => { a.querySelector("span").textContent = t(labels[a.dataset.nav]); });
   document.getElementById("menuBtn")?.setAttribute("aria-label", t("menuOpen"));
+  const skip = document.getElementById("skipBtn"); if (skip) skip.textContent = t("skip");
   document.getElementById("musicBtn")?.setAttribute("aria-label", t("music"));
   document.getElementById("side")?.setAttribute("aria-label", t("menu"));
   if (document.getElementById("side")?.innerHTML) drawSide();
@@ -307,6 +325,7 @@ function checkNearby() {
 let userTouched = false;
 addEventListener("pointerdown", () => { userTouched = true; }, { once: true, capture: true });
 
+document.getElementById("skipBtn")?.addEventListener("click", () => view.focus());
 // ---------- Khởi động ----------
 async function boot() {
   Player.init();

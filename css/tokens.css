@@ -1,0 +1,264 @@
+/* =====================================================================
+   Kinh Bắc Ký Sự – Design tokens (v3.16)
+   Một nguồn duy nhất cho màu, chữ, khoảng cách, bo góc, bóng, chuyển động.
+   Ngôn ngữ thị giác: tranh Đông Hồ (giấy điệp, đỏ son, vàng hoa hòe, xanh lá, xanh chàm, mực tàu);
+   cảm xúc: quan họ (tím than, hồng điều, lá mạ). Chế độ tối đặt bằng thuộc tính data-mode="dark"
+   trên <html> (do app.js tính từ lựa chọn của người dùng và giao diện của máy).
+   Tài liệu: docs/DESIGN-SYSTEM.md
+   ===================================================================== */
+
+:root {
+  /* ---------- 1. Màu gốc (primitive): không dùng thẳng trong thành phần, chỉ để định nghĩa màu ngữ nghĩa ---------- */
+  --dh-giay: #f4ebd5;        /* giấy điệp */
+  --dh-giay-sang: #fbf6ea;   /* giấy điệp sáng – mặt thẻ */
+  --dh-giay-trang: #fffcf4;  /* mặt nổi – bảng chọn, hộp thoại */
+  --dh-giay-tram: #ebe0c6;   /* rãnh, nền chìm */
+  --dh-giay-dam: #d9cbab;    /* viền đậm */
+  --dh-son: #b52d26;         /* đỏ son – hành động chính */
+  --dh-son-dam: #94231d;
+  --dh-son-tham: #8e2019;
+  --dh-son-nhat: #f4dad0;
+  --dh-hoe: #e5b94f;         /* vàng hoa hòe – điểm nhấn */
+  --dh-hoe-dam: #a7781f;     /* vàng đất – nền ô biểu tượng có chữ trắng */
+  --dh-hoe-nhat: #f6e4b6;
+  --dh-la: #527b45;          /* xanh lá dân gian */
+  --dh-la-dam: #3f6b33;
+  --dh-la-nhat: #dde9d3;
+  --dh-cham: #263e55;        /* xanh chàm */
+  --dh-cham-nhat: #dce3ea;
+  --dh-muc: #28251f;         /* mực tàu */
+  --dh-go: #7a4b2a;          /* nâu gỗ lim */
+  --qh-tim: #59435e;         /* tím than quan họ */
+  --qh-hong: #a94d5c;        /* hồng điều */
+  --qh-ma: #8fa35a;          /* xanh lá mạ */
+  --rom: #d9b26a;            /* vàng rơm nón quai thao */
+  --rom-dam: #9a6f2a;
+
+  /* ---------- 2. Màu ngữ nghĩa – chế độ sáng ---------- */
+  --color-background: var(--dh-giay);
+  --color-background-sunken: var(--dh-giay-tram);
+  --color-surface: var(--dh-giay-sang);
+  --color-surface-elevated: var(--dh-giay-trang);
+  --color-surface-inverse: var(--dh-muc);
+  --color-text: var(--dh-muc);
+  --color-text-muted: #635a4d;
+  --color-text-inverse: var(--dh-giay);
+  --color-border: rgba(40, 37, 31, .11);
+  --color-border-strong: var(--dh-giay-dam);
+  --color-overlay: rgba(40, 37, 31, .5);
+
+  --color-primary: var(--dh-son);          /* nền nút chính */
+  --color-primary-hover: var(--dh-son-dam);
+  --color-primary-active: #7c1c17;
+  --color-on-primary: #ffffff;
+  --color-primary-ink: var(--dh-son);      /* chữ, biểu tượng màu son trên nền giấy */
+  --color-primary-ink-strong: var(--dh-son-tham);
+  --color-primary-subtle: var(--dh-son-nhat);
+  --color-secondary: var(--dh-cham);
+  --color-secondary-hover: #1b2e40;
+  --color-on-secondary: var(--dh-giay);
+  --color-secondary-subtle: var(--dh-cham-nhat);
+  --color-accent: var(--dh-hoe);
+  --color-on-accent: var(--dh-muc);
+  --color-accent-subtle: var(--dh-hoe-nhat);
+  --color-quanho: var(--qh-tim);
+
+  --color-success: var(--dh-la-dam);
+  --color-success-fill: var(--dh-la);
+  --color-success-subtle: var(--dh-la-nhat);
+  --color-warning: #82540c;
+  --color-warning-subtle: var(--dh-hoe-nhat);
+  --color-danger: #a3241d;
+  --color-danger-subtle: #f7dad4;
+  --color-info: var(--dh-cham);
+  --color-info-subtle: var(--dh-cham-nhat);
+
+  --color-disabled-bg: rgba(40, 37, 31, .08);
+  --color-disabled-text: rgba(40, 37, 31, .42);
+  --color-hover: rgba(40, 37, 31, .06);
+  --color-pressed: rgba(40, 37, 31, .1);
+  --color-focus: color-mix(in srgb, var(--dh-son) 55%, transparent);
+
+  /* bản đồ, sơ đồ, huy hiệu */
+  --color-map-bg: var(--dh-giay-tram);
+  --color-map-done: var(--dh-la);
+  --color-map-me: var(--dh-cham);
+  --color-plan-paper: #f4ecdb;
+  --color-stamp: var(--dh-son);
+
+  /* kính mờ (thanh dưới, trình phát, bảng chọn) */
+  --glass: rgba(251, 246, 234, .72);
+  --glass-strong: rgba(251, 246, 234, .9);
+  --glass-edge: rgba(255, 255, 255, .7);
+  --glass-shadow: 0 10px 34px rgba(40, 37, 31, .14), 0 2px 6px rgba(40, 37, 31, .06);
+  --glass-blur: blur(22px) saturate(170%);
+
+  /* hoạ tiết nền chìm */
+  --pattern-ink: var(--dh-go);
+  --pattern-dinh: .07;
+  --pattern-may: .14;
+
+  /* ---------- 3. Chữ ---------- */
+  --font-display: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Great Vibes KB", "Dancing Script", cursive;    /* chỉ cho tên ứng dụng */
+  --font-script-2: "Dancing Script", var(--font-sans);          /* dòng phụ ở trang chủ */
+  --font-logo: "Lobster KB", "Dancing Script", cursive;         /* chữ logo ở danh mục trái */
+
+  --text-display: clamp(2.6rem, 7vw, 4.25rem);
+  --text-h1: clamp(2.15rem, 5.2vw, 3rem);
+  --text-h2: clamp(1.6rem, 3.6vw, 2.05rem);
+  --text-h3: 1.125rem;
+  --text-h4: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-body-sm: .875rem;
+  --text-caption: .78rem;
+  --text-label: .8125rem;
+  --text-button: .9375rem;
+  --text-nav: .6875rem;
+  --lh-tight: 1.08;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+  --lh-read: 1.75;
+  --measure: 66ch;
+
+  /* ---------- 4. Khoảng cách (thang 4 px) ---------- */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+  --gutter: 16px;
+
+  /* ---------- 5. Bo góc ---------- */
+  --radius-xs: 6px;      /* nhãn nhỏ, ô số */
+  --radius-sm: 10px;     /* ô nhập, nút trong bảng nhỏ */
+  --radius-md: 14px;     /* tab, thẻ nhỏ, ảnh nhỏ */
+  --radius-lg: 20px;     /* thẻ */
+  --radius-xl: 28px;     /* ảnh bìa, tấm lớn, hộp thoại */
+  --radius-pill: 999px;  /* nút, chip */
+  --radius-frame: 3px;   /* khung tranh Đông Hồ */
+
+  /* ---------- 6. Bóng / độ nổi ---------- */
+  --shadow-1: 0 1px 2px rgba(40, 37, 31, .05), 0 2px 10px rgba(40, 37, 31, .05);
+  --shadow-2: 0 4px 18px rgba(40, 37, 31, .1);
+  --shadow-3: 0 14px 38px rgba(40, 37, 31, .16);
+  --ring-focus: 0 0 0 3px var(--color-focus);
+
+  /* ---------- 7. Chuyển động (nhịp dải lụa: vào nhanh, dừng mềm) ---------- */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-lua: cubic-bezier(.3, .7, .2, 1);
+
+  /* ---------- 8. Lớp chồng ---------- */
+  --z-sticky: 20; --z-topbar: 50; --z-nav: 60; --z-player: 70; --z-banner: 80; --z-toast: 90;
+  --z-scrim: 110; --z-drawer: 120; --z-pop: 130; --z-overlay: 150; --z-modal: 200;
+
+  color-scheme: light;
+}
+
+/* ---------- Chế độ tối: mực tàu làm nền, chữ giấy điệp; nút chính vẫn đỏ son đậm, chữ son sáng hơn để đủ tương phản ---------- */
+:root[data-mode="dark"] {
+  --color-background: #1a1814;
+  --color-background-sunken: #14120f;
+  --color-surface: #24211c;
+  --color-surface-elevated: #2e2a24;
+  --color-surface-inverse: #f1e8d3;
+  --color-text: #f1e8d3;
+  --color-text-muted: #bcb19d;
+  --color-text-inverse: #1a1814;
+  --color-border: rgba(241, 232, 211, .12);
+  --color-border-strong: #4a4238;
+  --color-overlay: rgba(0, 0, 0, .6);
+
+  --color-primary: #b8342b;
+  --color-primary-hover: #cc4236;
+  --color-primary-active: #a12b23;
+  --color-on-primary: #ffffff;
+  --color-primary-ink: #ec7a65;
+  --color-primary-ink-strong: #f29a88;
+  --color-primary-subtle: #3d211b;
+  --color-secondary: #9db8d4;
+  --color-secondary-hover: #b6cbe0;
+  --color-on-secondary: #14120f;
+  --color-secondary-subtle: #1c2733;
+  --color-accent: #e9c468;
+  --color-on-accent: #1a1814;
+  --color-accent-subtle: #33280f;
+  --color-quanho: #c2a6c7;
+
+  --color-success: #93c283;
+  --color-success-fill: #4f7a42;
+  --color-success-subtle: #1f2d1b;
+  --color-warning: #e8bd62;
+  --color-warning-subtle: #33280f;
+  --color-danger: #ff907f;
+  --color-danger-subtle: #3c1d18;
+  --color-info: #9db8d4;
+  --color-info-subtle: #1c2733;
+
+  --color-disabled-bg: rgba(241, 232, 211, .08);
+  --color-disabled-text: rgba(241, 232, 211, .4);
+  --color-hover: rgba(241, 232, 211, .07);
+  --color-pressed: rgba(241, 232, 211, .12);
+  --color-focus: color-mix(in srgb, #ec7a65 60%, transparent);
+
+  --color-map-bg: #2a2622;
+  --color-plan-paper: #f4ecdb;   /* sơ đồ vẫn in trên giấy để giữ màu chú giải */
+
+  --glass: rgba(36, 33, 28, .72);
+  --glass-strong: rgba(36, 33, 28, .92);
+  --glass-edge: rgba(255, 255, 255, .12);
+  --glass-shadow: 0 10px 34px rgba(0, 0, 0, .45);
+
+  --pattern-ink: #e2bf78;
+  --pattern-dinh: .05;
+  --pattern-may: .1;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 10px rgba(0, 0, 0, .22);
+  --shadow-2: 0 4px 18px rgba(0, 0, 0, .38);
+  --shadow-3: 0 14px 38px rgba(0, 0, 0, .5);
+
+  color-scheme: dark;
+}
+
+/* ---------- Tên cũ (từ v3.4 đến v3.15) trỏ về màu ngữ nghĩa: mã cũ, Đấu trường và các trang vẫn chạy đúng ---------- */
+:root {
+  --giay-50: var(--color-surface);
+  --giay-100: var(--color-background);
+  --giay-200: var(--color-background-sunken);
+  --giay-300: var(--color-border-strong);
+  --muc-900: var(--color-text);
+  --muc-600: var(--color-text-muted);
+  --son-600: var(--color-primary-ink);
+  --son-800: var(--color-primary-ink-strong);
+  --son-100: var(--color-primary-subtle);
+  --on-son: var(--color-on-primary);
+  --vang-500: var(--color-accent);
+  --vang-100: var(--color-accent-subtle);
+  --cham-700: var(--color-success);
+  --cham-100: var(--color-success-subtle);
+  --cham-xanh: var(--color-secondary);
+  --hong: var(--qh-hong);
+  --go: var(--dh-go);
+  --go-lim: var(--dh-go);
+  --loi: var(--color-danger);
+  --lop-phu: var(--color-overlay);
+  --kinh: var(--glass);
+  --kinh-vien: var(--glass-edge);
+  --kinh-bong: var(--glass-shadow);
+  --seg-on: var(--color-surface-elevated);
+  --display: var(--font-display);
+  --sans: var(--font-sans);
+  --script: var(--font-script);
+  --script2: var(--font-script-2);
+  --logo-chu: var(--font-logo);
+  --r-sm: var(--radius-sm);
+  --r-md: var(--radius-md);
+  --r-lg: var(--radius-lg);
+  --bong-1: var(--shadow-1);
+  --bong-2: var(--shadow-3);
+  --net: var(--pattern-ink);
+  --net-dinh: var(--pattern-dinh);
+  --net-may: var(--pattern-may);
+}

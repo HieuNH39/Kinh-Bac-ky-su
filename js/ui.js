@@ -7,9 +7,32 @@ export const t = (k, ...a) => { const v = UI[settings.lang]?.[k] ?? UI.vi[k] ?? 
 /** Lấy chữ theo ngôn ngữ đang chọn; tiếng Hàn, Trung, Thái chưa có thì dùng tiếng Anh. */
 export const L = (o) => (o && typeof o === "object" && !Array.isArray(o) ? o[settings.lang] ?? (settings.lang !== "vi" ? o.en : null) ?? o.vi : o);
 /** Ngôn ngữ chỉ có giao diện (Hàn, Trung, Thái): nội dung thuyết minh hiện bằng tiếng Anh. */
+// Tìm kiếm không cần gõ dấu (v3.16): "den do" tìm được "Đền Đô". Mỗi từ gõ vào phải là phần đầu của một từ trong tên
+// hoặc phần mô tả; tên khớp trọn cụm từ được xếp trước.
+export const fold = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+const toks = (x) => fold(x).split(/[^a-z0-9]+/).filter(Boolean);
+export function searchScore(q, name, extra = "") {
+  const qw = toks(q);
+  if (!qw.length) return 1;
+  const nt = toks(name), et = toks(extra);
+  let sc = 0;
+  for (const w of qw) {
+    if (nt.includes(w)) sc += 12;
+    else if (nt.some((x) => x.startsWith(w))) sc += 8;
+    else if (et.some((x) => x.startsWith(w))) sc += 2;
+    else return 0;
+  }
+  const fq = qw.join(" "), fn = nt.join(" ");
+  if (fn.includes(fq)) sc += 30;
+  if (fn.startsWith(fq) || fn.includes(` ${fq}`)) sc += 10;
+  return sc;
+}
 export const uiOnly = () => !["vi", "en"].includes(settings.lang);
 
 const P = {
+  search: "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
+  list: "M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zm-4 6h2v2H3zm4 0h14v2H7z",
+  layers: "M12 3 2 8.5l10 5.5 10-5.5zm-7.6 9.3L2 13.6 12 19l10-5.4-2.4-1.3L12 16.4z",
   home: "M12 3 2 11h3v9h5v-6h4v6h5v-9h3z",
   map: "M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 2.2 6 2v11.6l-6-2z",
   route: "M6 3h2v18H6zM9 4h10l-2 4 2 4H9z",

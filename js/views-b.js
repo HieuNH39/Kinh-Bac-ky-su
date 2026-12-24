@@ -1,6 +1,6 @@
 // Các trang phụ: đố vui, hộ chiếu, dòng thời gian, lễ hội, ẩm thực, lịch trình, nghe ở lớp, cài đặt, giới thiệu, mã QR, công cụ giáo viên.
 import { D, loadSite, audioItem, onLeave, setLang, rerender } from "./app.js";
-import { settings, saveSettings, progress, Geo, Player, store, logEvent, recordQuiz, logAsCsv, nextFest, PASS } from "./core.js";
+import { settings, saveSettings, progress, Geo, Player, store, logEvent, recordQuiz, logAsCsv, nextFest, PASS, applyMode } from "./core.js";
 const lunarDay = (l, date) => (l.days ? l.days.find((d) => +nextFest({ lunar: { month: l.month, day: d } }) === +date) ?? l.days[0] : l.day);
 import { LANGS } from "./i18n.js";
 import { esc, t, L, icon, gm, gmTerms, stampSvg, stampState, toast, download, fmtDate } from "./ui.js";
@@ -62,14 +62,18 @@ export function passport() {
   const done = sites.filter((s) => progress.stamped[s.id]).length;
   later(() => document.getElementById("certBtn")?.addEventListener("click", makeCert));
   return `<div class="wrap" style="padding-top:14px">
-    <div class="passport-head"><img src="img/brand/logo-kbks.svg" alt="" style="width:56px;margin:0 auto 8px;border:2px solid #fbf7ef;border-radius:8px">
-      <h1>${t("passport")}</h1><p style="margin:0">${t("passportText")}</p><p style="margin:8px 0 0;font:800 1.4rem var(--display)">${t("stampsCount", done, sites.length)}</p></div>
-    ${D.index.routes.map((r) => `<div class="section"><h2>${r.num}. ${esc(L(r.name))}</h2></div>
-      <div class="stamps">${r.sites.map((id) => D.byId[id]).filter(Boolean).map((s) => {
-        const a = progress.arrived[s.id], q = progress.quiz[s.id];
-        return `<a class="stamp" href="#/site/${s.id}">${stampSvg(s, stampState(s.id))}<b>${esc(L(s.name))}</b><br>
-          <span class="${a ? "" : "muted"}">${a ? "✓" : "○"} ${t("visited")}</span><br><span class="${q && q.score >= PASS(q.total) ? "" : "muted"}">${q && q.score >= PASS(q.total) ? "✓" : "○"} ${t("quizPassed")}${q ? ` ${q.score}/${q.total}` : ""}</span></a>`;
-      }).join("")}</div>`).join("")}
+    <div class="passport-head"><img src="img/brand/logo-kbks.svg" alt="" class="ph-logo">
+      <h1>${t("passport")}</h1><p class="ph-text">${t("passportText")}</p>
+      <p class="ph-count">${t("stampsCount", done, sites.length)}</p>
+      <div class="ph-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${sites.length}" aria-valuenow="${done}" aria-label="${esc(t("stampsOf", done, sites.length))}"><i style="width:${sites.length ? (done / sites.length) * 100 : 0}%"></i></div></div>
+    ${D.index.routes.map((r) => {
+      const rs = r.sites.map((id) => D.byId[id]).filter(Boolean), rd = rs.filter((s) => progress.stamped[s.id]).length;
+      return `<div class="section pp-sec" style="--rc:${r.color}"><h2><span class="pp-no">${r.num}</span>${esc(L(r.name))}</h2><span class="pp-count">${rd}/${rs.length}</span></div>
+      <div class="stamps">${rs.map((s) => {
+        const a = progress.arrived[s.id], q = progress.quiz[s.id], qp = q && q.score >= PASS(q.total);
+        return `<a class="stamp${progress.stamped[s.id] ? " got" : ""}" href="#/site/${s.id}">${stampSvg(s, stampState(s.id))}<b>${esc(L(s.name))}</b>
+          <span class="st-line${a ? " ok" : ""}">${icon(a ? "check" : "pin")}${t("visited")}</span><span class="st-line${qp ? " ok" : ""}">${icon(qp ? "check" : "quiz")}${t("quizPassed")}${q ? ` ${q.score}/${q.total}` : ""}</span></a>`;
+      }).join("")}</div>`; }).join("")}
     <div class="section"><h2>${t("badges")}</h2></div>
     <div class="badges">${D.index.routes.map((r) => { const ok = r.sites.every((id) => progress.stamped[id]); return `<div class="card badge${ok ? "" : " off"}"><span class="disc" style="background:${r.color}">${r.num}</span><div class="small"><b>${esc(L(r.name))}</b><br>${r.sites.filter((id) => progress.stamped[id]).length}/${r.sites.length}</div></div>`; }).join("")}</div>
     <div class="section"><h2>${t("certificate")}</h2></div>
@@ -122,7 +126,7 @@ async function makeCert() {
 // ---------- Dòng thời gian ----------
 export function timeline() {
   const list = [...D.index.sites].filter((s) => s.era?.year != null).sort((a, b) => a.era.year - b.era.year);
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("timeline")}</h2></div><p class="muted small">${t("timelineText")}</p>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("timeline")}</h1><p class="muted">${t("timelineText")}</p></header>
     <ol class="timeline">${list.map((s) => `<li><div class="yr">${s.era.year < 0 ? `${-s.era.year} TCN` : s.era.year}</div>
       <a class="card site-item" href="#/site/${s.id}" style="margin-top:6px"><img src="${esc(s.cover?.thumb || "img/brand/kbks-icon.svg")}" alt="" loading="lazy"><div class="meta"><h3>${esc(L(s.name))}</h3>
       <span class="tiny muted">${esc(L(s.era.label) || "")}</span><span class="lead">${esc(L(s.era.event) || L(s.lead))}</span></div></a></li>`).join("")}</ol></div>`;
@@ -139,7 +143,7 @@ export function festivals() {
     download(`le-hoi-${x.s.id}.ics`, ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Kinh Bac Ky Su//VI", "BEGIN:VEVENT", `UID:${x.s.id}-${ymd(d)}@kinhbac`, `DTSTAMP:${ymd(new Date())}T000000Z`,
       `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(end)}`, `SUMMARY:${L(x.s.festival.name)}`, `LOCATION:${L(x.s.name)}`, `DESCRIPTION:${L(x.s.festival.span)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n"), "text/calendar");
   })));
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("festivals")}</h2></div><p class="muted small">${t("festText")}</p>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("festivals")}</h1><p class="muted">${t("festText")}</p></header>
     <div class="stack">${list.map((x, i) => `<div class="card fest"><div class="cal"><b>${x.d.getMonth() + 1}/${x.d.getFullYear()}</b><span>${x.d.getDate()}</span></div>
       <div style="flex:1;min-width:0"><span class="label">${t("daysLeft", Math.round((x.d - today) / 864e5))}${x.s.festival.lunar ? ` · ${t("lunar", lunarDay(x.s.festival.lunar, x.d), x.s.festival.lunar.month)}` : ""}</span>
       <h3 style="margin:3px 0"><a href="#/site/${x.s.id}/travel" style="color:inherit;text-decoration:none">${esc(L(x.s.festival.name))}</a></h3>
@@ -152,7 +156,7 @@ export function food() {
   const where = {};
   D.index.sites.forEach((s) => (s.specialties || []).forEach((f) => { (where[f] ||= []).push(s); }));
   const groups = [["mon", t("kindMon")], ["qua", t("kindQua")], ["thu-cong", t("kindCraft")]];
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("food")}</h2></div><p class="muted small">${t("foodText")}</p>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("food")}</h1><p class="muted">${t("foodText")}</p></header>
     ${groups.map(([k, lab]) => `<h3 style="margin-top:18px">${lab}</h3><div class="food">${Object.values(D.food).filter((f) => f.kind === k).map((f) =>
       foodCard(f).replace("</div></div>", `<div class="tiny muted" style="margin-top:8px">${(where[f.id] || []).map((s) => `<a href="#/site/${s.id}/travel">${esc(L(s.name))}</a>`).join(" · ")}</div></div></div>`)).join("")}</div>`).join("")}</div>`;
 }
@@ -212,7 +216,7 @@ export function plan(routeId) {
     view().querySelector("#planStart").addEventListener("change", (e) => { st.start = e.target.value || "07:30"; draw(); });
     draw();
   });
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("plan")}</h2></div><p class="muted small">${t("planText")}</p>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("plan")}</h1><p class="muted">${t("planText")}</p></header>
     <div class="chips">${D.index.routes.map((r) => `<button class="chip" data-set="route:${r.id}" aria-pressed="${st.route === r.id}">${r.num}. ${esc(L(r.name))}</button>`).join("")}</div>
     <div class="field"><span class="lbl">${t("duration")}</span><div class="seg"><button data-set="mode:half" aria-pressed="${st.mode === "half"}">${t("halfDay")}</button><button data-set="mode:full" aria-pressed="${st.mode === "full"}">${t("fullDay")}</button></div></div>
     <div class="field"><span class="lbl">${t("startFrom")}</span><div class="seg"><button data-set="from:hanoi" aria-pressed="${st.from === "hanoi"}">${t("fromHanoi")}</button><button data-set="from:bacninh" aria-pressed="${st.from === "bacninh"}">${t("fromBacNinh")}</button><button data-set="from:me" aria-pressed="${st.from === "me"}">${t("fromMe")}</button></div></div>
@@ -223,7 +227,7 @@ export function plan(routeId) {
 // ---------- Nghe ở lớp ----------
 export async function classPage(key) {
   if (!key) {
-    return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("classMode")}</h2></div><p class="muted">${t("classText")}</p>
+    return `<div class="wrap page"><header class="page-head"><h1>${t("classMode")}</h1><p class="muted">${t("classText")}</p></header>
       <div class="stack">${D.index.routes.map((r) => `<div class="card"><div class="card-body"><h3>${r.num}. ${esc(L(r.name))}</h3>
         <div class="row"><a class="btn small primary" href="#/class/${r.id}">${icon("class")}${t("classStart")}</a>${r.sites.map((id) => `<a class="chip" href="#/class/${id}">${esc(L(D.byId[id]?.name) || id)}</a>`).join("")}</div></div></div>`).join("")}</div></div>`;
   }
@@ -276,7 +280,7 @@ export async function planPage(siteId, stopId) {
 // ---------- Sơ đồ các di tích ----------
 export function plansIndex() {
   const groups = D.index.routes.map((r, i) => ({ r, i, sites: r.sites.map((id) => D.byId[id]).filter((x) => x?.hasPlan) })).filter((g) => g.sites.length);
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("plansAll")}</h2></div>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("plansAll")}</h1></header>
     <p class="lead-text">${t("plansText")}.</p>
     ${groups.map(({ r, i, sites }) => `<h3 class="sodo-h">${t("navRoutes")} ${i + 1} · ${esc(L(r.name))}</h3>
       <div class="site-list">${sites.map((s) => `<a class="card site-item" href="#/so-do/${s.id}">
@@ -287,11 +291,16 @@ export function plansIndex() {
 
 // ---------- Thêm ----------
 export function more() {
-  const items = [["#/so-do", "plan", "plansAll", "plansText"], ["#/plan", "clock", "plan", "planText"], ["#/food", "food", "food", "foodText"], ["#/festivals", "lantern", "festivals", "festText"], ["#/timeline", "timeline", "timeline", "timelineText"],
-    ["#/class", "class", "classMode", "classText"], ["#/passport", "passport", "passport", "passportText"], ["#/qr", "qr", "qrSheet", null], ["#/settings", "settings", "settings", null],
-    ["#/about", "info", "about", "howMade"], ["#/teacher", "pen", "teacher", null]];
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("more")}</h2></div>
-    <div class="menu">${items.map(([h, ic, k, sub]) => `<a class="card" href="${h}">${icon(ic)}<span>${t(k)}${sub ? `<small>${t(sub)}</small>` : ""}</span>${icon("next", "")}</a>`).join("")}</div></div>`;
+  const groups = [
+    ["sideExplore", [["#/sites", "search", "allSites", "searchSites"], ["#/so-do", "plan", "plansAll", "plansText"], ["#/timeline", "timeline", "timeline", "timelineText"], ["#/festivals", "lantern", "festivals", "festText"]]],
+    ["forVisitors", [["#/plan", "clock", "plan", "planText"], ["#/food", "food", "food", "foodText"], ["#/passport", "passport", "passport", "passportText"]]],
+    ["forLearners", [["#/arena", "trophy", "arena", "arenaShort"], ["#/class", "class", "classMode", "classText"]]],
+    ["forTeachers", [["#/teacher", "pen", "teacher", null], ["#/qr", "qr", "qrSheet", null]]],
+    ["appGroup", [["#/settings", "settings", "settings", null], ["#/about", "info", "about", "howMade"]]],
+  ];
+  return `<div class="wrap page"><header class="page-head"><h1>${t("more")}</h1></header>
+    ${groups.map(([g, items]) => `<h2 class="group-t">${t(g)}</h2>
+    <div class="menu">${items.map(([h, ic, k, sub]) => `<a class="card" href="${h}"><span class="menu-ic">${icon(ic)}</span><span>${t(k)}${sub ? `<small>${t(sub)}</small>` : ""}</span>${icon("next", "chev")}</a>`).join("")}</div>`).join("")}</div>`;
 }
 
 // ---------- Cài đặt ----------
@@ -305,7 +314,7 @@ export function settingsPage() {
       if (k === "lang") return setLang(val);
       settings[k] = k === "speed" ? Number(val) : val; saveSettings();
       if (k === "speed") Player.setSpeed(Number(val));
-      document.documentElement.dataset.theme = settings.theme; document.documentElement.dataset.size = settings.size;
+      applyMode(); document.documentElement.dataset.size = settings.size;
       rerender();
     });
     v.querySelector("#autoplay").addEventListener("change", (e) => { settings.autoplay = e.target.checked; saveSettings(); });
@@ -316,13 +325,15 @@ export function settingsPage() {
     v.querySelector("#exJson").addEventListener("click", () => download(`nhat-ky-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ progress, log: store.get("log", []) }, null, 1)));
     v.querySelector("#exCsv").addEventListener("click", () => download(`nhat-ky-${new Date().toISOString().slice(0, 10)}.csv`, "\ufeff" + logAsCsv(), "text/csv"));
     v.querySelector("#clrLog").addEventListener("click", () => { store.set("log", []); rerender(); });
-    v.querySelector("#reset").addEventListener("click", async () => {
+    v.querySelector("#reset").addEventListener("click", async (e) => {
+      const b = e.currentTarget;
+      if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = t("resetConfirm"); b.classList.add("danger"); setTimeout(() => { if (document.body.contains(b)) { delete b.dataset.armed; b.textContent = t("resetAll"); b.classList.remove("danger"); } }, 4000); return; }
       store.clearAll(); if ("caches" in window) for (const k of await caches.keys()) if (k.startsWith("hl-site-")) await caches.delete(k);
       toast(t("resetDone")); setTimeout(() => location.reload(), 800);
     });
   });
   const seg = (k, opts) => `<div class="seg">${opts.map(([v, lab]) => `<button data-set="${k}:${v}" aria-pressed="${String(settings[k]) === String(v)}">${lab}</button>`).join("")}</div>`;
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("settings")}</h2></div>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("settings")}</h1></header>
     <div class="field"><span class="lbl">${t("lang")}</span>${seg("lang", LANGS.map((l) => [l.id, l.name]))}</div>
     <div class="field"><span class="lbl">${t("theme")}</span>${seg("theme", [["auto", t("themeAuto")], ["giay", t("themeLight")], ["dem", t("themeDark")]])}</div>
     <div class="field"><span class="lbl">${t("textSize")}</span>${seg("size", [["vua", t("sizeN")], ["lon", t("sizeL")], ["rat-lon", t("sizeXL")]])}</div>
@@ -333,14 +344,14 @@ export function settingsPage() {
     <div class="section"><h2>${t("log")}</h2></div><p class="small muted">${t("logText")}</p>
     <p class="small"><b>${t("logCount", store.get("log", []).length)}</b></p>
     <div class="row"><button class="btn small" id="exJson">${icon("download")}${t("exportJson")}</button><button class="btn small" id="exCsv">${icon("download")}${t("exportCsv")}</button><button class="btn small ghost" id="clrLog">${t("clearLog")}</button></div>
-    <div class="divider"></div><button class="btn ghost" id="reset" style="color:var(--loi)">${t("resetAll")}</button></div>`;
+    <div class="divider"></div><button class="btn ghost danger-text" id="reset" type="button">${t("resetAll")}</button></div>`;
 }
 
 // ---------- Giới thiệu, minh bạch nội dung ----------
 export function about() {
   const a = D.index.about || {};
   const st = D.index.stats || {};
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("about")}</h2></div>
+  return `<div class="wrap page"><header class="page-head"><h1>${t("about")}</h1></header>
     <div class="card framed"><div class="card-body"><div class="row"><img src="img/brand/logo-kbks.svg" alt="" style="width:56px;border-radius:8px"><div><h3 style="margin:0">Kinh Bắc Ký Sự</h3><span class="small muted">Heritage Lens · STEMPETITION 2027</span></div></div>
       <p style="margin-top:12px">${esc(L(a.intro) || "")}</p>
       <p class="small"><b>${st.sites || 0}</b> ${t("allSites").toLowerCase()} · <b>${st.stops || 0}</b> ${t("stops", "").trim()} · <b>${st.photos || 0}</b> ${t("photoBy").toLowerCase()} · <b>${st.quiz || 0}</b> ${t("quiz").toLowerCase()} · <b>${st.sources || 0}</b> ${t("sources").toLowerCase()}</p></div></div>
@@ -359,7 +370,7 @@ export function about() {
 // ---------- In mã QR ----------
 export async function qrSheet(siteId) {
   if (!siteId) {
-    return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("qrSheet")}</h2></div>
+    return `<div class="wrap page"><header class="page-head"><h1>${t("qrSheet")}</h1></header>
       <p class="small muted">${L({ vi: "Chọn di tích để in bảng mã QR cho từng điểm dừng. Dán mã tại chỗ để khách quét là nghe, đồng thời được tính là đã đến di tích.", en: "Pick a site to print QR codes for each stop. Scanning a code on site plays the stop and counts as a visit.", ko: "유적을 골라 지점별 QR 코드를 인쇄하세요." })}</p>
       <div class="site-list">${D.index.sites.map((s) => `<a class="card site-item" href="#/qr/${s.id}"><img src="${esc(s.cover?.thumb || "img/brand/kbks-icon.svg")}" alt=""><div class="meta"><h3>${esc(L(s.name))}</h3><span class="tiny muted">${t("stops", s.stopCount)}</span></div></a>`).join("")}</div></div>`;
   }
@@ -374,7 +385,7 @@ export async function qrSheet(siteId) {
 export function teacher() {
   const draft = store.get("teacherDraft", { id: "", name: "", prefix: "", lat: "", lng: "", radius: 300, lead: "", stops: [{ title: "Giới thiệu chung", vi: "", en: "", photos: "" }], quiz: [] });
   const draw = () => {
-    view().innerHTML = `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("teacher")}</h2></div>
+    view().innerHTML = `<div class="wrap page"><header class="page-head"><h1>${t("teacher")}</h1></header>
       <p class="small muted">${L({ vi: "Soạn một di tích mới ngay trên máy: nhập thông tin, các điểm dừng và câu đố, bấm Xem thử để thấy nó trong app (chỉ trên máy này), rồi Xuất tệp YAML để gửi vào kho nội dung (thư mục content/sites) và chạy bước dựng.", en: "Draft a new site on this device, preview it in the app, then export a YAML file for content/sites.", ko: "새 유적을 작성하고 미리 본 뒤 YAML 파일로 내보내세요." })}</p>
       <div class="card"><div class="card-body">
         ${[["name", "Tên di tích"], ["id", "Mã (không dấu, gạch nối, ví dụ: dinh-lo-hanh)"], ["prefix", "Tiền tố điểm dừng (2–3 chữ in hoa, ví dụ: LH)"], ["lat", "Vĩ độ"], ["lng", "Kinh độ"], ["radius", "Bán kính nhận diện (mét)"]].map(([k, lab]) =>

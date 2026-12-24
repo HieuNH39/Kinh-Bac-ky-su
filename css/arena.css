@@ -27,7 +27,7 @@ kbd { font: 700 .72rem/1 var(--sans); padding: 3px 6px; border-radius: 6px; back
   font: 700 1rem/1 var(--ar-game); color: var(--muc-900); background: var(--giay-50); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--muc-900) 14%, transparent), 0 3px 0 color-mix(in srgb, var(--muc-900) 14%, transparent);
   text-decoration: none; transition: transform .08s ease, box-shadow .08s ease; }
 .ar-btn svg { width: 20px; height: 20px; fill: currentColor; }
-.ar-btn.main { background: var(--son-600); color: #fff; box-shadow: 0 4px 0 var(--son-800); }
+.ar-btn.main { background: var(--color-primary); color: #fff; box-shadow: 0 4px 0 var(--color-primary-hover); }
 .ar-btn.big { min-height: 58px; font-size: 1.2rem; padding: 0 28px; border-radius: 20px; width: min(100%, 360px); margin-top: 18px; }
 .ar-btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 30%, transparent); }
 .ar-btn:active:not([disabled]) { transform: translateY(3px); box-shadow: none; }
@@ -39,7 +39,7 @@ kbd { font: 700 .72rem/1 var(--sans); padding: 3px 6px; border-radius: 6px; back
   background: var(--giay-50); color: var(--muc-900); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--muc-900) 12%, transparent); text-decoration: none; }
 .ar-chipbtn svg { width: 16px; height: 16px; fill: currentColor; }
 .ar-chipbtn.ghost { background: transparent; }
-.ar-badge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--son-600); color: #fff; font-size: .75rem; display: inline-grid; place-items: center; }
+.ar-badge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--color-primary); color: #fff; font-size: .75rem; display: inline-grid; place-items: center; }
 .ar-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--muc-600); text-decoration: none; margin: 4px 0 8px; }
 .ar-back svg { width: 18px; height: 18px; fill: currentColor; }
 
@@ -194,7 +194,7 @@ dialog.ar-sheet.small { width: min(380px, calc(100vw - 24px)); }
 dialog.ar-sheet h2 { font: 800 1.3rem/1.2 "Baloo 2", var(--sans); margin: 0 0 10px; }
 dialog.ar-sheet form > button:not(.ar-btn) { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: left; font: 600 .95rem/1.3 var(--sans); cursor: pointer; }
 dialog.ar-sheet form > button:not(.ar-btn):hover { background: color-mix(in srgb, var(--muc-900) 6%, transparent); }
-dialog.ar-sheet form > button.on { background: color-mix(in srgb, var(--son-600) 12%, transparent); color: var(--son-800); }
+dialog.ar-sheet form > button.on { background: color-mix(in srgb, var(--color-primary) 12%, transparent); color: var(--son-800); }
 dialog.ar-sheet form > button i { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; color: #fff; font: 800 .8rem/1 var(--sans); font-style: normal; flex: none; }
 .ar-sub { margin: 12px 12px 4px; font-size: .8rem; font-weight: 600; color: var(--muc-600); }
 .ar-spin { text-align: center; }
@@ -211,7 +211,7 @@ dialog.ar-sheet form > button i { width: 24px; height: 24px; border-radius: 7px;
 .ar-frame { display: grid; justify-items: center; gap: 6px; padding: 10px 4px; border: 0; border-radius: 16px; background: var(--giay-50); cursor: pointer; color: inherit; }
 .ar-frame span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--night2); color: var(--cream); font: 800 1.2rem/1 "Baloo 2", var(--sans); box-shadow: 0 0 0 3px var(--giay-50), 0 0 0 6px var(--fr); }
 .ar-frame small { font-size: .72rem; }
-.ar-frame.on { box-shadow: inset 0 0 0 2px var(--son-600); }
+.ar-frame.on { box-shadow: inset 0 0 0 2px var(--color-primary); }
 .ar-frame[disabled] { opacity: .4; cursor: default; }
 .ar-tokens { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .ar-tokens li { padding: 8px 12px; border-radius: 12px; background: var(--giay-50); }
@@ -382,8 +382,7 @@ dialog.ar-sheet form > button i { width: 24px; height: 24px; border-radius: 7px;
 @media (pointer: fine) { .ct-pad { display: none; } }
 
 /* Màu tối cho phần chung */
-:root[data-theme="dem"] .ar-q, :root[data-theme="dem"] .ar-opt { color: var(--muc-900); }
-@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .bs-stage .ar-q { background: var(--giay-50); } }
-:root[data-theme="dem"] .bs-stage .ar-q { background: var(--giay-50); }
+:root[data-mode="dark"] .ar-q, :root[data-mode="dark"] .ar-opt { color: var(--muc-900); }
+:root[data-mode="dark"] .bs-stage .ar-q { background: var(--giay-50); }
 /* Ứng dụng có quy tắc chung svg:not([width]) cao 1.25em cho biểu tượng; các hình minh họa cần cao tự động */
 .ar-intro-art svg, .ar-chest, .ar-empty-art, .bs-boss.big .ar-nghe, .ar-wheel .wh { height: auto; }

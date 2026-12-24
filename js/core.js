@@ -16,6 +16,18 @@ export const settings = Object.assign(
 );
 export function saveSettings() { store.set("settings", settings); }
 
+// ---------- Chế độ sáng/tối (v3.16): một thuộc tính data-mode duy nhất trên <html> ----------
+// "auto" theo giao diện của máy và tự đổi khi máy đổi; "giay" luôn sáng; "dem" luôn tối.
+const darkMq = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null;
+export function applyMode() {
+  const root = document.documentElement;
+  const dark = settings.theme === "dem" || (settings.theme !== "giay" && !!darkMq?.matches);
+  root.dataset.theme = settings.theme;
+  root.dataset.mode = dark ? "dark" : "light";
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = dark ? "#1a1814" : "#f4ebd5"; m.removeAttribute("media"); });
+}
+darkMq?.addEventListener?.("change", () => { if (settings.theme === "auto") applyMode(); });
+
 // ---------- Tiến độ của người dùng ----------
 export const progress = Object.assign({ listened: {}, arrived: {}, quiz: {}, stamped: {} }, store.get("progress", {}));
 export function saveProgress() { store.set("progress", progress); }

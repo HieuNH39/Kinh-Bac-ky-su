@@ -1,7 +1,7 @@
 // Các trang chính: trang chủ, bản đồ, tuyến, di tích, điểm dừng.
 import { D, loadSite, audioItem, onLeave, findStop } from "./app.js";
 import { settings, progress, Geo, Player, logEvent, markArrived, store, nextFest, PASS } from "./core.js";
-import { esc, t, L, icon, gm, gmTerms, distLabel, stampSvg, stampState, gallery, wireGallery, toast, rankLabel, fmtDate, nonSvg } from "./ui.js";
+import { esc, t, L, icon, gm, gmTerms, distLabel, stampSvg, stampState, gallery, wireGallery, toast, rankLabel, fmtDate, nonSvg, searchScore } from "./ui.js";
 import { planCard, wireCard } from "./sodo.js";
 import { holdForVideo } from "./music.js";
 
@@ -50,6 +50,12 @@ export function home() {
   after(() => {
     document.getElementById("gpsBtn")?.addEventListener("click", () => { store.set("gpsWanted", true); Geo.start(); toast(t("gpsOn")); });
     wireHeroImg();
+    document.querySelector("[data-home-search]")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = new FormData(e.currentTarget).get("q")?.toString().trim();
+      location.hash = q ? `#/sites?q=${encodeURIComponent(q)}` : "#/sites";
+    });
+    drawContinue();
   });
   return `<section class="stage">
     <div class="stage-in">
@@ -70,6 +76,7 @@ export function home() {
     </div>
   </section>
   <div class="wrap">
+    <div id="continue"></div>
     ${near ? `<div class="section"><h2>${Geo.distance(p, near.gps) <= (near.radius || 300) ? t("nearHere") : t("nearest")}</h2></div>
       <a class="card near" href="#/site/${near.id}" style="text-decoration:none;color:inherit"><img src="${esc(coverOf(near))}" alt="">
         <div><h3 style="margin:0">${esc(L(near.name))}</h3><span class="small muted">${distLabel(near)}</span></div>
@@ -78,15 +85,123 @@ export function home() {
     <a class="arena-promo" href="#/arena"><span class="ap-art" aria-hidden="true"><svg viewBox="0 0 120 80"><circle cx="86" cy="30" r="22" fill="#e8aa2e"/><g fill="#b93a26"><ellipse cx="30" cy="34" rx="12" ry="11"/><ellipse cx="56" cy="22" rx="9" ry="8"/></g><g fill="#e8aa2e"><rect x="24" y="21" width="12" height="3"/><rect x="24" y="44" width="12" height="3"/><rect x="51" y="12" width="10" height="3"/><rect x="51" y="29" width="10" height="3"/></g><path d="M8 70q26-12 52 0t52 0" stroke="#f6eedf" stroke-width="3" fill="none" opacity=".6"/></svg></span>
       <span class="ap-t"><b>${t("arena")}</b><span>${t("arenaText")}</span></span><span class="btn small primary">${icon("play")}${t("play")}</span></a>
     ${upcoming ? `<a class="card fest" href="#/festivals" style="margin-top:14px"><div class="cal"><b>${upcoming.d.getMonth() + 1}/${upcoming.d.getFullYear()}</b><span>${upcoming.d.getDate()}</span></div>
-      <div><span class="label">${t("festival")} · ${t("daysLeft", Math.round((upcoming.d - new Date().setHours(0, 0, 0, 0)) / 864e5))}</span><h2 style="margin:2px 0 0;font-size:1.12rem">${esc(L(upcoming.s.festival.name))}</h2>
+      <div><span class="label">${t("festival")} · ${t("daysLeft", Math.round((upcoming.d - new Date().setHours(0, 0, 0, 0)) / 864e5))}</span><h2 class="fest-t">${esc(L(upcoming.s.festival.name))}</h2>
       <span class="small muted">${esc(L(upcoming.s.festival.span))}</span></div></a>` : ""}
     <div class="section"><h2>${t("routes")}</h2><a href="#/routes">${t("seeAll")}</a></div>
     <div class="hscroll">${D.index.routes.map(routeCard).join("")}</div>
-    <div class="section"><h2>${t("allSites")}</h2><a href="#/map">${t("navMap")}</a></div>
-    <div class="site-list">${(p ? [...sites].sort((a, b) => Geo.distance(p, a.gps) - Geo.distance(p, b.gps)) : sites).map(siteItem).join("")}</div>
+    <div class="section"><h2>${p ? t("nearest") : t("featured")}</h2><a href="#/sites">${t("seeAll")}</a></div>
+    <form class="search home-search" role="search" action="#/sites" data-home-search>
+      ${icon("search")}<input type="search" name="q" placeholder="${esc(t("searchSites"))}" aria-label="${esc(t("searchLabel"))}" autocomplete="off" enterkeyhint="search">
+    </form>
+    <div class="site-list">${featured(sites, p).map(siteItem).join("")}</div>
+    <a class="btn block more-sites" href="#/sites">${t("seeAllSites", sites.filter((x) => !x.draft).length)}</a>
     <footer class="foot"><img src="img/brand/logo-kbks.svg" alt=""><p>Kinh Bắc Ký Sự · Heritage Lens · v${esc(D.index.about?.app_version || "")}<br>STEMPETITION 2027 · <a href="#/about">${t("about")}</a></p></footer>
   </div>`;
 }
+// v3.16: trang chủ không còn liệt kê cả 100 di tích. Có định vị: 6 nơi gần nhất; chưa có: mỗi tuyến một di tích tiêu biểu
+// (ưu tiên di sản UNESCO, di tích quốc gia đặc biệt). Danh sách đầy đủ, có tìm kiếm và bộ lọc, ở #/sites.
+const RANK_W = { unesco: 3, "dac-biet": 2, "quoc-gia": 1 };
+function featured(sites, p) {
+  const real = sites.filter((x) => !x.draft);
+  if (p) return [...real].sort((a, b) => Geo.distance(p, a.gps) - Geo.distance(p, b.gps)).slice(0, 6);
+  return D.index.routes.map((r) => r.sites.map((id) => D.byId[id]).filter(Boolean).sort((a, b) => (RANK_W[b.rank] || 0) - (RANK_W[a.rank] || 0))[0]).filter(Boolean);
+}
+// "Nghe tiếp": điểm dừng ngay sau điểm vừa nghe gần nhất (nếu di tích đó còn điểm chưa nghe)
+async function drawContinue() {
+  const box = document.getElementById("continue");
+  const last = Object.entries(progress.listened).sort((a, b) => b[1] - a[1])[0];
+  if (!box || !last) return;
+  const siteId = findStop(last[0]);
+  if (!siteId) return;
+  try {
+    const s = await loadSite(siteId);
+    const i = s.stops.findIndex((x) => x.id === last[0]);
+    const next = s.stops.slice(i + 1).find((x) => !progress.listened[x.id]);
+    if (!next || !document.body.contains(box)) return;
+    const ph = next.photos?.find((x) => !x.todo)?.thumb || coverOf(D.byId[siteId] || s);
+    box.innerHTML = `<a class="card continue" href="#/stop/${esc(next.id)}"><img src="${esc(ph)}" alt="" loading="lazy">
+      <span class="continue-t"><span class="label">${t("continueTitle")}</span><b>${esc(L(next.title))}</b><span class="small muted">${esc(t("continueAt", L(s.name)))}</span></span>
+      <span class="btn small primary" aria-hidden="true">${icon("play")}</span></a>`;
+  } catch { /* chưa có dữ liệu khi mất mạng: không hiện thẻ */ }
+}
+
+// ---------- Tất cả di tích: tìm theo tên (không cần gõ dấu), lọc theo tuyến và xếp hạng, sắp xếp ----------
+const nameText = (s) => [s.name?.vi, s.name?.en, L(s.name), s.short, s.alt?.vi, L(s.alt)].join(" ");
+const extraText = (s) => [L(s.lead), L(s.era?.label), L(routeOf(s)?.name)].join(" ");
+const RANKS = [["dac-biet", "rankDB"], ["quoc-gia", "rankQG"], ["tinh", "rankTinh"], ["unesco", "rankUnesco"]];
+export function sitesPage(qs = "") {
+  const prm = new URLSearchParams(qs || "");
+  const st = { q: prm.get("q") || "", r: prm.get("r") || "", k: prm.get("k") || "", o: prm.get("o") || (Geo.position ? "near" : "route") };
+  const all = ordered().filter((x) => !x.draft);
+  const txt = new Map(all.map((s) => [s.id, [nameText(s), extraText(s)]]));
+  const list = () => {
+    const sc = new Map();
+    let r = all.filter((s) => {
+      if ((st.r && s.route !== st.r) || (st.k && s.rank !== st.k)) return false;
+      const v = searchScore(st.q, ...txt.get(s.id)); sc.set(s.id, v); return v > 0;
+    });
+    if (st.q.trim() && st.o === "route") r = [...r].sort((a, b) => sc.get(b.id) - sc.get(a.id));
+    if (st.o === "name") r = [...r].sort((a, b) => L(a.name).localeCompare(L(b.name), settings.lang));
+    if (st.o === "near" && Geo.position) r = [...r].sort((a, b) => Geo.distance(Geo.position, a.gps) - Geo.distance(Geo.position, b.gps));
+    return r;
+  };
+  const draw = () => {
+    const r = list(), box = document.getElementById("siteResults");
+    if (!box) return;
+    box.innerHTML = r.map(siteItem).join("");
+    box.hidden = !r.length;
+    document.getElementById("siteEmpty").hidden = !!r.length;
+    document.getElementById("siteCount").textContent = t("resultsN", r.length);
+    document.querySelectorAll("[data-f-r]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.fR === st.r)));
+    document.querySelectorAll("[data-f-k]").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.fK === st.k)));
+    const clear = document.getElementById("qClear"); if (clear) clear.hidden = !st.q;
+    const q = new URLSearchParams(Object.entries(st).filter(([k, v]) => v && !(k === "o" && v === (Geo.position ? "near" : "route"))));
+    history.replaceState(null, "", `#/sites${q.toString() ? `?${q}` : ""}`);
+  };
+  after(() => {
+    const v = document.getElementById("view"), inp = document.getElementById("siteQ");
+    let tm = null;
+    inp.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { st.q = inp.value; draw(); }, 120); });
+    v.querySelector(".finder").addEventListener("submit", (e) => { e.preventDefault(); inp.blur(); });
+    v.addEventListener("click", (e) => {
+      const r = e.target.closest("[data-f-r]"), k = e.target.closest("[data-f-k]");
+      if (r) { st.r = r.dataset.fR; draw(); }
+      if (k) { st.k = k.dataset.fK; draw(); }
+      if (e.target.closest("#qClear")) { st.q = ""; inp.value = ""; draw(); inp.focus(); }
+      if (e.target.closest("[data-f-reset]")) { Object.assign(st, { q: "", r: "", k: "" }); inp.value = ""; draw(); }
+    });
+    document.getElementById("siteSort").addEventListener("change", (e) => { st.o = e.target.value; draw(); });
+    draw();
+    if (!st.q && matchMedia("(min-width: 900px)").matches) inp.focus({ preventScroll: true });
+  });
+  const ranks = RANKS.filter(([k]) => all.some((s) => s.rank === k));
+  return `<div class="wrap page">
+    <header class="page-head"><h1>${t("allSites")}</h1><p class="muted">${t("heroLabel", all.length, D.index.routes.length)}</p></header>
+    <form class="finder" role="search">
+      <label class="search">${icon("search")}<span class="sr-only">${t("searchLabel")}</span>
+        <input type="search" id="siteQ" value="${esc(st.q)}" placeholder="${esc(t("searchSites"))}" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="search-clear" id="qClear" aria-label="${esc(t("clearFilters"))}" hidden>${icon("close")}</button></label>
+      <div class="chips" role="group" aria-label="${esc(t("routes"))}">
+        <button type="button" class="chip" data-f-r="" aria-pressed="${!st.r}">${t("mapAll")}</button>
+        ${D.index.routes.map((r) => `<button type="button" class="chip" data-f-r="${r.id}" aria-pressed="${st.r === r.id}"><i class="dot" style="background:${r.color}" aria-hidden="true"></i>${r.num}. ${esc(L(r.name))}</button>`).join("")}
+      </div>
+      <div class="finder-row">
+        <div class="chips" role="group" aria-label="${esc(t("filterRank"))}">
+          <button type="button" class="chip" data-f-k="" aria-pressed="${!st.k}">${t("rankAll")}</button>
+          ${ranks.map(([k, lab]) => `<button type="button" class="chip" data-f-k="${k}" aria-pressed="${st.k === k}">${t(lab)}</button>`).join("")}
+        </div>
+        <label class="sort"><span>${t("sortBy")}</span><select id="siteSort">
+          <option value="route"${st.o === "route" ? " selected" : ""}>${t("sortRoute")}</option>
+          <option value="name"${st.o === "name" ? " selected" : ""}>${t("sortName")}</option>
+          ${Geo.position ? `<option value="near"${st.o === "near" ? " selected" : ""}>${t("sortNear")}</option>` : ""}</select></label>
+      </div>
+    </form>
+    <p class="result-count" id="siteCount" role="status" aria-live="polite"></p>
+    <div class="site-list" id="siteResults"></div>
+    <div class="empty-state" id="siteEmpty" hidden>${icon("search")}<p>${t("noResults")}</p><button class="btn" type="button" data-f-reset>${t("clearFilters")}</button></div>
+  </div>`;
+}
+
 // ---------- Video giới thiệu có sẵn trên YouTube (v3.7) ----------
 // Không tải gì từ YouTube cho tới khi người dùng bấm xem: ô video là một tấm bìa vẽ sẵn; bấm thì mới nhúng
 // trình phát youtube-nocookie.com. Luôn có nút mở thẳng trên YouTube và đường dẫn tìm thêm video.
@@ -132,65 +247,102 @@ function wireHeroImg() {
   });
   document.getElementById("heroReset")?.addEventListener("click", () => { store.del("heroImg"); document.getElementById("view").innerHTML = home(); afterRender(); });
 }
+// Tóm tắt tuyến: 3 di tích đầu, phần còn lại xem trong trang tuyến (tuyến dài tới hơn 20 di tích)
+const routeSum = (r, sep = " · ") => r.sites.slice(0, 3).map((id) => esc(L(D.byId[id]?.short || D.byId[id]?.name) || id)).join(sep) + (r.sites.length > 3 ? " …" : "");
 function routeCard(r) {
   const first = D.byId[r.sites[0]];
   return `<a class="card route-card" href="#/route/${r.id}">
     <div class="top"><img src="${esc(routeCover(r))}" alt="" loading="lazy"><span class="no" style="background:${r.color}">${r.num}</span></div>
     <div class="card-body"><h3 style="margin:0 0 4px">${esc(L(r.name))}</h3>
-    <p class="small muted" style="margin:0">${r.sites.map((id) => esc(L(D.byId[id]?.name) || id)).join(" · ")}</p></div></a>`;
+    <p class="small muted route-sum"><span class="tag">${t("sites", r.sites.length)}</span> ${routeSum(r)}</p></div></a>`;
 }
 
 // ---------- Bản đồ (OpenStreetMap, dùng được khi đã lưu; kèm nút mở Google Maps) ----------
+// v3.16: ô tìm di tích ngay trên bản đồ; nhìn xa (cả vùng Kinh Bắc) thì mỗi di tích là một chấm màu tuyến cho đỡ chồng chéo,
+// phóng gần mới hiện số thứ tự; bảng nhỏ có ảnh; nút "Danh sách" sang trang tìm kiếm.
 export function map(routeFilter) {
   let filter = routeFilter || "";
   after(() => {
     const L_ = window.L;
-    const m = L_.map("map", { zoomControl: false, attributionControl: true }).setView([21.15, 106.1], 10);
+    const el = document.getElementById("map");
+    const m = L_.map(el, { zoomControl: false, attributionControl: true, zoomSnap: 0.5 }).setView([21.15, 106.1], 9);
     L_.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(m);
     L_.control.zoom({ position: "bottomleft" }).addTo(m);
     const layer = L_.layerGroup().addTo(m);
+    const markers = {};
     let me = null;
-    const draw = () => {
+    const zoomClass = () => el.classList.toggle("zoom-far", m.getZoom() < 11);
+    m.on("zoomend", zoomClass);
+    const popup = (s, r) => {
+      const name = L(s.name), done = progress.stamped[s.id];
+      return `<div class="pop-site">${s.cover?.thumb ? `<img src="${esc(s.cover.thumb)}" alt="" loading="lazy">` : ""}
+        <div><span class="pop-route" style="--rc:${r.color}">${t("navRoutes")} ${r.num}</span><h3>${esc(name)}</h3>
+        <div class="small muted">${esc(L(s.era?.label) || "")}${Geo.position ? ` · ${distLabel(s)}` : ""}${done ? ` · ${icon("check")} ${t("visited")}` : ""}</div></div></div>
+        <div class="popup-actions">
+          <a class="main" href="#/site/${s.id}">${t("mapView")}</a>
+          <a href="${gm.dir(s.gps)}" target="_blank" rel="noopener">${t("gmDir")}</a>
+          <a href="${gm.near(L(gmTerms.food), s.gps)}" target="_blank" rel="noopener">${t("gmFood")}</a>
+          <a href="${gm.near(L(gmTerms.hotel), s.gps, 14)}" target="_blank" rel="noopener">${t("gmHotel")}</a>
+        </div>`;
+    };
+    const draw = (fit = true) => {
       layer.clearLayers();
       const shown = [];
       for (const r of D.index.routes) {
         if (filter && r.id !== filter) continue;
         const pts = r.sites.map((id) => D.byId[id]).filter(Boolean);
-        L_.polyline(pts.map((s) => [s.gps.lat, s.gps.lng]), { color: r.color, weight: 3, opacity: 0.7, dashArray: "6 6" }).addTo(layer);
+        L_.polyline(pts.map((s) => [s.gps.lat, s.gps.lng]), { color: r.color, weight: 3, opacity: 0.6, dashArray: "6 6" }).addTo(layer);
         pts.forEach((s) => {
           const i = r.sites.indexOf(s.id);
           shown.push([s.gps.lat, s.gps.lng]);
           const done = progress.stamped[s.id];
-          const ic = L_.divIcon({ className: "", html: `<div class="pin${done ? " done" : ""}" style="${done ? "" : `background:${r.color}`}">${r.num}.${i + 1}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] });
-          const name = L(s.name);
-          L_.marker([s.gps.lat, s.gps.lng], { icon: ic, title: name }).addTo(layer).bindPopup(`
-            <h3>${esc(name)}</h3><div class="small muted">${esc(L(s.era?.label) || "")}${Geo.position ? ` · ${distLabel(s)}` : ""}</div>
-            <div class="popup-actions">
-              <a class="main" href="#/site/${s.id}">${t("mapView")}</a>
-              <a href="${gm.dir(s.gps)}" target="_blank" rel="noopener">${t("gmDir")}</a>
-              <a href="${gm.near(L(gmTerms.food), s.gps)}" target="_blank" rel="noopener">${t("gmFood")}</a>
-              <a href="${gm.near(L(gmTerms.hotel), s.gps, 14)}" target="_blank" rel="noopener">${t("gmHotel")}</a>
-            </div>`);
+          const ic = L_.divIcon({ className: "pin-wrap", html: `<div class="pin${done ? " done" : ""}" style="--rc:${r.color}">${r.num}.${i + 1}</div>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -12] });
+          markers[s.id] = L_.marker([s.gps.lat, s.gps.lng], { icon: ic, title: L(s.name), alt: L(s.name), riseOnHover: true }).addTo(layer).bindPopup(popup(s, r), { maxWidth: 300, minWidth: 240 });
         });
       }
-      if (shown.length) m.fitBounds(shown, { padding: [50, 50], maxZoom: 14 });
+      if (fit && shown.length) { m.invalidateSize(); m.fitBounds(shown, { padding: [28, 28], maxZoom: 14 }); }
+      zoomClass();
     };
-    draw();
+    requestAnimationFrame(() => draw());
     const showMe = () => {
       if (!Geo.position) return;
       const ll = [Geo.position.lat, Geo.position.lng];
-      if (!me) me = L_.marker(ll, { icon: L_.divIcon({ className: "", html: '<div class="me-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(m);
+      if (!me) me = L_.marker(ll, { icon: L_.divIcon({ className: "", html: '<div class="me-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), zIndexOffset: 1000, keyboard: false }).addTo(m);
       else me.setLatLng(ll);
     };
     showMe();
     geoHook = showMe;
-    document.querySelector(".map-tools").addEventListener("click", (e) => {
+    const tools = document.querySelector(".map-tools");
+    tools.addEventListener("click", (e) => {
       const c = e.target.closest("[data-route]");
-      if (!c) return;
-      filter = c.dataset.route;
-      document.querySelectorAll(".map-tools .chip").forEach((x) => x.setAttribute("aria-pressed", x === c));
-      draw();
+      if (c) {
+        filter = c.dataset.route;
+        tools.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+        document.getElementById("mapListBtn").href = filter ? `#/sites?r=${filter}` : "#/sites";
+        draw();
+      }
+      const g = e.target.closest("[data-goto]");
+      if (g) goTo(g.dataset.goto);
     });
+    // Tìm nhanh: gõ tên (không cần dấu), chọn trong danh sách gợi ý để bay tới di tích và mở bảng thông tin
+    const inp = document.getElementById("mapQ"), sug = document.getElementById("mapSug");
+    const goTo = (id) => {
+      const s = D.byId[id];
+      if (!s) return;
+      if (filter && s.route !== filter) { filter = ""; tools.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.route === ""))); draw(false); }
+      sug.hidden = true; inp.value = L(s.name); inp.setAttribute("aria-expanded", "false");
+      m.setView([s.gps.lat, s.gps.lng], 15);
+      setTimeout(() => markers[id]?.openPopup(), 300);
+    };
+    inp.addEventListener("input", () => {
+      const w = inp.value.trim();
+      const hits = w ? D.index.sites.filter((s) => !s.draft).map((s) => [s, searchScore(w, nameText(s))]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]) : [];
+      sug.innerHTML = hits.map((s) => `<li><button type="button" data-goto="${s.id}" role="option"><i class="dot" style="background:${D.routes[s.route]?.color || "var(--color-primary)"}"></i><span>${esc(L(s.name))}</span></button></li>`).join("")
+        || (w ? `<li class="none">${t("noResults")}</li>` : "");
+      sug.hidden = !w;
+      inp.setAttribute("aria-expanded", String(!sug.hidden));
+    });
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sug.querySelector("[data-goto]")?.click(); } if (e.key === "Escape") { sug.hidden = true; inp.setAttribute("aria-expanded", "false"); } });
     document.getElementById("meBtn").addEventListener("click", () => {
       store.set("gpsWanted", true); Geo.start();
       if (Geo.position) m.setView([Geo.position.lat, Geo.position.lng], 14); else toast(t("gpsOn"));
@@ -198,20 +350,27 @@ export function map(routeFilter) {
     onLeave(() => { geoHook = null; m.remove(); });
   });
   return `<div class="map-page"><div id="map" role="application" aria-label="${t("navMap")}"></div>
-    <div class="map-tools"><div class="chips">
-      <button class="chip" data-route="" aria-pressed="${!filter}">${t("mapAll")}</button>
-      ${D.index.routes.map((r) => `<button class="chip" data-route="${r.id}" aria-pressed="${filter === r.id}"><span style="color:${r.color}">●</span> ${r.num}. ${esc(L(r.name))}</button>`).join("")}
-    </div></div>
-    <div class="map-fab"><button class="icon-btn" id="meBtn" type="button" aria-label="${t("mapMe")}" style="background:var(--giay-50)">${icon("gps")}</button></div></div>`;
+    <div class="map-tools">
+      <div class="map-search">
+        <label class="search glass">${icon("search")}<span class="sr-only">${t("mapSearch")}</span>
+          <input type="search" id="mapQ" placeholder="${esc(t("mapSearch"))}" autocomplete="off" role="combobox" aria-controls="mapSug" aria-expanded="false" enterkeyhint="search"></label>
+        <a class="btn kinh map-list" id="mapListBtn" href="${filter ? `#/sites?r=${filter}` : "#/sites"}">${icon("list")}<span>${t("mapList")}</span></a>
+        <ul class="map-sug" id="mapSug" role="listbox" hidden></ul>
+      </div>
+      <div class="chips">
+        <button class="chip" type="button" data-route="" aria-pressed="${!filter}">${t("mapAll")}</button>
+        ${D.index.routes.map((r) => `<button class="chip" type="button" data-route="${r.id}" aria-pressed="${filter === r.id}"><i class="dot" style="background:${r.color}" aria-hidden="true"></i>${r.num}. ${esc(L(r.name))}</button>`).join("")}
+      </div></div>
+    <div class="map-fab"><button class="icon-btn" id="meBtn" type="button" aria-label="${t("mapMe")}" title="${t("mapMe")}">${icon("gps")}</button></div></div>`;
 }
 
 // ---------- Tuyến ----------
 export function routesPage() {
-  return `<div class="wrap"><div class="section" style="margin-top:16px"><h2>${t("routes")}</h2></div>
-    <div class="stack">${D.index.routes.map((r) => `<a class="card route-card" href="#/route/${r.id}">
+  return `<div class="wrap page"><header class="page-head"><h1>${t("routes")}</h1></header>
+    <div class="route-grid">${D.index.routes.map((r) => `<a class="card route-card" href="#/route/${r.id}">
       <div class="top" style="height:150px"><img src="${esc(routeCover(r))}" alt="" loading="lazy"><span class="no" style="background:${r.color}">${r.num}</span></div>
       <div class="card-body"><h3 style="margin:0 0 4px">${esc(L(r.name))}</h3><p class="small" style="margin:0 0 6px">${esc(L(r.theme))}</p>
-      <span class="tiny muted">${t("sites", r.sites.length)} · ${r.sites.map((id) => esc(L(D.byId[id]?.name) || id)).join(" → ")}</span></div></a>`).join("")}</div></div>`;
+      <span class="small muted route-sum"><span class="tag">${t("sites", r.sites.length)}</span> ${routeSum(r, " → ")}</span></div></a>`).join("")}</div></div>`;
 }
 export function routePage(id) {
   const r = D.routes[id];
@@ -223,8 +382,8 @@ export function routePage(id) {
       <div class="row"><span class="tag" style="background:${r.color};color:#fbf7ef">${t("navRoutes")} ${r.num}</span><span class="tag">${t("sites", sites.length)}</span><span class="tag cham">${t("stampsCount", done, sites.length)}</span></div>
       <h1 style="margin:10px 0 6px">${esc(L(r.name))}</h1><p>${esc(L(r.theme))}</p>
       <p class="small muted" style="margin:0"><b>${t("lessonLink")}:</b> ${esc(L(r.lesson))}</p></div></div>
-    <div class="actions">
-      <a class="btn primary" href="#/plan/${r.id}">${icon("clock")}${t("plan")}</a>
+    <div class="actions"><a class="btn primary route-go" href="#/plan/${r.id}">${icon("clock")}${t("plan")}</a></div>
+    <div class="toolbar">
       <a class="btn" href="#/class/${r.id}">${icon("class")}${t("classMode")}</a>
       <a class="btn" href="#/map?route=${r.id}">${icon("map")}${t("navMap")}</a>
       <a class="btn" href="${gm.route(sites.map((s) => s.gps))}" target="_blank" rel="noopener">${icon("dir")}${t("openRouteGm")}</a>
@@ -292,21 +451,27 @@ export async function sitePage(id, tab = "tour") {
         <h1>${esc(L(s.name))}</h1><div class="alt">${esc(L(s.alt) || "")}</div>
         <div class="row" style="margin-top:8px">${s.rank ? `<span class="tag son">${rankLabel(s.rank)}</span>` : ""}<span class="tag">${esc(L(s.era?.label) || "")}</span>${Geo.position ? `<span class="tag">${distLabel(s)}</span>` : ""}</div></div></div>
     <p class="lead-text">${esc(L(s.lead))}</p>
+    <ul class="meta-strip" aria-label="${esc(t("facts"))}">
+      <li>${icon("pin")}${t("stops", s.stops.length)}</li>
+      ${sum.duration ? `<li>${icon("clock")}${esc(L(sum.duration))}</li>` : ""}
+      ${s.quiz?.length ? `<li>${icon("quiz")}${t("quizN", s.quiz.length)}</li>` : ""}
+      ${s.gallery?.length ? `<li>${icon("book")}${s.gallery.length} ${t("photos")}</li>` : ""}
+    </ul>
     <div class="actions">
       ${introItem ? `<button class="btn primary" id="introBtn" data-play="${intro.id}" data-label="${t("listenIntro")}" type="button">${icon(Player.isPlaying(intro.id) ? "pause" : "play")}<span>${t("listenIntro")}</span></button>` : ""}
       ${allItems.length > 1 ? `<button class="btn" id="allBtn" type="button">${icon("skipNext")}${t("listenAll")}</button>` : ""}
     </div>
     ${planCard(s)}
-    <div class="actions">
+    <div class="toolbar">
       <a class="btn" href="${gm.dir(s.gps)}" target="_blank" rel="noopener">${icon("dir")}${t("directions")}</a>
       ${s.quiz?.length ? `<a class="btn" href="#/quiz/${id}">${icon("quiz")}${t("quizN", s.quiz.length)}${q ? ` · ${q.score}/${q.total}` : ""}</a>` : ""}
       <button class="btn" id="dlBtn" type="button">${icon("download")}<span>${t("download")}</span></button>
       <button class="btn" type="button" data-share="#/site/${id}" data-share-title="${esc(L(s.name))}">${icon("share")}${t("share")}</button>
     </div>
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="tour">${t("tabTour")}</button><button role="tab" data-tab="travel">${t("tabTravel")}</button><button role="tab" data-tab="docs">${t("tabDocs")}</button>
+    <div class="tabs" role="tablist" aria-label="${esc(L(s.name))}">
+      ${[["tour", "tabTour"], ["travel", "tabTravel"], ["docs", "tabDocs"]].map(([k, lab]) => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" data-tab="${k}">${t(lab)}</button>`).join("")}
     </div>
-    <section data-panel="tour">
+    <section data-panel="tour" id="panel-tour" role="tabpanel" aria-labelledby="tab-tour">
       <div class="stops">${s.stops.map((st, i) => `<a class="card stop-item${progress.listened[st.id] ? " done" : ""}" href="${st.kind === "intro" ? `#/stop/${st.id}` : `#/stop/${st.id}`}">
         <span class="num">${progress.listened[st.id] ? icon("check") : i}</span>
         ${st.photos?.[0] && !st.photos[0].todo ? `<img src="${esc(st.photos[0].thumb)}" alt="" loading="lazy">` : ""}
@@ -318,7 +483,7 @@ export async function sitePage(id, tab = "tour") {
       <div class="section"><h2>${t("facts")}</h2></div>
       <div class="card"><div class="card-body"><dl class="facts">${(s.facts || []).map((f) => `<dt>${esc(L(f.k))}</dt><dd>${esc(L(f.v))}</dd>`).join("")}</dl></div></div>
     </section>
-    <section data-panel="travel" hidden>
+    <section data-panel="travel" id="panel-travel" role="tabpanel" aria-labelledby="tab-travel" hidden>
       ${fest ? `<div class="card fest"><div class="cal"><b>${festDate ? `${festDate.getMonth() + 1}/${festDate.getFullYear()}` : ""}</b><span>${festDate ? festDate.getDate() : ""}</span></div>
         <div><span class="label">${t("festival")}${festDate ? ` · ${t("daysLeft", Math.round((festDate - new Date().setHours(0, 0, 0, 0)) / 864e5))}` : ""}</span><h3 style="margin:2px 0">${esc(L(fest.name))}</h3>
         <div class="small">${esc(L(fest.span))}${festDate ? ` · ${fmtDate(festDate)}` : ""}</div><div class="small muted">${esc(L(fest.note) || "")}</div></div></div>` : ""}
@@ -342,16 +507,24 @@ export async function sitePage(id, tab = "tour") {
       <div class="section"><h2>${t("nearbySites")}</h2></div>
       <div class="site-list">${nearby.map(({ x }) => siteItem(x)).join("")}</div>
     </section>
-    <section data-panel="docs" hidden>
+    <section data-panel="docs" id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" hidden>
       ${Object.keys(KIND).filter((k) => byKind[k]).map((k) => `<h3 style="margin-top:16px">${esc(L(KIND[k]))}</h3><ol class="sources">${byKind[k].map((src) => `<li id="src-${esc(src.id)}"><a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title)}</a>${src.publisher ? ` <span class="muted">– ${esc(src.publisher)}</span>` : ""}</li>`).join("")}</ol>`).join("")}
       <div class="note" style="margin-top:14px">${t("howMade")}: <a href="#/about">${t("about")}</a> · <a href="#/qr/${id}">${t("qrSheet")}</a></div>
     </section>
   </div>`;
 }
 function showTab(tab) {
-  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  document.querySelectorAll(".tabs button").forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
   document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== tab; });
 }
+// Phím mũi tên trái/phải chuyển tab (chuẩn tablist)
+document.addEventListener("keydown", (e) => {
+  const b = e.target.closest?.(".tabs [role=tab]");
+  if (!b || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const all = [...b.parentElement.querySelectorAll("[role=tab]")], i = all.indexOf(b);
+  const j = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length;
+  e.preventDefault(); all[j].click(); all[j].focus();
+});
 export function foodCard(f) {
   if (!f) return "";
   const kind = { mon: t("kindMon"), qua: t("kindQua"), "thu-cong": t("kindCraft") }[f.kind] || "";
@@ -429,7 +602,6 @@ export async function stopPage(stopId, fromQr) {
     <span class="label">${t("stopOf", i, s.stops.length - 1)}</span>
     <h1 style="margin-top:6px">${esc(L(st.title))}</h1>
     ${st.where ? `<div class="small muted">${icon("pin", "")} ${esc(L(st.where))}</div>` : ""}
-    ${gallery(st.photos, st.id)}
     <div class="card listen-box">
       ${item ? `<div class="listen-main"><button class="play-big${Player.isPlaying(st.id) ? " is-on" : ""}" id="playBtn" data-play="${st.id}" type="button" aria-label="${t("listen")}">${icon(Player.isPlaying(st.id) ? "pause" : "play")}</button>
         <div style="flex:1"><b>${esc(L(st.title))}</b><div class="progress" style="margin-top:8px"><i data-prog="${st.id}"></i></div>
@@ -437,6 +609,7 @@ export async function stopPage(stopId, fromQr) {
         <button class="icon-btn" type="button" data-share="#/stop/${st.id}" data-share-title="${esc(L(st.title))} – ${esc(L(s.name))}" aria-label="${t("share")}">${icon("share")}</button></div>`
         : `<p class="small muted" style="margin:0">${t("noAudio")}</p>`}
     </div>
+    ${gallery(st.photos, st.id)}
     ${planCard(s, { focus: st.id })}
     ${!["vi", "en"].includes(settings.lang) && !st.text[settings.lang] ? `<p class="note" style="margin-top:12px">${t("koNote")}</p>` : ""}
     ${st.thenNow ? `<div class="section"><h2>${t("thenNow")}</h2></div><div class="thennow"><img src="${esc(st.thenNow.now.src)}" alt="${t("now")}"><img class="old" src="${esc(st.thenNow.then.src)}" alt="${t("then")}"><span class="bar"></span>

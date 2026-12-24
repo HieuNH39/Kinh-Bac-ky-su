@@ -7,11 +7,11 @@ import { t, icon, esc } from "./ui.js";
 
 // [đường dẫn hoặc hành động, biểu tượng, nhãn, màu ô biểu tượng]
 const GROUPS = () => [
-  ["sideExplore", [["#/", "home", "navHome", "#b93a26"], ["#/map", "map", "navMap", "#2e6e52"], ["#/routes", "route", "routes", "#a8322a"],
-    ["#/so-do", "plan", "plansAll", "#8a6a2e"], ["#/timeline", "timeline", "timeline", "#2d4c7a"], ["#/festivals", "lantern", "festivals", "#cf5a6e"]]],
-  ["sideTrip", [["#/plan", "clock", "plan", "#d4962a"], ["#/food", "food", "food", "#2e6e52"], ["#/passport", "passport", "passport", "#7a4b2a"], ["#/qr", "qr", "qrSheet", "#1e1b18"]]],
-  ["sideLearn", [["#/arena", "trophy", "arena", "#b93a26"], ["#/class", "class", "classMode", "#2d4c7a"], ["#/teacher", "pen", "teacher", "#6e655b"]]],
-  ["sideApp", [["act:music", "music", "music", "#cf5a6e"], ["act:lang", "globe", "langPick", "#2d4c7a"], ["#/settings", "settings", "settings", "#6e655b"], ["#/about", "info", "about", "#8a6a2e"]]],
+  ["sideExplore", [["#/", "home", "navHome", "var(--dh-son)"], ["#/map", "map", "navMap", "var(--dh-la)"], ["#/routes", "route", "routes", "var(--dh-son-dam)"], ["#/sites", "search", "allSites", "var(--dh-cham)"],
+    ["#/so-do", "plan", "plansAll", "var(--rom-dam)"], ["#/timeline", "timeline", "timeline", "var(--dh-cham)"], ["#/festivals", "lantern", "festivals", "var(--qh-hong)"]]],
+  ["sideTrip", [["#/plan", "clock", "plan", "var(--dh-hoe-dam)"], ["#/food", "food", "food", "var(--dh-la)"], ["#/passport", "passport", "passport", "var(--dh-go)"], ["#/qr", "qr", "qrSheet", "var(--dh-muc)"]]],
+  ["sideLearn", [["#/arena", "trophy", "arena", "var(--dh-son)"], ["#/class", "class", "classMode", "var(--dh-cham)"], ["#/teacher", "pen", "teacher", "var(--qh-tim)"]]],
+  ["sideApp", [["act:music", "music", "music", "var(--qh-hong)"], ["act:lang", "globe", "langPick", "var(--dh-cham)"], ["#/settings", "settings", "settings", "var(--qh-tim)"], ["#/about", "info", "about", "var(--rom-dam)"]]],
 ];
 
 const side = document.getElementById("side");

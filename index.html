@@ -1,12 +1,21 @@
 <!doctype html>
-<html lang="vi" data-theme="auto">
+<html lang="vi" data-theme="auto" data-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kinh Bắc Ký Sự – Thuyết minh di sản xứ Kinh Bắc</title>
 <meta name="description" content="Ứng dụng thuyết minh tự động theo vị trí cho các di tích xứ Kinh Bắc: giọng đọc, ảnh, đố vui, hộ chiếu di sản, lịch trình, ẩm thực. Dùng được khi không có mạng.">
-<meta name="theme-color" content="#f7f2e9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#13110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4ebd5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1814" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kinh Bắc Ký Sự">
+<meta property="og:title" content="Kinh Bắc Ký Sự – Thuyết minh di sản xứ Kinh Bắc">
+<meta property="og:description" content="100 di tích xứ Kinh Bắc: thuyết minh tự động theo vị trí, bản đồ, hộ chiếu di sản, trò chơi đố vui. Dùng được khi không có mạng.">
+<meta property="og:image" content="https://hieunh39.github.io/Kinh-Bac-ky-su/icons/kbks-512.png">
+<meta property="og:url" content="https://hieunh39.github.io/Kinh-Bac-ky-su/">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://hieunh39.github.io/Kinh-Bac-ky-su/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="icons/kbks-32.png" type="image/png" sizes="32x32">
@@ -17,11 +26,14 @@
 <link rel="preload" href="fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/brand/non-logo.webp" as="image">
 <link rel="preload" href="fonts/great-vibes-kbks.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kinh Bắc Ký Sự","alternateName":"Heritage Lens – Kinh Bắc Ký Sự","url":"https://hieunh39.github.io/Kinh-Bac-ky-su/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":["vi","en","ko","zh-Hans","th"],"description":"Thuyết minh tự động theo vị trí cho 100 di tích xứ Kinh Bắc (Bắc Ninh, Bắc Giang), dùng được khi không có mạng.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND"}}</script>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/app.css">
-<script>/* Đặt sớm kiểu khung (danh mục gắn bên trái / đã ẩn) để không nhấp nháy khi mở trang */try{var d=document.documentElement;if(matchMedia("(min-width: 1100px)").matches)d.classList.add("side-wide");if(localStorage.getItem("kb:sideHidden")==="1")d.classList.add("side-hidden")}catch(e){}</script>
+<script>/* Đặt sớm kiểu khung (danh mục gắn bên trái / đã ẩn) và chế độ sáng/tối để không nhấp nháy khi mở trang */try{var d=document.documentElement;if(matchMedia("(min-width: 1100px)").matches)d.classList.add("side-wide");if(localStorage.getItem("kb:sideHidden")==="1")d.classList.add("side-hidden");var st=JSON.parse(localStorage.getItem("hl2:settings")||"{}"),th=st.theme||"auto";d.dataset.theme=th;d.dataset.mode=th==="dem"||(th!=="giay"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){}</script>
 </head>
 <body>
+<button class="skip" id="skipBtn" type="button">Bỏ qua, đến nội dung chính</button>
 <div class="nen" aria-hidden="true"><i class="may m1"></i><i class="may m2"></i><i class="may m3"></i><i class="dinh"></i></div>
 <header class="topbar">
   <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Mở danh mục tính năng" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h12v2H3zm0 5h18v2H3z"/></svg></button>
@@ -37,7 +49,7 @@
 <div class="side-goc" aria-hidden="true"></div>
 <div class="side-scrim" id="sideScrim" hidden></div>
 <div class="banner" id="banner" role="status" hidden></div>
-<main id="view" tabindex="-1"><div class="wrap empty">Đang tải…</div></main>
+<main id="view" tabindex="-1"><div class="wrap boot" aria-busy="true"><span class="sk sk-h"></span><span class="sk sk-p"></span><span class="sk sk-p short"></span><span class="sr-only">Đang tải…</span></div></main>
 <div class="mini" id="mini" role="region" aria-label="Trình phát">
   <div class="mini-head">
     <img class="art" alt="" hidden>
